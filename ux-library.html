@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saba's UX Library</title>
-<meta name="description" content="An illustrated library of UX fundamentals: what user experience is, a bad UX example, factors influencing UX, understanding use, user research methods, learning from users after launch, and usability.">
+<meta name="description" content="An illustrated library of UX fundamentals: what user experience is, a bad UX example, factors influencing UX, understanding use, user research methods, learning from users after launch, usability, measuring and testing it, and Nielsen's 10 heuristics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -74,6 +74,45 @@
   .tool dl { margin: 0; font-size: 14px; }
   .tool dt { font-weight: 700; margin-top: 8px; }
   .tool dd { margin: 2px 0 0; color: var(--ink-2); }
+  /* Usability chapter */
+  .comp-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .comp { background: var(--c); color: #1f1b16; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); transform: rotate(var(--r, 0deg)); position: relative; }
+  .comp svg { width: 80px; height: 60px; display: block; margin-bottom: 8px; }
+  .comp .n, .h .n { position: absolute; top: 12px; right: 14px; font-family: var(--hand); font-size: 30px; color: #1f1b16; opacity: .5; }
+  .comp h4, .h h4 { margin: 0 0 6px; color: #1f1b16; }
+  .comp p, .h p { font-size: 14px; margin: 0; color: #2b2722; }
+  .comp .eg, .h .eg { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.25); font-family: var(--hand); font-size: 19px; line-height: 1.2; }
+  .diamonds { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .diamonds li { padding-left: 28px; position: relative; }
+  .diamonds li::before { content: "\25C7"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+  .five-e { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .five-e > div { border-radius: 18px; padding: 16px; color: #1f1b16; position: relative; overflow: hidden; }
+  .five-e .e { position: absolute; right: -6px; bottom: -26px; font-family: var(--serif); font-size: 110px; opacity: .15; line-height: 1; }
+  .five-e b { font-family: var(--serif); font-size: 20px; display: block; }
+  .five-e p { margin: 6px 0 0; font-size: 14px; }
+  .eval { display: grid; gap: 16px; align-items: center; }
+  @media (min-width: 820px) { .eval { grid-template-columns: 1fr 60px 1fr; } }
+  .ev { border-radius: 22px; padding: 20px; color: #1f1b16; }
+  .ev h4 { margin: 4px 0 10px; color: #1f1b16; font-size: 22px; }
+  .ev svg { width: 100%; max-width: 220px; height: auto; display: block; margin-bottom: 8px; }
+  .ev ul { padding-left: 18px; margin: 0; }
+  .vs { text-align: center; font-family: var(--hand); font-size: 34px; color: var(--accent); }
+  .bubbles-q { display: grid; gap: 10px; }
+  .bubbles-q span { background: #f8de7e; color: #1f1b16; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-family: var(--hand); font-size: 22px; transform: rotate(var(--r)); justify-self: start; }
+  .kpi-mini { background: var(--paper-2); border-radius: 14px; padding: 12px; }
+  .kpi-mini b { display: block; font-family: var(--serif); font-size: 24px; }
+  .kpi-mini span { font-size: 13px; color: var(--ink-2); }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checks li { padding-left: 30px; position: relative; }
+  .checks li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #3fa35b; color: #fff; font-size: 13px; display: grid; place-items: center; font-weight: 700; }
+  .gold { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .gold li::marker { color: var(--accent); font-weight: 700; }
+  .dix { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dix span { border-radius: 999px; padding: 10px 16px; color: #1f1b16; font-weight: 600; }
+  .heur { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .h { background: var(--c); border-radius: 18px; padding: 16px 16px 18px; box-shadow: var(--shadow); position: relative; }
+  .h svg { width: 120px; height: 70px; display: block; margin-bottom: 8px; }
+  .h h4 { padding-right: 34px; }
 </style>
 </head>
 <body>
@@ -107,6 +146,8 @@
     <a href="#triangulation">Triangulation</a>
     <a href="#after">After implementation</a>
     <a href="#usability">Usability</a>
+    <a href="#measuring">Measuring</a>
+    <a href="#heuristics">10 heuristics</a>
   </nav>
 </div>
 
@@ -514,9 +555,10 @@
     <div class="chapter-title reveal" style="background:var(--peach)">
       <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 4 &middot; Phase 2 of design research</span>
       <h2>Usability</h2>
-      <p>Phase 1 asked what people need. Phase 2 asks whether they can actually use what we build, easily and pleasantly.</p>
+      <p>Phase 1 asked what people need. Phase 2 asks whether they can actually use what we build: how to measure it, how to test it and which rules of thumb to check it against.</p>
       <span class="big" aria-hidden="true">&#10003;</span>
     </div>
+    <p class="hand reveal" style="text-align:center;font-size:26px;margin:28px auto 0;max-width:34ch">&ldquo;Usability is about people and how they understand and use things, not about technology.&rdquo; <span style="white-space:nowrap">&mdash; Steve Krug</span></p>
   </div>
 </div>
 
@@ -529,29 +571,22 @@
       <p class="hand" style="margin-top:12px">pretty gets a first look. usable gets people to stay.</p>
     </div>
 
-    <svg class="reveal" viewBox="0 0 520 440" role="img" aria-label="Illustration: a hand holds a phone over half an orange. Inside the phone frame the orange looks whole and clear, a picture of usability heuristics making an experience easy to take in">
+    <svg class="reveal" viewBox="0 0 520 440" role="img" aria-label="Illustration: a hand holds a phone frame over a slice of orange under the words usability heuristics, a picture of looking at an experience through the lens of usability">
       <rect x="20" y="20" width="480" height="400" rx="26" fill="#f6e7b0"/>
       <text x="56" y="78" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#1f1b16">usability heuristics</text>
       <path d="M56 92 Q200 84 340 90" stroke="#f2876b" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <!-- orange -->
       <circle cx="300" cy="270" r="112" fill="#f4a43a"/>
       <circle cx="300" cy="270" r="98" fill="#f7b45a"/>
-      <g stroke="#fde3b5" stroke-width="3">
-        <path d="M300 270 300 176M300 270 366 204M300 270 394 270M300 270 366 336M300 270 300 364M300 270 234 336M300 270 206 270M300 270 234 204"/>
-      </g>
+      <g stroke="#fde3b5" stroke-width="3"><path d="M300 270 300 176M300 270 366 204M300 270 394 270M300 270 366 336M300 270 300 364M300 270 234 336M300 270 206 270M300 270 234 204"/></g>
       <circle cx="300" cy="270" r="8" fill="#fde3b5"/>
-      <!-- phone frame -->
       <g transform="rotate(-14 300 270)">
         <rect x="170" y="190" width="290" height="160" rx="22" fill="none" stroke="#1f1b16" stroke-width="7"/>
         <rect x="160" y="236" width="16" height="70" rx="6" fill="#1f1b16"/>
       </g>
-      <!-- hand -->
       <path d="M60 420 C70 340 110 300 150 270 C168 256 186 262 182 282 C178 300 160 316 160 338 C200 330 214 352 206 372 C196 396 170 400 150 420 Z" fill="#e9b48f"/>
       <path d="M150 270 C162 240 184 236 192 250" fill="none" stroke="#e9b48f" stroke-width="20" stroke-linecap="round"/>
       <path d="M206 372 C230 380 250 372 254 356" fill="none" stroke="#e9b48f" stroke-width="18" stroke-linecap="round"/>
-      <g font-family="Caveat, cursive" font-size="24" fill="#1f1b16">
-        <text x="360" y="150">easy</text><text x="404" y="182">pleasant</text>
-      </g>
+      <g font-family="Caveat, cursive" font-size="24" fill="#1f1b16"><text x="356" y="150">easy</text><text x="392" y="182">pleasant</text></g>
     </svg>
   </div>
 </section>
@@ -561,7 +596,7 @@
     <div class="topic-head"><h3 style="margin:0">Definition of usability</h3><span class="k">Jakob Nielsen</span></div>
     <div class="grid g2" style="align-items:start">
       <div class="reveal">
-        <p>Dr Jakob Nielsen, co-founder of the Nielsen Norman Group and often called &ldquo;the king of usability&rdquo; and &ldquo;the guru of Web page usability&rdquo;, gives a useful summary of two key terms in user experience:</p>
+        <p>Dr Jakob Nielsen, co-founder of the Nielsen Norman Group and often called &ldquo;the king of usability&rdquo; and &ldquo;the guru of Web page usability&rdquo;, gives a useful summary of key terms in user experience:</p>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:18px">
           <div class="note yellow tape" style="--r:-3deg">
             <span class="small" style="color:#5b5347">utility</span>
@@ -574,17 +609,16 @@
             <p class="small" style="margin:0">how <b>easy and pleasant</b> these features are to use</p>
           </div>
         </div>
-        <svg viewBox="0 0 460 90" role="img" aria-label="Useful plus usable equals a product people value" style="width:100%;height:auto;margin-top:22px">
-          <g font-family="Fraunces, serif" font-size="24" fill="currentColor" text-anchor="middle">
-            <rect x="4" y="18" width="110" height="54" rx="12" fill="#f8de7e"/><text x="59" y="53" fill="#1f1b16">Useful</text>
+        <svg viewBox="0 0 460 90" role="img" aria-label="Utility plus usability equals useful" style="width:100%;height:auto;margin-top:22px">
+          <g font-family="Fraunces, serif" font-size="22" fill="currentColor" text-anchor="middle">
+            <rect x="4" y="18" width="110" height="54" rx="12" fill="#f8de7e"/><text x="59" y="52" fill="#1f1b16">Utility</text>
             <text x="138" y="54">+</text>
-            <rect x="162" y="18" width="110" height="54" rx="12" fill="#f6b8d1"/><text x="217" y="53" fill="#1f1b16">Usable</text>
+            <rect x="162" y="18" width="110" height="54" rx="12" fill="#f6b8d1"/><text x="217" y="52" fill="#1f1b16">Usability</text>
             <text x="296" y="54">=</text>
-            <rect x="320" y="18" width="136" height="54" rx="12" fill="#bfe8c9"/><text x="388" y="53" fill="#1f1b16">Valued</text>
+            <rect x="320" y="18" width="136" height="54" rx="12" fill="#bfe8c9"/><text x="388" y="52" fill="#1f1b16">Useful &#9733;</text>
           </g>
         </svg>
       </div>
-
       <figure class="reveal" style="margin:0">
         <div class="card" style="background:#14161c;color:#eef0f5;border-radius:24px;padding:30px 26px;position:relative">
           <span aria-hidden="true" style="position:absolute;top:-6px;left:18px;font-family:var(--serif);font-size:110px;line-height:1;color:#f2c14e;opacity:.6">&ldquo;</span>
@@ -594,38 +628,327 @@
         <p class="small muted" style="margin-top:12px">Sources: <a href="https://www.interaction-design.org">interaction-design.org</a> &middot; <a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/">NN/g, Usability 101</a></p>
       </figure>
     </div>
-  </div>
-</section>
 
-<section class="topic">
-  <div class="wrap">
-    <div class="topic-head"><h3 style="margin:0">Useful &times; usable</h3><span class="k">you need both</span></div>
-    <div class="grid g2" style="align-items:center">
-      <svg class="reveal" viewBox="0 0 440 400" role="img" aria-label="Two by two grid. Useful on the vertical axis, usable on the horizontal. Useful but hard to use: frustrating. Easy but not useful: pointless. Neither: fails. Both: valued, the goal.">
+    <div class="grid g2" style="align-items:center;margin-top:50px">
+      <svg class="reveal" viewBox="0 0 440 400" role="img" aria-label="Two by two grid. Utility on the vertical axis, usability on the horizontal. Right features but hard to use: frustrating. Easy but wrong features: pointless. Neither: fails. Both: useful, the goal.">
         <g font-family="Inter, sans-serif" font-size="13" fill="#1f1b16">
           <rect x="60" y="20" width="180" height="170" rx="14" fill="#fbc59c"/><text x="150" y="98" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Frustrating</text><text x="150" y="122" text-anchor="middle">right features, hard to use</text>
-          <rect x="250" y="20" width="180" height="170" rx="14" fill="#bfe8c9"/><text x="340" y="98" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Valued &#9733;</text><text x="340" y="122" text-anchor="middle">right features, easy to use</text>
+          <rect x="250" y="20" width="180" height="170" rx="14" fill="#bfe8c9"/><text x="340" y="98" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Useful &#9733;</text><text x="340" y="122" text-anchor="middle">right features, easy to use</text>
           <rect x="60" y="200" width="180" height="170" rx="14" fill="#e3dccf"/><text x="150" y="278" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Fails</text><text x="150" y="302" text-anchor="middle">wrong features, hard to use</text>
           <rect x="250" y="200" width="180" height="170" rx="14" fill="#c9b6f2"/><text x="340" y="278" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Pointless</text><text x="340" y="302" text-anchor="middle">a wonderful interface</text><text x="340" y="320" text-anchor="middle">to the wrong features</text>
         </g>
         <g fill="currentColor" font-family="Caveat, cursive" font-size="22">
-          <text x="30" y="200" text-anchor="middle" transform="rotate(-90 30 200)">more useful &rarr;</text>
-          <text x="245" y="396" text-anchor="middle">more usable &rarr;</text>
+          <text x="30" y="200" text-anchor="middle" transform="rotate(-90 30 200)">more utility &rarr;</text>
+          <text x="245" y="396" text-anchor="middle">more usability &rarr;</text>
         </g>
       </svg>
       <div class="reveal">
-        <p>Nielsen&rsquo;s quote is the whole chapter in two lines. Phase 1 research makes sure we build the <b>right features</b>. Phase 2 makes sure those features are <b>easy and pleasant</b> to use. Skip either one and the product lands in the wrong box.</p>
-        <p class="small muted">NN/g breaks usability into five quality parts:</p>
-        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:6px">
-          <div class="note white" style="--r:-2deg"><b>Learnability</b><p class="small" style="margin:4px 0 0">Can first-timers do the basics?</p></div>
-          <div class="note yellow" style="--r:1.5deg"><b>Efficiency</b><p class="small" style="margin:4px 0 0">Once learned, how fast?</p></div>
-          <div class="note mint" style="--r:-1deg"><b>Memorability</b><p class="small" style="margin:4px 0 0">Easy to pick back up after a break?</p></div>
-          <div class="note lilac" style="--r:2deg"><b>Errors</b><p class="small" style="margin:4px 0 0">How many, how bad, how easy to recover?</p></div>
-          <div class="note" style="--r:-2deg;background:var(--sky)"><b>Satisfaction</b><p class="small" style="margin:4px 0 0">Is it pleasant to use?</p></div>
-        </div>
-        <div class="callout" style="margin-top:22px"><b>On Wealth House:</b> phase 1 found the features buyers need (price, photos, location, a fast way to reach an agent). Phase 2 tests whether someone can find a 2-bed in Dubai Marina under their budget and message the agent without getting stuck.</div>
+        <p>Nielsen&rsquo;s quote is the whole chapter in two lines. Phase 1 research makes sure we build the <b>right features</b> (utility). Phase 2 makes sure those features are <b>easy and pleasant</b> to use (usability). Only with both is a product truly useful.</p>
+        <div class="callout" style="margin-top:16px"><b>On Wealth House:</b> phase 1 found the features buyers need (price, photos, location, a fast way to reach an agent). Phase 2 tests whether someone can find a 2-bed in Dubai Marina under their budget and message the agent without getting stuck.</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="topic" id="components">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Five components of usability</h3><span class="k">the quality checklist</span></div>
+    <div class="comp-grid">
+      <article class="comp reveal" style="--c:#f8de7e;--r:-1.5deg">
+        <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M8 14 40 6l32 8-32 8z" fill="#1f1b16"/><path d="M20 18v14c0 6 40 6 40 0V18" fill="none" stroke="#1f1b16" stroke-width="4"/><path d="M68 15v20" stroke="#1f1b16" stroke-width="3"/><circle cx="68" cy="38" r="4" fill="#f2876b"/></svg>
+        <span class="n">1</span><h4>Learnability</h4>
+        <p>The time and effort a user must commit to learn how to interact with a system to achieve their goals.</p>
+        <p class="eg">Can a first-time visitor find a listing without help?</p>
+      </article>
+      <article class="comp reveal" style="--c:#b7d8f5;--r:1deg">
+        <svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="34" r="20" fill="none" stroke="#1f1b16" stroke-width="4"/><path d="M34 8h12M40 8v6M40 34l9-8" stroke="#1f1b16" stroke-width="4" stroke-linecap="round"/><path d="M6 26h12M4 36h12M8 46h12" stroke="#f2876b" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="n">2</span><h4>Efficiency</h4>
+        <p>How long it takes users to achieve their goals. Fast and accurate completion is the result of an efficient design.</p>
+        <p class="eg">How many taps from the home page to an agent?</p>
+      </article>
+      <article class="comp reveal" style="--c:#bfe8c9;--r:-1deg">
+        <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M28 50c-12 0-18-8-18-18 0-12 10-22 24-22 16 0 28 10 28 24 0 6-4 10-8 12v6H28z" fill="none" stroke="#1f1b16" stroke-width="4" stroke-linejoin="round"/><path d="M30 26c4-6 14-6 16 0M36 36c4 2 10 2 12-2" fill="none" stroke="#6a4cd6" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="n">3</span><h4>Memorability</h4>
+        <p>How well a user can interact with the design without having to refresh their memory of the steps needed.</p>
+        <p class="eg">Can a returning buyer get back to their saved homes a week later?</p>
+      </article>
+      <article class="comp reveal" style="--c:#f6b8d1;--r:1.5deg">
+        <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 6 74 54H6z" fill="none" stroke="#1f1b16" stroke-width="4" stroke-linejoin="round"/><path d="M40 22v16" stroke="#e8442e" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="46" r="3" fill="#e8442e"/></svg>
+        <span class="n">4</span><h4>Errors</h4>
+        <p>Designs should offer error-free, or near error-free, interaction. How quickly can users recognise, diagnose and recover?</p>
+        <p class="eg">What happens if someone sets a minimum price above the maximum?</p>
+      </article>
+      <article class="comp reveal" style="--c:#c9b6f2;--r:-1deg">
+        <svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="30" r="22" fill="none" stroke="#1f1b16" stroke-width="4"/><circle cx="32" cy="26" r="3" fill="#1f1b16"/><circle cx="48" cy="26" r="3" fill="#1f1b16"/><path d="M29 36q11 10 22 0" fill="none" stroke="#1f1b16" stroke-width="4" stroke-linecap="round"/></svg>
+        <span class="n">5</span><h4>Satisfaction</h4>
+        <p>The level of enjoyment derived from interacting with a design.</p>
+        <p class="eg">Did browsing homes feel calm and premium, or like hard work?</p>
+      </article>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">The five quality components as defined by Jakob Nielsen (<a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/">NN/g</a>). The lecture pairs them with two of Don Norman&rsquo;s books, below.</p>
+
+    <div class="grid g2" style="margin-top:34px;align-items:stretch">
+      <div class="card reveal" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center">
+        <svg viewBox="0 0 110 120" role="img" aria-label="A red teapot with its spout directly above the handle, so it would pour onto your hand">
+          <ellipse cx="55" cy="112" rx="40" ry="5" fill="#e3dccf"/>
+          <path d="M30 108c-14-30 0-46 10-56 4-4 4-12 0-16h30c-4 4-4 12 0 16 10 10 24 26 10 56z" fill="#e8442e"/>
+          <rect x="40" y="26" width="30" height="10" rx="4" fill="#c7351f"/><circle cx="55" cy="22" r="5" fill="#c7351f"/>
+          <path d="M80 70c16 0 18 26 2 30" fill="none" stroke="#e8442e" stroke-width="8"/>
+          <path d="M78 60l14-22 6 4-14 24" fill="#e8442e"/>
+        </svg>
+        <div>
+          <h4 style="margin:0 0 6px">The Design of Everyday Things</h4>
+          <p class="small" style="margin:0">Don Norman&rsquo;s cover shows Carelman&rsquo;s &ldquo;coffeepot for masochists&rdquo;: the spout sits above the handle, so it pours onto your hand. It looks like a teapot but fails at the one job it has.</p>
+          <p class="hand" style="margin:6px 0 0">looks right. works wrong.</p>
+        </div>
+      </div>
+      <div class="card reveal" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center">
+        <svg viewBox="0 0 110 120" role="img" aria-label="A tall three-legged metal lemon squeezer with half a lemon on top and a glass of juice underneath">
+          <path d="M55 10c-12 0-18 8-18 14h36c0-6-6-14-18-14z" fill="#f2c14e"/>
+          <path d="M40 24l15 40 15-40z" fill="#9aa1ad"/>
+          <path d="M44 40 20 112M66 40l24 72M55 60v52" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+          <rect x="40" y="84" width="30" height="28" rx="3" fill="#fffdf8" stroke="#9aa1ad" stroke-width="2"/>
+          <rect x="42" y="96" width="26" height="14" fill="#f8de7e"/>
+        </svg>
+        <div>
+          <h4 style="margin:0 0 6px">Emotional Design</h4>
+          <p class="small" style="margin:0">Norman&rsquo;s book on why we love or hate everyday things uses Philippe Starck&rsquo;s Juicy Salif squeezer: beautiful and loved, though not the easiest way to make juice. Satisfaction is about feelings too, not only speed.</p>
+          <p class="hand" style="margin:6px 0 0">loved, even when it&rsquo;s not efficient.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="attributes">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Other usability attributes</h3><span class="k">beyond the big five</span></div>
+    <div class="grid g2" style="align-items:center">
+      <svg class="reveal" viewBox="0 0 440 300" role="img" aria-label="A curious cat sits on a laptop keyboard next to a red mouse, a reminder that users do things we don't predict">
+        <rect width="440" height="300" rx="24" fill="#fde7d6"/>
+        <path d="M120 250 L170 150 H360 L330 250 Z" fill="#2b2722"/>
+        <path d="M60 260 H380 L360 276 H80 Z" fill="#9aa1ad"/>
+        <g fill="#6b7280"><rect x="120" y="262" width="200" height="6" rx="2"/></g>
+        <ellipse cx="96" cy="236" rx="22" ry="14" fill="#e8442e"/><path d="M96 222v-14q0-20 30-26" fill="none" stroke="#2b2722" stroke-width="2"/>
+        <ellipse cx="220" cy="210" rx="70" ry="38" fill="#d8a066"/>
+        <path d="M168 196c-8-30 10-50 36-50s40 20 32 46" fill="#d8a066"/>
+        <path d="M178 160l-6-26 22 16zM236 158l10-24 6 26z" fill="#d8a066"/>
+        <path d="M181 155l-3-12 9 7zM236 152l5-11 2 12z" fill="#f6b8d1"/>
+        <g fill="#2b2722"><ellipse cx="196" cy="180" rx="5" ry="7"/><ellipse cx="222" cy="180" rx="5" ry="7"/><path d="M206 192l4 4 4-4z"/></g>
+        <path d="M186 196l-24-2M186 200l-22 6M232 196l24-2M232 200l22 6" stroke="#2b2722" stroke-width="1.5"/>
+        <g stroke="#a86b35" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M240 196l20 8M246 214l22 6M200 236l4 10"/></g>
+        <ellipse cx="190" cy="246" rx="16" ry="9" fill="#d8a066"/><ellipse cx="232" cy="248" rx="16" ry="9" fill="#d8a066"/>
+        <path d="M290 220c40 0 60-30 40-60" fill="none" stroke="#d8a066" stroke-width="12" stroke-linecap="round"/>
+        <text x="30" y="46" font-family="Caveat, cursive" font-size="26" fill="#1f1b16">users will surprise you</text>
+      </svg>
+      <div class="grid" style="gap:14px">
+        <div class="note yellow reveal" style="--r:-1.5deg"><h4 style="margin:0 0 6px;color:#1f1b16">Functionality (utility)</h4><p class="small" style="margin:0">The design features users need to fulfil their needs and goals quickly and accurately are available.</p></div>
+        <div class="note mint reveal" style="--r:1deg"><h4 style="margin:0 0 6px;color:#1f1b16">Individuality</h4><p class="small" style="margin:0">Users can personalise and customise the design to suit their wants or needs, which helps their productivity. <i>e.g. saved searches, currency and unit preferences.</i></p></div>
+        <div class="note sky reveal" style="--r:-1deg"><h4 style="margin:0 0 6px;color:#1f1b16">Predictability</h4><p class="small" style="margin:0">Users can accurately predict what will happen next. <i>e.g. &ldquo;WhatsApp agent&rdquo; opens WhatsApp, not an email app.</i></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="measuring">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Measuring usability</h3><span class="k">how we find out</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <ul class="diamonds">
+          <li>Usability testing can be carried out in different ways: simple <b>observation</b>, <b>questionnaires</b>, <b>surveys</b> and <b>interviews</b>.</li>
+          <li>It doesn&rsquo;t need large numbers. Jakob Nielsen suggests <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"><b>five users is sufficient</b></a> to get the insight you need from a round of testing.</li>
+          <li>Analyse the <b>qualitative and quantitative</b> data together to get an overall view of the testers&rsquo; experience.</li>
+        </ul>
+        <svg viewBox="0 0 440 120" role="img" aria-label="Five small people icons; the first five find most problems, after that the curve flattens" style="width:100%;height:auto;margin-top:10px">
+          <g fill="#6a4cd6">
+            <g transform="translate(10 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(60 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(110 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(160 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(210 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+          </g>
+          <g fill="#c9b6f2" opacity=".6">
+            <g transform="translate(280 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(330 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+            <g transform="translate(380 40)"><circle cx="18" cy="12" r="10"/><path d="M0 50c0-20 36-20 36 0z"/></g>
+          </g>
+          <text x="128" y="26" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="currentColor">5 is enough per round</text>
+          <text x="350" y="26" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="currentColor">then fix &amp; retest</text>
+        </svg>
+      </div>
+      <figure class="card reveal" style="margin:0">
+        <svg viewBox="0 0 440 250" role="img" aria-label="Eye-tracking heatmaps on two tablet screens: on the left attention gathers on a few points; on the right attention is scattered">
+          <defs><radialGradient id="hm"><stop offset="0" stop-color="#e8442e"/><stop offset=".45" stop-color="#f2c14e" stop-opacity=".85"/><stop offset="1" stop-color="#3fbf6a" stop-opacity="0"/></radialGradient></defs>
+          <g font-family="Inter, sans-serif" font-size="13" fill="currentColor" text-anchor="middle"><text x="110" y="18">Attention-grabbing</text><text x="330" y="18">Non-attention-grabbing</text></g>
+          <rect x="20" y="30" width="180" height="200" rx="16" fill="#2b2722"/><rect x="32" y="42" width="156" height="176" rx="6" fill="#b7d8f5"/>
+          <rect x="240" y="30" width="180" height="200" rx="16" fill="#2b2722"/><rect x="252" y="42" width="156" height="176" rx="6" fill="#b7d8f5"/>
+          <rect x="32" y="150" width="156" height="68" fill="#d9c7a5"/><rect x="252" y="150" width="156" height="68" fill="#d9c7a5"/>
+          <circle cx="70" cy="80" r="30" fill="url(#hm)"/><circle cx="140" cy="120" r="24" fill="url(#hm)"/><circle cx="110" cy="180" r="18" fill="url(#hm)" opacity=".6"/>
+          <circle cx="280" cy="70" r="20" fill="url(#hm)"/><circle cx="350" cy="90" r="22" fill="url(#hm)"/><circle cx="310" cy="130" r="18" fill="url(#hm)"/><circle cx="380" cy="160" r="20" fill="url(#hm)"/><circle cx="290" cy="190" r="16" fill="url(#hm)"/><circle cx="360" cy="200" r="14" fill="url(#hm)"/><circle cx="330" cy="60" r="12" fill="url(#hm)"/>
+        </svg>
+        <figcaption class="small muted" style="margin-top:8px">Eye tracking used in evaluation, after Doumanis, I. and Smith, S. (2013). Focused heat means the design guides attention; scattered heat means people are searching.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="reveal" style="margin:44px 0 6px">Whitney Quesenbery&rsquo;s 5Es</h3>
+    <p class="small muted reveal" style="margin:0 0 16px">Five dimensions (2003) that help analysts judge how usable a design is.</p>
+    <div class="five-e reveal">
+      <div style="background:#f8de7e"><b>Effective</b><p>Accuracy and completeness users achieve when carrying out tasks.</p></div>
+      <div style="background:#b7d8f5"><b>Efficient</b><p>Time users spend to complete their goals or tasks.</p></div>
+      <div style="background:#f6b8d1"><b>Engaging</b><p>Enjoyable qualities. Do the tone and style match users&rsquo; expectations?</p></div>
+      <div style="background:#bfe8c9"><b>Error tolerant</b><p>The design prevents errors and lets users correct mistakes.</p></div>
+      <div style="background:#c9b6f2"><b>Easy to learn</b><p>How easily users navigate, interact and do what they came to do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="evaluation">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Two types of usability evaluation</h3><span class="k">when and how many</span></div>
+    <div class="eval reveal">
+      <div class="ev" style="background:#e6f6ea">
+        <span class="small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2f5a3a">Formative</span>
+        <h4>5 to 10 people &middot; low-fi</h4>
+        <svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="10" width="80" height="70" rx="6" fill="none" stroke="#1f1b16" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M20 30h50M20 44h36M20 58h44" stroke="#1f1b16" stroke-width="2.5" stroke-linecap="round"/><path d="M120 45a26 26 0 1 1 8 18" fill="none" stroke="#3fa35b" stroke-width="4" stroke-linecap="round"/><path d="M124 70l4-8 8 3" fill="none" stroke="#3fa35b" stroke-width="4" stroke-linecap="round"/></svg>
+        <ul class="small"><li>Gives quick insight</li><li>Test, change and test again, usually several times</li><li>Suits the iterative design process and new products</li></ul>
+      </div>
+      <div class="vs" aria-hidden="true">vs</div>
+      <div class="ev" style="background:#e5f0fb">
+        <span class="small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#244b73">Summative</span>
+        <h4>~50 people &middot; high-fi</h4>
+        <svg viewBox="0 0 200 90" aria-hidden="true"><rect x="10" y="10" width="80" height="70" rx="6" fill="#1b2a4a"/><rect x="18" y="18" width="64" height="30" rx="3" fill="#b7d8f5"/><path d="M18 58h50M18 68h36" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/><g fill="#2f5fb3"><rect x="120" y="50" width="14" height="30" rx="2"/><rect x="140" y="34" width="14" height="46" rx="2"/><rect x="160" y="20" width="14" height="60" rx="2"/></g></svg>
+        <ul class="small"><li>Gets the big picture of a finished product</li><li>Assesses the overall experience</li><li>Compares the design with alternatives</li></ul>
+      </div>
+    </div>
+    <p class="small muted reveal" style="margin-top:12px">Read more: <a href="https://www.nngroup.com/videos/formative-vs-summative-evaluation/">NN/g, Formative vs. summative evaluation</a>. For Wealth House: formative tests on paper and Figma wireframes now, a summative benchmark once the new site is built.</p>
+  </div>
+</section>
+
+<section class="topic" id="qual-quant">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Qualitative vs quantitative usability testing</h3><span class="k">what can we observe?</span></div>
+    <div class="grid g2" style="align-items:stretch">
+      <div class="card reveal">
+        <h4 style="margin-top:0">Qualitative data</h4>
+        <p class="small muted" style="margin-top:0">Not scores or counts, but evidence that helps designers reason about the design.</p>
+        <div class="bubbles-q">
+          <span style="--r:-2deg">&ldquo;&hellip;really don&rsquo;t know what to do here&hellip;&rdquo;</span>
+          <span style="--r:1.5deg;background:#f6b8d1">&ldquo;&hellip;very confused, help!&hellip;&rdquo;</span>
+        </div>
+        <ul class="small" style="padding-left:18px;margin:12px 0 0"><li>Facial expressions: happy, angry, puzzled, confused</li><li>Satisfaction</li><li>Confusion</li><li>Thoughts and opinions</li><li>Perceived difficulty, said out loud</li></ul>
+      </div>
+      <div class="card reveal">
+        <h4 style="margin-top:0">Quantitative data</h4>
+        <p class="small muted" style="margin-top:0">Statistical results from evaluation.</p>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="kpi-mini"><b>80%</b><span>of users asked said they liked the system (questionnaire)</span></div>
+          <div class="kpi-mini"><b>12.5s vs 16s</b><span>for skilled users to do the same task on two systems (timing)</span></div>
+        </div>
+        <ul class="small" style="padding-left:18px;margin:12px 0 0"><li>Time spent on a task</li><li>Success rate and failure rate</li><li>Number of errors</li><li>Number of clicks</li><li>Perceived difficulty, on a scale</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="benefits">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <div class="topic-head"><h3 style="margin:0">Benefits of usability testing</h3><span class="k">why bother</span></div>
+        <p>Usability testing reduces the risk of designing and building the wrong things, and saves money, time and other resources. It finds problems <b>before coding</b> and tells you:</p>
+        <ul class="checks">
+          <li>whether target users can complete specified tasks successfully</li>
+          <li>how long it takes them to complete specific tasks</li>
+          <li>how satisfied they are with your website or product</li>
+          <li>whether it meets your usability objectives</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="topic-head"><h3 style="margin:0">Tools for usability testing</h3><span class="k">remote and fast</span></div>
+        <div class="grid" style="gap:12px">
+          <a class="note sky" style="--r:-1deg;text-decoration:none" href="https://www.usertesting.com"><b style="color:#1f1b16">UserTesting</b><p class="small" style="margin:4px 0 0">Recorded sessions of people thinking aloud on your site or prototype.</p></a>
+          <a class="note mint" style="--r:1deg;text-decoration:none" href="https://www.loop11.com"><b style="color:#1f1b16">Loop11</b><p class="small" style="margin:4px 0 0">Unmoderated task-based tests with success rates and time on task.</p></a>
+          <a class="note pink" style="--r:-1.5deg;text-decoration:none" href="https://lyssna.com"><b style="color:#1f1b16">UsabilityHub (now Lyssna)</b><p class="small" style="margin:4px 0 0">Quick five-second tests, first-click tests and preference tests.</p></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="principles">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Well-known usability principles</h3><span class="k">rules of thumb to test against</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="card reveal">
+        <h4 style="margin-top:0">Shneiderman&rsquo;s 8 golden rules</h4>
+        <ol class="gold">
+          <li>Strive for consistency</li><li>Enable frequent users to use shortcuts</li><li>Offer informative feedback</li><li>Design dialogs to yield closure</li><li>Offer error prevention and simple error handling</li><li>Permit easy reversal of actions</li><li>Support internal locus of control</li><li>Reduce short-term memory load</li>
+        </ol>
+      </div>
+      <div class="card reveal">
+        <h4 style="margin-top:0">Alan Dix&rsquo;s 6 principles</h4>
+        <div class="dix">
+          <span style="background:#f8de7e">Learnability</span><span style="background:#b7d8f5">Flexibility</span><span style="background:#f6b8d1">Predictability</span><span style="background:#bfe8c9">Consistency</span><span style="background:#c9b6f2">Recoverability</span><span style="background:#fbc59c">Responsiveness</span>
+        </div>
+        <p class="hand" style="margin:16px 0 0">notice the overlap: consistency, feedback and recovery show up in every list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="heuristics">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Nielsen&rsquo;s 10 usability heuristics</h3><span class="k">with a Wealth House example each</span></div>
+    <p class="reveal" style="max-width:70ch">Ten broad rules of thumb for interface design, used in heuristic evaluation: experts walk through the product and note where it breaks a heuristic. Each card shows what it means and how it applies to a property website.</p>
+    <div class="heur">
+      <article class="h reveal" style="--c:#f8de7e">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="6" y="8" width="108" height="54" rx="8" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"/><rect x="16" y="22" width="88" height="10" rx="5" fill="#e3dccf"/><rect x="16" y="22" width="58" height="10" rx="5" fill="#3fa35b"/><text x="16" y="52" font-family="Inter, sans-serif" font-size="11" fill="#1f1b16">124 homes found</text></svg>
+        <span class="n">1</span><h4>Visibility of system status</h4><p>Give users appropriate feedback about what is going on.</p><p class="eg">Live result count as filters change; &ldquo;Message sent, Sara replies within 1 hour&rdquo;.</p>
+      </article>
+      <article class="h reveal" style="--c:#b7d8f5">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="24" cy="35" r="16" fill="none" stroke="#1f1b16" stroke-width="2.5"/><path d="M10 30h28M10 40h28M24 19c-8 10-8 22 0 32M24 19c8 10 8 22 0 32" fill="none" stroke="#1f1b16" stroke-width="1.5"/><path d="M44 35h22" stroke="#1f1b16" stroke-width="2.5" stroke-dasharray="4 4"/><rect x="70" y="18" width="44" height="34" rx="6" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"/><text x="92" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1f1b16">AED</text></svg>
+        <span class="n">2</span><h4>Match between system and the real world</h4><p>Use words, concepts and order familiar to users.</p><p class="eg">&ldquo;Ready&rdquo; or &ldquo;Off-plan&rdquo;, &ldquo;4 cheques&rdquo;, community names buyers know.</p>
+      </article>
+      <article class="h reveal" style="--c:#f6b8d1">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M40 22H80a16 16 0 0 1 0 32H50" fill="none" stroke="#1f1b16" stroke-width="3" stroke-linecap="round"/><path d="M50 12 36 22l14 10" fill="none" stroke="#1f1b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="64" font-family="Caveat, cursive" font-size="16" fill="#1f1b16">undo &middot; back &middot; exit</text></svg>
+        <span class="n">3</span><h4>User control and freedom</h4><p>Support undo, redo and clear exits from unwanted states.</p><p class="eg">&ldquo;Clear all filters&rdquo;; closing the gallery returns to the same spot.</p>
+      </article>
+      <article class="h reveal" style="--c:#bfe8c9">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"><rect x="8" y="12" width="30" height="46" rx="4"/><rect x="45" y="12" width="30" height="46" rx="4"/><rect x="82" y="12" width="30" height="46" rx="4"/></g><g fill="#b7d8f5"><rect x="12" y="16" width="22" height="16"/><rect x="49" y="16" width="22" height="16"/><rect x="86" y="16" width="22" height="16"/></g><g stroke="#1f1b16" stroke-width="2"><path d="M12 40h20M49 40h20M86 40h20M12 48h14M49 48h14M86 48h14"/></g></svg>
+        <span class="n">4</span><h4>Consistency and standards</h4><p>Follow platform conventions with consistent words, situations and actions.</p><p class="eg">Every card shows price, beds, baths and sq ft in the same order.</p>
+      </article>
+      <article class="h reveal" style="--c:#c9b6f2">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 54c10-36 30 0 40-26s20 18 30-8 20 8 30-4" fill="none" stroke="#1f1b16" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M10 58H110" stroke="#1f1b16" stroke-width="3"/><text x="44" y="12" font-family="Caveat, cursive" font-size="13" fill="#1f1b16">newbie road</text><text x="40" y="70" font-family="Caveat, cursive" font-size="13" fill="#1f1b16">shortcut road</text></svg>
+        <span class="n">5</span><h4>Flexibility and efficiency of use</h4><p>Serve novices and experts with shortcuts, advanced tools and frequent actions.</p><p class="eg">Saved searches and alerts for returning investors; simple search for first-timers.</p>
+      </article>
+      <article class="h reveal" style="--c:#fbc59c">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"><ellipse cx="24" cy="42" rx="16" ry="22"/><ellipse cx="56" cy="46" rx="12" ry="17"/><ellipse cx="82" cy="50" rx="9" ry="13"/><ellipse cx="102" cy="54" rx="6" ry="9"/></g><path d="M102 22v18" stroke="#e8442e" stroke-width="2.5"/><text x="62" y="14" font-family="Caveat, cursive" font-size="14" fill="#1f1b16">the essence &rarr;</text></svg>
+        <span class="n">6</span><h4>Aesthetic and minimalist design</h4><p>Don&rsquo;t show irrelevant or rarely needed information; every extra element competes.</p><p class="eg">Lead with photos and key facts; tuck amenities and fees into sections.</p>
+      </article>
+      <article class="h reveal" style="--c:#f8de7e">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><g font-family="Inter, sans-serif" font-size="10" fill="#1f1b16"><rect x="6" y="14" width="44" height="18" rx="9" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/><text x="14" y="27">2 bed &times;</text><rect x="56" y="14" width="58" height="18" rx="9" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/><text x="63" y="27">Marina &times;</text><rect x="6" y="40" width="70" height="18" rx="9" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/><text x="13" y="53">&lt; AED 2M &times;</text></g></svg>
+        <span class="n">7</span><h4>Recognition rather than recall</h4><p>Make objects, actions and options visible to minimise memory load.</p><p class="eg">Active filters as chips; &ldquo;recently viewed&rdquo; homes.</p>
+      </article>
+      <article class="h reveal" style="--c:#b7d8f5">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 6 92 35 60 64 28 35z" fill="#f2c14e" stroke="#1f1b16" stroke-width="2.5"/><text x="60" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1f1b16">DEAD</text><text x="60" y="43" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1f1b16">END</text></svg>
+        <span class="n">8</span><h4>Error prevention</h4><p>Prevent problems from occurring, or confirm before users commit.</p><p class="eg">Max price can&rsquo;t be set below min; phone field accepts +971 and overseas numbers.</p>
+      </article>
+      <article class="h reveal" style="--c:#f6b8d1">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="10" width="104" height="50" rx="6" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"/><text x="16" y="30" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#e8442e">No homes match</text><text x="16" y="48" font-family="Inter, sans-serif" font-size="10" fill="#1f1b16">Try raising budget &rarr;</text></svg>
+        <span class="n">9</span><h4>Help users recognise, diagnose and recover from errors</h4><p>Plain-language error messages that say what went wrong and how to fix it.</p><p class="eg">Zero results suggests nearby areas or a wider budget, never a blank page.</p>
+      </article>
+      <article class="h reveal" style="--c:#bfe8c9">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="36" y="6" width="48" height="58" rx="4" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"/><text x="60" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1f1b16">HELP</text><path d="M44 34h32M44 42h28M44 50h30" stroke="#1f1b16" stroke-width="2"/></svg>
+        <span class="n">10</span><h4>Help and documentation</h4><p>Make help easy to find, search and focused on the task.</p><p class="eg">A short &ldquo;Buying in Dubai&rdquo; guide: fees, DLD transfer, mortgages for non-residents.</p>
+      </article>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Sources: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">NN/g, 10 usability heuristics for user interface design</a> &middot; illustrated summary at <a href="https://xd-i.com/tag/heuristics/">xd-i.com</a>. Wealth House examples are mine. <span class="tag r">R</span></p>
+
+    <div class="callout reveal" style="margin-top:30px">
+      <b>Summary.</b> Usability is how easy and pleasant something is to use; <b>useful = usability + utility</b>. Check it with the five components, measure it with qualitative and quantitative data, run formative tests on low-fi and summative tests on high-fi, and use Nielsen&rsquo;s 10 heuristics to spot problems early.
+    </div>
+    <p class="small muted" style="margin-top:14px">Course references: Quesenbery, W. (2003) <i>Dimensions of Usability</i>; <a href="https://www.interaction-design.org/">interaction-design.org</a>; <a href="https://www.usability.gov/what-and-why/user-experience.html">usability.gov, User Experience Basics</a>; Krug, S. <i>Don&rsquo;t Make Me Think, Revisited</i>; Norman, D. <i>The Design of Everyday Things</i> and <i>Emotional Design</i>.</p>
   </div>
 </section>
 
@@ -633,7 +956,7 @@
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Week 1</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 and 2</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>
