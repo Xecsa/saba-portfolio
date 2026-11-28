@@ -2,7 +2,7 @@
 
 Research, case studies and UX notes by Saba, product designer.
 
-Live site: https://xecsa.github.io/sabas-portfolio/
+Live site: https://xecsa.github.io/saba-portfolio/
 
 ## Pages
 
