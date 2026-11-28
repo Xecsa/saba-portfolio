@@ -97,6 +97,56 @@
   .checklist { list-style: none; padding: 0; margin: 0; }
   .checklist li { padding: 6px 0 6px 30px; position: relative; }
   .checklist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 5px; }
+  .phase-banner { display: grid; gap: 10px; padding: 34px 26px; border-radius: 28px; color: #1f1b16; background: var(--sky); position: relative; overflow: hidden; }
+  .phase-banner h2 { color: #1f1b16; margin: 0; font-size: clamp(32px, 5.4vw, 56px); }
+  .phase-banner p { margin: 0; max-width: 62ch; color: #3b342b; font-size: 18px; }
+  .phase-banner .eyebrow { color: #1f1b16; }
+  .phase-banner .big { position: absolute; right: 10px; bottom: -46px; font-family: var(--serif); font-size: 220px; opacity: .13; line-height: 1; }
+  .status-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .status-strip span { background: #fffdf8; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: #1f1b16; }
+  .loop-state { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); counter-reset: l; list-style: none; padding: 0; margin: 0; }
+  .loop-state li { counter-increment: l; background: var(--card); border-radius: 16px; padding: 14px 14px 14px 46px; box-shadow: var(--shadow); position: relative; font-size: 14px; }
+  .loop-state li::before { content: counter(l); position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .loop-state b { display: block; }
+  .loop-state .st { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .st.done { background: #1f7a4a; color: #fff; }
+  .st.now { background: #6a4cd6; color: #fff; }
+  .st.later { background: var(--paper-2); color: var(--ink-2); }
+  .goals4 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .goals4 .note { width: auto; }
+  .goals4 h4 { margin: 4px 0 6px; color: #1f1b16; }
+  .goals4 p { margin: 0 0 8px; font-size: 14px; color: #3b342b; }
+  .goals4 .hyp { font-family: var(--hand); font-size: 20px; line-height: 1.2; color: #1f1b16; }
+  .matrix td.c, .matrix th.c { text-align: center; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #6a4cd6; }
+  .dot.half { background: transparent; border: 2px solid #6a4cd6; }
+  .survey { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: q; }
+  .survey li { counter-increment: q; background: var(--card); border-radius: 14px; padding: 12px 14px 12px 44px; box-shadow: var(--shadow); position: relative; font-size: 14px; }
+  .survey li::before { content: "Q" counter(q); position: absolute; left: 12px; top: 12px; font-weight: 700; font-size: 12px; color: var(--accent); }
+  .survey .qt { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; color: #1f1b16; vertical-align: middle; }
+  .qt.open { background: #fffdf8; border: 1px solid #cfc6b8; }
+  .qt.closed { background: var(--yellow); }
+  .qt.check { background: var(--mint); }
+  .qt.scale { background: var(--sky); }
+  .survey .opts { display: block; font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+  .fixq { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .fixq > div { border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #1f1b16; }
+  .fixq ul { margin: 6px 0 0; padding-left: 18px; }
+  .guide { display: grid; gap: 10px; }
+  .guide .row { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: start; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .guide .row .t { font-family: var(--hand); font-size: 22px; color: var(--accent); line-height: 1; }
+  .guide .row b { display: block; }
+  .cards-sort { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cards-sort span { background: #fffdf8; color: #1f1b16; border: 1.5px solid #1f1b16; border-radius: 6px; padding: 5px 10px; font-size: 13px; box-shadow: 2px 2px 0 rgba(0,0,0,.15); }
+  .cards-sort span:nth-child(3n) { transform: rotate(-2deg); }
+  .cards-sort span:nth-child(4n) { transform: rotate(2deg); }
+  .req td:first-child { font-weight: 700; white-space: nowrap; }
+  .req .grp td { background: var(--paper-2); font-family: var(--serif); font-weight: 600; font-size: 15px; }
+  .req td { vertical-align: top; }
+  .pri { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .pri.must { background: #f2876b; color: #1f1b16; }
+  .pri.should { background: var(--yellow); color: #1f1b16; }
+  .pri.could { background: var(--mint); color: #1f1b16; }
 </style>
 </head>
 <body>
@@ -143,6 +193,8 @@
     <a href="#analytics">Analytics</a>
     <a href="#triangulate">Triangulate</a>
     <a href="#implications">Implications</a>
+    <a href="#phase3">Phase 3</a>
+    <a href="#p3-requirements">Requirements</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -153,7 +205,7 @@
 <section class="hero" style="padding-top:28px">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Case study · Discovery phase · Nov 2026</div>
+      <div class="eyebrow">Case study · Discovery to requirements · Nov 2026</div>
       <h1>Real estate industry <span class="hl">design research</span></h1>
       <p class="lede">Before designing a single screen for <b>Wealth House</b>, a real estate brokerage in Dubai, I studied who uses a brokerage website, what they are trying to get done and what gets in their way. The site has one main job: help people <b>browse property listings</b> and <b>view property details</b>.</p>
       <div class="legend" style="margin:18px 0 22px">
@@ -185,7 +237,7 @@
       </div>
       <div class="note peach bc4">
         <div class="small" style="color:#6b4426">method</div>
-        <p class="small" style="margin:6px 0 0">5 discovery steps from CST3180 (Introduction to UX): UX, factors, understanding use, sources of understanding, what to look for. Then triangulate.</p>
+        <p class="small" style="margin:6px 0 0">5 discovery steps from CST3180 (Introduction to UX): UX, factors, understanding use, sources of understanding, what to look for. Then triangulate. Phase 3: a <a href="#phase3" style="color:inherit">data gathering plan and requirements</a>.</p>
       </div>
     </div>
   </div>
@@ -1042,6 +1094,228 @@
   </div>
 </section>
 
+<!-- ================= PHASE 3 ================= -->
+<section id="phase3" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal">
+      <span class="eyebrow">Phase 3 &middot; User research &amp; requirements gathering</span>
+      <h2>From questions to requirements</h2>
+      <p>Discovery told us what to look for. Phase 3 plans how we collect the data, checks it from more than one angle, and turns what we know into requirements the design has to meet.</p>
+      <div class="status-strip"><span>Status: plan ready, fieldwork next</span><span>Draft requirements v0.1</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">3</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method from <a href="ux-library.html#data-gathering">Data gathering</a> and <a href="ux-library.html#requirements">Requirements</a> in my UX Library. Interviews, the survey and observations haven&rsquo;t run yet, so every requirement below is tagged with the evidence it rests on today.</p>
+
+    <h3 class="reveal" style="margin:40px 0 14px">Where we are in the loop</h3>
+    <ol class="loop-state reveal">
+      <li><b>Collect</b>Analytics and desk research done. Survey, interviews and observation planned.<br><span class="st done">part done</span></li>
+      <li><b>Analyse</b>Analytics read; findings on this page.<br><span class="st done">part done</span></li>
+      <li><b>Confirm</b>Every finding needs a second method before it&rsquo;s trusted.<br><span class="st now">this phase</span></li>
+      <li><b>Deliverables</b>Requirements v0.1 below; personas, empathy map and journey after interviews.<br><span class="st now">this phase</span></li>
+      <li><b>Repeat</b>Run complementary methods to fill the gaps.<br><span class="st later">next</span></li>
+      <li><b>Refine</b>Update requirements after each round.<br><span class="st later">ongoing</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="p3-goals">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">phase 3 &middot; goals</span>
+      <h2>What we need to find out</h2>
+      <p class="lede">Every data gathering session needs a goal and a hypothesis to test. These four come straight from the analytics.</p>
+    </div>
+    <div class="goals4">
+      <div class="note yellow tape reveal" style="--r:-1.5deg">
+        <span class="small" style="color:#5b5347">goal 1</span>
+        <h4>Why do 73% leave after one page?</h4>
+        <p>91% of visits land on the home page, and only 10% reach a property. <span class="tag v">V</span></p>
+        <div class="hyp">The home page doesn&rsquo;t show homes fast enough on a phone.</div>
+      </div>
+      <div class="note pink tape reveal" style="--r:1deg">
+        <span class="small" style="color:#6b2f47">goal 2</span>
+        <h4>Why don&rsquo;t property viewers get in touch?</h4>
+        <p>In 90 days, 1 visit went from a property to contact, and there were 0 form sends. <span class="tag v">V</span></p>
+        <div class="hyp">Contact is too far away, and the form opens email.</div>
+      </div>
+      <div class="note sky tape reveal" style="--r:-1deg">
+        <span class="small" style="color:#22425f">goal 3</span>
+        <h4>What do visitors from abroad need to trust a listing?</h4>
+        <p>47% of visitors are outside the UAE. <span class="tag v">V</span></p>
+        <div class="hyp">Proof it&rsquo;s real, their currency and an updated date.</div>
+      </div>
+      <div class="note mint tape reveal" style="--r:1.5deg">
+        <span class="small" style="color:#2f5a3a">goal 4</span>
+        <h4>How do people expect homes to be grouped?</h4>
+        <p>Buy and Rent pages get only 9% of visits. <span class="tag v">V</span></p>
+        <div class="hyp">Area first, then buy or rent, then budget.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p3-methods">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">phase 3 &middot; methods</span>
+      <h2>Data gathering plan</h2>
+      <p class="lede">We mix methods that balance each other: numbers and stories, individuals and groups, in person and remote.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:760px">
+        <thead><tr><th>Method</th><th>Who and how many</th><th>Answers goal</th><th>How</th><th>Balances</th></tr></thead>
+        <tbody>
+          <tr><td><b>Site analytics</b><br><span class="small muted">indirect observation</span> <span class="tag v">done</span></td><td>366 visitors, 90 days</td><td>1, 2</td><td>Next: name the Call, WhatsApp and Enquire buttons and add a listing-to-enquiry funnel</td><td>Quantitative, remote, what people do</td></tr>
+          <tr><td><b>Survey</b></td><td>30 to 50+ people, via Instagram, WhatsApp and a short pop-up on the site</td><td>3, 4</td><td>10 questions, about 5 minutes, English first (Arabic if the client confirms)</td><td>Quantitative, the wider audience</td></tr>
+          <tr><td><b>Semi-structured interviews</b></td><td>6 to 9: 2 investors abroad, 2 relocating families, 2 tenants, 1 to 2 luxury buyers</td><td>2, 3</td><td>45 minutes, remote or in person, in pairs, recorded with consent</td><td>Qualitative, individual, why</td></tr>
+          <tr><td><b>Contextual inquiry</b></td><td>3 to 4 people searching for real, plus 1 agent at their desk</td><td>1, 2</td><td>Up to 2 hours where they really search; principles: context, partnership, interpretation, focus</td><td>Behaviour in a real setting</td></tr>
+          <tr><td><b>Staff group session</b></td><td>Wealth House agents and admin (a focus group needs 6 to 12; with fewer, run it as a group interview)</td><td>2</td><td>60 minutes with a facilitator: questions clients ask first, how leads arrive</td><td>Group, insiders, tacit knowledge</td></tr>
+          <tr><td><b>Open card sort</b></td><td>About 15 people, online</td><td>4</td><td>30 cards, participants name their own groups, then a tree test</td><td>Mental models for navigation and filters</td></tr>
+          <tr><td><b>Competitor tasks</b><br><span class="small muted">controlled observation</span></td><td>5 people on Bayut and Property Finder</td><td>1, 3, 4</td><td>The 4 observation tasks from <a href="#step4">step 4</a>, with think-aloud</td><td>Behaviour against a benchmark</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="reveal" style="margin:36px 0 12px">Triangulation matrix</h3>
+    <p class="small muted reveal" style="margin:0 0 12px">A finding is marked <span class="tag v">Verified</span> only when at least two independent methods agree. <span class="dot" aria-hidden="true"></span> = main source, <span class="dot half" aria-hidden="true"></span> = supporting source.</p>
+    <div class="table-wrap reveal">
+      <table class="matrix" style="min-width:640px">
+        <thead><tr><th>Goal</th><th class="c">Analytics</th><th class="c">Survey</th><th class="c">Interviews</th><th class="c">Contextual</th><th class="c">Staff</th><th class="c">Card sort</th></tr></thead>
+        <tbody>
+          <tr><td>1 &middot; One-page visits</td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"></td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"></td><td class="c"></td></tr>
+          <tr><td>2 &middot; No enquiries</td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"></td></tr>
+          <tr><td>3 &middot; Trust from abroad</td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td><td class="c"></td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"></td></tr>
+          <tr><td>4 &middot; How homes are grouped</td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"><span class="dot half" role="img" aria-label="supporting"></span></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><span class="dot" role="img" aria-label="main"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="p3-instruments">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">phase 3 &middot; instruments</span>
+      <h2>Survey, interview guide and observation sheet</h2>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <h3 style="margin-top:0">Survey draft <span class="hand" style="font-size:20px;color:var(--accent)">10 questions, ~5 minutes</span></h3>
+        <ol class="survey">
+          <li>Where do you live now?<span class="qt closed">closed</span><span class="opts">Dubai &middot; elsewhere in the UAE &middot; GCC &middot; elsewhere</span></li>
+          <li>What are you looking to do?<span class="qt closed">closed, multi</span><span class="opts">Buy to live &middot; buy to invest &middot; rent &middot; sell &middot; just browsing</span></li>
+          <li>Have you bought or rented property in Dubai before?<span class="qt check">checklist</span><span class="opts">Yes &middot; No &middot; Don&rsquo;t know</span></li>
+          <li>Which device do you mostly use to look at property?<span class="qt closed">closed</span><span class="opts">Phone &middot; computer &middot; tablet</span></li>
+          <li>How important is each of these when you decide to contact an agent?<span class="qt scale">rating 1 to 5</span><span class="opts">Price &middot; photos &middot; floor plan &middot; map &middot; permit QR code &middot; updated date &middot; service charge</span></li>
+          <li>How would you prefer to contact an agent first?<span class="qt closed">closed</span><span class="opts">WhatsApp &middot; call &middot; email &middot; website form &middot; in person</span></li>
+          <li>How quickly do you expect a first reply?<span class="qt closed">closed</span><span class="opts">Within 15 minutes &middot; within an hour &middot; same day &middot; next day</span></li>
+          <li>Which of these do you use to look for property?<span class="qt check">checklist</span><span class="opts">Bayut &middot; Property Finder &middot; Dubizzle &middot; agency websites &middot; Instagram &middot; other</span></li>
+          <li>Think of the last property you stopped looking at online. What made you stop?<span class="qt open">open</span></li>
+          <li>What would make you trust a brokerage website?<span class="qt open">open</span></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-top:0">Spot it before we send it</h3>
+        <p class="small muted" style="margin-top:0">The same mistake as the lecture example, rewritten for this survey.</p>
+        <div class="fixq">
+          <div style="background:#fbd9cf"><b>&#10007; Before</b><br>How often do you browse property online? If yes, how often?<ul><li>Less than once a week</li><li>At least once a week</li><li>At least twice a month</li><li>More than 3 times a month</li></ul></div>
+          <div style="background:#d6f0dc"><b>&#10003; After</b><br>How often do you look at property online?<ul><li>Most days</li><li>A few times a week</li><li>About once a week</li><li>A few times a month</li><li>Less often</li><li>I don&rsquo;t look online</li></ul></div>
+        </div>
+        <p class="small" style="margin:8px 0 0">Fixed: the &ldquo;if yes&rdquo; filter is gone, the options no longer overlap, and there&rsquo;s a &ldquo;none&rdquo; answer.</p>
+
+        <h3 style="margin:28px 0 10px">Semi-structured interview guide</h3>
+        <div class="guide">
+          <div class="row"><span class="t">5 min</span><div><b>Warm-up</b>Consent to record. &ldquo;We&rsquo;re testing ideas, not you.&rdquo; Where they live, and what they&rsquo;re looking for.</div></div>
+          <div class="row"><span class="t">15 min</span><div><b>The last search</b>The <a href="#step4">step 4 questions</a>. Ask them to share their screen and show us.</div></div>
+          <div class="row"><span class="t">10 min</span><div><b>Trust</b>&ldquo;What made you believe a listing was real? When didn&rsquo;t you?&rdquo;</div></div>
+          <div class="row"><span class="t">10 min</span><div><b>Contact</b>&ldquo;Walk me through the last time you got in touch with an agent. What happened next?&rdquo;</div></div>
+          <div class="row"><span class="t">5 min</span><div><b>Wrap-up</b>&ldquo;Anything we should have asked?&rdquo; Thank them and ask whether they&rsquo;d join a usability test.</div></div>
+        </div>
+        <p class="small" style="margin:10px 0 0"><b>Agent version:</b> the first three questions clients ask &middot; where leads come from &middot; what slows a reply &middot; which listings sell themselves, and why. Watch them work as well, because experts can&rsquo;t always put what they know into words (tacit knowledge).</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:36px;align-items:start">
+      <div class="note yellow tape reveal" style="--r:-1deg;width:auto">
+        <h3 style="color:#1f1b16;margin-top:0">Observation sheet</h3>
+        <ul class="small" style="padding-left:18px;margin:0;color:#1f1b16">
+          <li><b>Who is present?</b> The person searching, plus anyone helping (a partner, family).</li>
+          <li><b>What is their role?</b> Who decides, and who shortlists?</li>
+          <li><b>What is happening?</b> Their search steps, pauses and workarounds.</li>
+          <li><b>When does it occur?</b> Commute, evening, weekend, time zone.</li>
+          <li><b>Where?</b> Phone on the move, or a laptop at home.</li>
+          <li><b>Why?</b> Their reason for each choice, asked afterwards.</li>
+          <li><b>How is it organised?</b> Tabs, screenshots, WhatsApp to family, spreadsheets.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-top:0">Guarding against bias</h3>
+        <p class="small" style="margin:0 0 8px"><b style="color:#c0532b">Hawthorne effect.</b> Use their own device and their own search, and start with a warm-up so they relax.</p>
+        <p class="small" style="margin:0 0 8px"><b style="color:#c0532b">Observer bias.</b> Two observers use the same coding sheet and compare notes before drawing conclusions.</p>
+        <p class="small" style="margin:0 0 8px"><b style="color:#c0532b">Halo effect.</b> Recruit people outside friends, family and Wealth House clients. Don&rsquo;t say whose site it is until the end.</p>
+        <p class="small" style="margin:0"><b style="color:#c0532b">Leading questions.</b> Ask &ldquo;what were you expecting?&rdquo;, never &ldquo;was that easy?&rdquo;</p>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin:36px 0 8px">Open card sort: sample cards</h3>
+    <p class="small muted reveal" style="margin:0 0 12px">About 15 people group these cards and name the groups. The results will set the navigation labels and the order of the filters. <span class="tag a">A</span> until run</p>
+    <div class="cards-sort reveal">
+      <span>Villa</span><span>Apartment</span><span>Townhouse</span><span>Penthouse</span><span>Off-plan</span><span>Ready to move in</span><span>Dubai Hills</span><span>Palm Jumeirah</span><span>Dubai Marina</span><span>Furnished</span><span>Number of cheques</span><span>Payment plan</span><span>Service charge</span><span>Mortgage calculator</span><span>Area guide</span><span>Schools nearby</span><span>Sell my home</span><span>Free valuation</span><span>Meet the agents</span><span>Book a viewing</span><span>Floor plan</span><span>Golden Visa</span><span>Short-term rental</span><span>New launches</span><span>Market news</span>
+    </div>
+  </div>
+</section>
+
+<section id="p3-requirements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">phase 3 &middot; deliverable</span>
+      <h2>Requirements v0.1</h2>
+      <p class="lede">What the site must do, and the limits it must work within. They say what, not how. Each one has a source, a priority and a fit criterion, so we&rsquo;ll know when it&rsquo;s met.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="req" style="min-width:860px">
+        <thead><tr><th>ID</th><th>Requirement</th><th>Source today</th><th>Priority</th><th>Fit criterion</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Functional: what the site should do</td></tr>
+          <tr><td>F-01</td><td>A visitor can start a search by area, buy or rent, property type and budget from the home page</td><td>91% land on home, 10% reach a property <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>5 of 5 test users start a search within 10 seconds</td></tr>
+          <tr><td>F-02</td><td>A visitor can filter results by bedrooms, price, status (ready or off-plan) and furnishing, and sees the result count change</td><td>Bayut and Property Finder benchmark <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>80% complete the filter task without help</td></tr>
+          <tr><td>F-03</td><td>A visitor can see every photo, the floor plan and any video on the property page itself</td><td>Gallery is a separate page (43 views) <span class="tag o">O</span></td><td><span class="pri must">Must</span></td><td>No separate gallery pages remain</td></tr>
+          <tr><td>F-04</td><td>A visitor can contact the named agent by WhatsApp, call or enquiry from any property page in one step, and the enquiry sends without opening email</td><td>0 form sends, 5 call or WhatsApp taps in 90 days <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>4 of 5 test users contact the agent in under 3 minutes</td></tr>
+          <tr><td>F-05</td><td>Social media posts open the exact property they show</td><td>Facebook 97% and Instagram 71% single-page visits <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>Single-page visits from social fall below 60%</td></tr>
+          <tr><td>F-06</td><td>A visitor can save a property or share it</td><td>Relocating family persona <span class="tag a">A</span></td><td><span class="pri should">Should</span></td><td>Confirmed in 3 or more interviews before we build it</td></tr>
+
+          <tr class="grp"><td colspan="5">Data: inputs and outputs</td></tr>
+          <tr><td>D-01</td><td>Every listing shows its price in AED, bedrooms, bathrooms, size in sq ft, community, status, reference number, DLD permit QR code and the date it was last updated</td><td>DLD QR rule since April 2023 <span class="tag v">V</span>; benchmark <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>100% of live listings pass a monthly data check</td></tr>
+          <tr><td>D-02</td><td>Prices can also be shown in the visitor&rsquo;s currency, with the date of the exchange rate</td><td>47% of visitors are outside the UAE <span class="tag v">V</span></td><td><span class="pri should">Should</span></td><td>Survey Q5 and interviews confirm it matters</td></tr>
+          <tr><td>D-03</td><td>Phone fields accept any country code. Every enquiry records which listing and which page it came from</td><td>Visitors from abroad <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>Test enquiries from 3 countries arrive with the listing ID</td></tr>
+          <tr><td>D-04</td><td>The Call, WhatsApp and Enquire buttons each have a named event, feeding a listing-to-enquiry funnel</td><td>No tracking IDs today <span class="tag o">O</span></td><td><span class="pri must">Must</span></td><td>The funnel shows in Framer Analytics</td></tr>
+
+          <tr class="grp"><td colspan="5">User: who will use it</td></tr>
+          <tr><td>U-01</td><td>Works for people new to Dubai and for frequent portal users alike: plain labels, the same terms Bayut and Property Finder use, nothing to learn</td><td>Personas <span class="tag a">A</span>; benchmark <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>Personas checked in 6 to 9 interviews</td></tr>
+          <tr><td>U-02</td><td>English at launch. Add Arabic only if the client&rsquo;s customers need it</td><td>89% English browsers <span class="tag v">V</span></td><td><span class="pri could">Could</span></td><td>Client confirms</td></tr>
+          <tr><td>U-03</td><td>Agents can add and update a listing in the Framer CMS without help from a designer</td><td>Staff are users too <span class="tag a">A</span></td><td><span class="pri should">Should</span></td><td>An agent publishes a listing in under 15 minutes</td></tr>
+
+          <tr class="grp"><td colspan="5">Usability: measurable goals</td></tr>
+          <tr><td>UX-01</td><td><b>Effectiveness:</b> first-time visitors on a phone find a suitable home and contact the agent</td><td>Goals 1 and 2</td><td><span class="pri must">Must</span></td><td>4 of 5 do it in under 3 minutes</td></tr>
+          <tr><td>UX-02</td><td><b>Learnability:</b> filters and terms feel familiar from the portals</td><td>Benchmark <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>Average SEQ score of 5.5 out of 7 or higher</td></tr>
+          <tr><td>UX-03</td><td><b>Efficiency:</b> fewer people leave after one page on mobile</td><td>Mobile 76% vs desktop 68% <span class="tag v">V</span></td><td><span class="pri should">Should</span></td><td>Mobile single-page share at or below 68% within 3 months of relaunch</td></tr>
+          <tr><td>UX-04</td><td><b>Credibility:</b> visitors believe the listings are real</td><td>Goal 3</td><td><span class="pri must">Must</span></td><td>4 of 5 rate &ldquo;I trust this listing&rdquo; 4 out of 5 or higher</td></tr>
+
+          <tr class="grp"><td colspan="5">Environmental: where it will be used</td></tr>
+          <tr><td>E-01</td><td><b>Physical:</b> readable on a phone in bright sun, between viewings</td><td>56% mobile <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>WCAG 2.2 AA contrast; touch targets at least 24 px (aim for 44 px)</td></tr>
+          <tr><td>E-02</td><td><b>Social:</b> families decide together, so a shared listing shows its photo and price in the WhatsApp preview</td><td>Persona <span class="tag a">A</span></td><td><span class="pri should">Should</span></td><td>The link preview shows image, price and area</td></tr>
+          <tr><td>E-03</td><td><b>Technical:</b> designed in Figma, built and hosted on Framer, with listings in the Framer CMS. Fast on mobile data from abroad</td><td>Live since the April 2026 draft <span class="tag v">V</span></td><td><span class="pri must">Must</span></td><td>Core Web Vitals &ldquo;good&rdquo;: largest contentful paint (LCP) of 2.5 seconds or less</td></tr>
+          <tr><td>E-04</td><td><b>Organisational:</b> someone owns each lead and each listing update. WhatsApp leads get a reply quickly, with an auto-reply out of hours (Dubai time)</td><td>Staff session <span class="tag a">A</span></td><td><span class="pri must">Must</span></td><td>Reply time agreed with the client, then tracked</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <p class="callout small reveal" style="margin:0"><b>Conflict to resolve:</b> D-01 and F-03 want everything on the property page, but E-03 needs the page fast on mobile data. Proposed: keep the key facts and contact above the fold, and load media lazily. <span class="tag r">R</span></p>
+      <p class="callout small reveal" style="margin:0"><b>What changes after fieldwork:</b> every <span class="tag a">A</span> becomes <span class="tag v">V</span> or gets dropped, priorities are re-ranked, and the fit criteria become the tasks for the <a href="ux-library.html#usability">phase 2 usability test</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= NEXT ================= -->
 <section id="next">
   <div class="wrap">
@@ -1054,7 +1328,7 @@
         <h3>Next steps</h3>
         <ol style="padding-left:20px;margin:0">
           <li>Confirm who the users are with Wealth House leadership and agents</li>
-          <li>Run 6 to 9 interviews, 4 to 6 observations and 2 to 3 staff interviews</li>
+          <li>Run the <a href="#p3-methods">phase 3 plan</a>: survey, 6 to 9 interviews, contextual inquiry, a staff session and a card sort</li>
           <li>Review 3 months of enquiries by channel</li>
           <li>Turn findings into validated personas, an empathy map and a journey map</li>
           <li>Prototype the listing card and details page, then test with 5 users</li>

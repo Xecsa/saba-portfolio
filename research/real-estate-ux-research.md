@@ -128,3 +128,24 @@ Which buyer group brings most revenue? Where does listing data live? Which langu
 - W3C, WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - Bayut TruCheck: https://www.bayut.com/mybayut/trucheck-bayut-uae
 - Property Finder verified listings: https://www.propertyfinder.ae/blog/propertyfinder-ae-sets-industry-benchmarks-with-the-release-of-verified-listings
+
+## Phase 3: User research & requirements gathering (Nov 2026)
+
+Status: plan ready, fieldwork next. Requirements v0.1 are tagged with the evidence they rest on today.
+
+**Goals and hypotheses**
+1. Why do 73% leave after one page? Hypothesis: the home page doesn't show homes fast enough on a phone.
+2. Why don't property viewers get in touch (1 property→contact visit, 0 form sends)? Hypothesis: contact is too far away and the form opens email.
+3. What do visitors from abroad (47%) need to trust a listing? Hypothesis: proof it's real, their currency, an updated date.
+4. How do people expect homes to be grouped? Hypothesis: area first, then buy or rent, then budget.
+
+**Methods:** analytics (done; add event names and a funnel), survey (30 to 50+, 10 questions), semi-structured interviews (6 to 9), contextual inquiry (3 to 4 people plus 1 agent), staff group session, open card sort (~15 people), competitor tasks (5 people). A finding is Verified only when two methods agree.
+
+**Requirements v0.1**
+- Functional: F-01 search from the home page; F-02 filters with a live count; F-03 media on the property page; F-04 one-step contact (WhatsApp, call, enquiry without opening email); F-05 social posts open the exact property; F-06 save and share (Should).
+- Data: D-01 price (AED), specs, community, status, reference number, DLD permit QR code, updated date; D-02 currency conversion (Should); D-03 international phone numbers, plus the listing ID on each enquiry; D-04 named button events and a funnel.
+- User: U-01 novice to frequent users, using portal terms; U-02 English first, Arabic if needed; U-03 agents update listings in the Framer CMS.
+- Usability: UX-01 4 of 5 find a home and contact the agent in under 3 minutes on mobile; UX-02 SEQ score of 5.5/7 or higher; UX-03 mobile single-page share at or below 68%; UX-04 4 of 5 trust the listing.
+- Environmental: E-01 sunlight readability, WCAG 2.2 AA; E-02 WhatsApp share preview; E-03 Figma to Framer, LCP of 2.5 s or less; E-04 lead ownership and reply time.
+
+Conflict: full media on the property page vs speed on mobile data. Proposed fix: key facts and contact above the fold, media loaded lazily.
