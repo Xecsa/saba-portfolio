@@ -287,6 +287,67 @@
   .scen dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 10px; margin: 8px 0 0; font-size: 13.5px; }
   .scen dt { font-weight: 700; }
   .scen dd { margin: 0; }
+  /* Phases 8 to 16 */
+  .letters { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--serif); font-size: 28px; font-weight: 600; }
+  .letters span { width: 44px; height: 52px; display: grid; place-items: center; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); }
+  .letters.chunked span:nth-child(3n) { margin-right: 14px; }
+  .stroop { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 800; font-size: 24px; letter-spacing: .02em; background: #fffdf8; border-radius: 14px; padding: 14px 16px; }
+  .vs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; background: #fffdf8; border-radius: 14px; padding: 12px; font-family: var(--sans); font-weight: 700; font-size: 18px; color: #6b6259; text-align: center; }
+  .vs .t { color: #c0392b; }
+  .vs.plain .t { color: #6b6259; }
+  .mem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mem > div { border-radius: 16px; padding: 14px; color: #1f1b16; position: relative; }
+  .mem > div b { font-family: var(--serif); font-size: 19px; display: block; }
+  .mem > div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .mem > div:not(:last-child)::after { content: "\2192"; position: absolute; right: -11px; top: 50%; transform: translate(50%, -50%); font-weight: 700; color: var(--ink); }
+  @media (max-width: 640px) { .mem { grid-template-columns: 1fr; } .mem > div:not(:last-child)::after { content: "\2193"; right: 50%; top: auto; bottom: -11px; transform: translate(50%, 50%); } }
+  .dd { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+  .dd text { font-family: var(--sans); fill: #1f1b16; }
+  .navtree { display: grid; gap: 10px; }
+  .navtree .root { justify-self: center; background: #1f1b16; color: #fffdf8; border-radius: 12px; padding: 8px 18px; font-weight: 700; }
+  .navtree .lvl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .navtree .lvl > div { background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 13.5px; border-top: 6px solid var(--c, #f8de7e); }
+  .navtree .lvl > div b { display: block; font-size: 15px; }
+  .navtree .lvl > div ul { margin: 6px 0 0; padding-left: 16px; }
+  .wire { display: grid; gap: 8px; background: #fffdf8; color: #1f1b16; border-radius: 14px; padding: 12px; border: 2px solid #1f1b16; font-size: 13px; }
+  .wire > div { border: 1.5px dashed #1f1b16; border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; align-items: flex-start; }
+  .wire > div i { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1f1b16; color: #fffdf8; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .wire .hero { min-height: 84px; background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(31,27,22,.06) 10px 12px); }
+  .wireflow { display: flex; gap: 10px; align-items: stretch; overflow-x: auto; padding-bottom: 6px; }
+  .wireflow > div { flex: 0 0 150px; background: #fffdf8; color: #1f1b16; border: 2px solid #1f1b16; border-radius: 16px 16px 10px 10px; padding: 10px; font-size: 12.5px; position: relative; }
+  .wireflow > div b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .wireflow > div small { display: block; margin-top: 6px; color: #6a4cd6; font-weight: 700; }
+  .wireflow > span { align-self: center; font-family: var(--hand); font-size: 22px; color: var(--accent); flex: none; }
+  .pat { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .pat article { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 8px solid var(--c, #b7d8f5); }
+  .pat h4 { margin: 0 0 6px; font-family: var(--serif); font-size: 20px; }
+  .pat dl { display: grid; grid-template-columns: 82px 1fr; gap: 6px 10px; margin: 0; font-size: 13.5px; }
+  .pat dt { font-weight: 700; }
+  .pat dd { margin: 0; }
+  .levels3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .levels3 > div { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .levels3 > div b { font-family: var(--serif); font-size: 20px; display: block; }
+  .levels3 > div span { font-size: 13.5px; color: #3b342b; display: block; margin-top: 4px; }
+  .levels3 > div p { margin: 8px 0 0; font-size: 13.5px; color: #1f1b16; }
+  .pairs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .pairs span { display: flex; justify-content: space-between; border-radius: 999px; overflow: hidden; font-weight: 700; font-size: 14px; color: #1f1b16; }
+  .pairs span i, .pairs span em { font-style: normal; flex: 1; text-align: center; padding: 6px 8px; }
+  .yn td.y { color: #1f7a4a; font-weight: 700; }
+  .yn td.n { color: #c0392b; font-weight: 700; }
+  :root[data-theme="dark"] .yn td.y { color: #7fd8a5; } :root[data-theme="dark"] .yn td.n { color: #ff9b8f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn td.y { color: #7fd8a5; } :root:not([data-theme="light"]) .yn td.n { color: #ff9b8f; } }
+  .yn td.p { color: #b5651d; font-weight: 700; }
+  :root[data-theme="dark"] .yn td.p { color: #f2b37a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn td.p { color: #f2b37a; } }
+  .sev { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .sev.s3 { background: #c0392b; } .sev.s2 { background: #b5651d; } .sev.s1 { background: #6b6259; }
+  .plan7 { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: p7; }
+  .plan7 > li { counter-increment: p7; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px 14px 58px; position: relative; font-size: 14.5px; }
+  .plan7 > li::before { content: counter(p7); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--c, #f8de7e); color: #1f1b16; font-family: var(--serif); font-weight: 600; display: grid; place-items: center; }
+  .plan7 > li b { display: block; font-size: 16px; }
+  .plan7 ul { margin: 6px 0 0; padding-left: 18px; }
+  .wheel { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+  .wheel text { font-family: var(--sans); font-size: 10px; font-weight: 700; fill: #1f1b16; }
 </style>
 </head>
 <body>
@@ -338,6 +399,15 @@
     <a href="#phase5">Personas</a>
     <a href="#phase6">User stories</a>
     <a href="#phase7">Journeys</a>
+    <a href="#phase8">Memory</a>
+    <a href="#phase9">Workflow</a>
+    <a href="#phase10">Patterns</a>
+    <a href="#phase11">Norman</a>
+    <a href="#phase12">Emotion</a>
+    <a href="#phase13">Social</a>
+    <a href="#phase14">Inclusion</a>
+    <a href="#phase15">Testing</a>
+    <a href="#phase16">Expert review</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -348,7 +418,7 @@
 <section class="hero" style="padding-top:28px">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Case study · Discovery to user journeys · Nov 2026</div>
+      <div class="eyebrow">Case study · Discovery to evaluation · Nov 2026</div>
       <h1>Real estate industry <span class="hl">design research</span></h1>
       <p class="lede">Before designing a single screen for <b>Wealth House</b>, a real estate brokerage in Dubai, I studied who uses a brokerage website, what they are trying to get done and what gets in their way. The site has one main job: help people <b>browse property listings</b> and <b>view property details</b>.</p>
       <div class="legend" style="margin:18px 0 22px">
@@ -2045,6 +2115,562 @@
   </div>
 </section>
 
+<!-- ================= PHASE 8 ================= -->
+<section id="phase8" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--lilac)">
+      <span class="eyebrow">Phase 8 &middot; Memory and attention</span>
+      <h2>Designing for a tired, distracted buyer</h2>
+      <p>David browses at 11 pm after work. Sara searches in a lunch break. Khalid looks between meetings. All three are working with short-term memory and divided attention, so the property page has to carry the load for them.</p>
+      <div class="status-strip"><span>Status: design rules v0.1</span><span>From desk research</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">8</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#memory-attention">Memory and attention</a> in my UX Library. Each principle becomes a design rule, linked to a story or requirement where one exists.</p>
+  </div>
+</section>
+
+<section id="p8-rules">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">rules</span>
+      <h2>Eight rules for the listing pages</h2>
+      <p class="lede">What each principle means for Wealth House, what the site does today, and what changes.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:820px;font-size:14px">
+        <thead><tr><th>Principle</th><th>Rule for Wealth House</th><th>Today</th><th>Links to</th></tr></thead>
+        <tbody>
+          <tr><td><b>Chunking, 5 &plusmn; 2</b></td><td>The key facts block holds five chunks, no more: price, bedrooms and bathrooms, size, community, status. Everything else goes below.</td><td>D-01 lists nine fields; they need grouping into five chunks</td><td>D-01, US-04</td></tr>
+          <tr><td><b>Primacy and recency</b></td><td>On a listing card, price comes first and the contact or save action last. In results, sort the best match first, not the newest ad.</td><td><span class="tag a">A</span> to check on the live cards</td><td>F-02</td></tr>
+          <tr><td><b>Recognition over recall</b></td><td>Show recently viewed homes and the last search as chips on the home page, so nobody has to remember an area name or a price range.</td><td>Not offered</td><td>US-11, new</td></tr>
+          <tr><td><b>Memory decay</b></td><td>The WhatsApp message carries the listing reference, so neither David nor the agent has to remember which flat it was.</td><td>Form opens an email app with nothing filled in</td><td>US-07</td></tr>
+          <tr><td><b>Post-completion error</b></td><td>After an enquiry, the confirmation shows the agent&rsquo;s name, reference and expected reply time, and offers &ldquo;Save this home&rdquo;. The goal (sending) shouldn&rsquo;t end the journey.</td><td>No confirmation, because the form never sends</td><td>US-07, US-11</td></tr>
+          <tr><td><b>Pop-out</b></td><td>Only two things use a strong colour on the property page: the permit badge and the WhatsApp button. Everything else stays neutral.</td><td><span class="tag a">A</span> to audit colour use</td><td>US-04, US-07</td></tr>
+          <tr><td><b>Change blindness</b></td><td>When a filter changes the results, the count animates and the first card is new. Without that cue people don&rsquo;t notice the list changed.</td><td>Not tested</td><td>F-02, US-02</td></tr>
+          <tr><td><b>No forced distraction</b></td><td>No pop-ups, newsletter overlays or chat bubbles over a listing. Khalid named pop-ups as a concern.</td><td><span class="tag a">A</span> to audit</td><td>Khalid persona</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="p8-chunks">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="num">chunking</span>
+        <h2>Nine fields, five chunks</h2>
+        <p class="lede">D-01 asks for nine facts on every listing. Read as a list, that&rsquo;s more than short-term memory holds. Grouped, it&rsquo;s five things a buyer can take in at a glance.</p>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><b>1 &middot; Price</b>AED 1,850,000 &middot; in your currency</div>
+        <div><b>2 &middot; Layout</b>1 bed &middot; 2 baths &middot; 812 sq ft</div>
+        <div><b>3 &middot; Where</b>Dubai Marina</div>
+        <div><b>4 &middot; Status</b>Ready &middot; updated 2 days ago</div>
+        <div><b>5 &middot; Proof</b>Permit QR &middot; ref WH-1042</div>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Illustrative values, not a real listing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHASE 9 ================= -->
+<section id="phase9" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--yellow)">
+      <span class="eyebrow">Phase 9 &middot; Design thinking and workflow</span>
+      <h2>From research to a clickable mock-up</h2>
+      <p>Where the case study sits in the design process, and the next four steps: a navigation model, page storylines, a wireflow and a clickable mock-up in Figma, ready to test.</p>
+      <div class="status-strip"><span>Status: IA and storylines v0.1</span><span>Wireframes next</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">9</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#design-thinking">Design thinking and workflow</a> in my UX Library.</p>
+  </div>
+</section>
+
+<section id="p9-where">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">process</span>
+      <h2>Where we are in the double diamond</h2>
+      <p class="lede">Phases 1 to 8 covered the first diamond from desk research. The interviews still have to happen before the problem definition is final, but the workflow can start on the parts the evidence already supports.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:700px;font-size:14px">
+        <thead><tr><th>Design thinking</th><th>Double diamond</th><th>Wealth House so far</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Empathise</td><td>Discover</td><td>Brief, desk research, analytics, data-gathering plan, proto-personas</td><td><span class="tag a">A</span> interviews not run</td></tr>
+          <tr><td>Define</td><td>Define</td><td>Requirements v0.1, task analysis, personas v0.2, 13 user stories, scenarios, journeys</td><td>Draft</td></tr>
+          <tr><td>Ideate</td><td>Develop</td><td>Design rules (phase 8), patterns (phase 10), Norman, emotion, social, inclusion</td><td>This round</td></tr>
+          <tr><td>Prototype</td><td>Develop</td><td>Navigation model and storylines below; wireframes and a Figma mock-up next</td><td>Started</td></tr>
+          <tr><td>Test</td><td>Deliver</td><td>Test plan (phase 15) and expert review (phase 16)</td><td>Planned</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="p9-nav">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 1</span>
+      <h2>Navigation model</h2>
+      <p class="lede">The pages of the site, built around the task analysis: start a search, scan results, judge a property, contact the agent. Area guides are new, for the family.</p>
+    </div>
+    <div class="navtree reveal">
+      <div class="root">Home</div>
+      <div class="lvl">
+        <div style="--c:#b7d8f5"><b>Buy</b><ul><li>Results (list and map)</li><li>Property page</li></ul></div>
+        <div style="--c:#bfe8c9"><b>Rent</b><ul><li>Results (list and map)</li><li>Property page</li></ul></div>
+        <div style="--c:#f8de7e"><b>Off-plan</b><ul><li>Projects</li><li>Project page</li></ul></div>
+        <div style="--c:#c9b6f2"><b>Areas</b><ul><li>Community guides: schools, commute, prices</li></ul></div>
+        <div style="--c:#f6b8d1"><b>Saved</b><ul><li>Shortlist</li><li>Recently viewed</li></ul></div>
+        <div style="--c:#fbc59c"><b>About and agents</b><ul><li>Team, licences</li><li>Contact</li></ul></div>
+      </div>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">Saved and Areas are new <span class="tag a">A</span>; they depend on the family&rsquo;s stories (US-03, US-10, US-11) being confirmed in interviews.</p>
+  </div>
+</section>
+
+<section id="p9-storylines">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 2</span>
+      <h2>Page storylines</h2>
+      <p class="lede">The two pages that matter most, each with a goal, a strategy and a storyline, translated straight into a wireframe outline.</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <div class="card"><h4 style="margin:0">Home page</h4>
+          <p class="small" style="margin:6px 0 0"><b>Main goal:</b> get a visitor into a search within 10 seconds (F-01), and show this is a real, licensed agency. <b>Strategy:</b> calm, premium and quick; one strong action.</p>
+        </div>
+        <div class="wire" style="margin-top:12px">
+          <div class="hero"><i>1</i>Search: buy or rent, area, type, budget, over a hero photo</div>
+          <div><i>2</i>Recently viewed and last search, if any (recognition, not recall)</div>
+          <div><i>3</i>Featured homes, each with permit badge and &ldquo;updated&rdquo; date</div>
+          <div><i>4</i>Area guides: Marina, Downtown, JVC, Ranches</div>
+          <div><i>5</i>Why Wealth House: licensed agents, reply time, WhatsApp</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card"><h4 style="margin:0">Property page</h4>
+          <p class="small" style="margin:6px 0 0"><b>Main goal:</b> let a buyer judge the home and reach the named agent in one step (F-03, F-04). <b>Strategy:</b> proof first, photos big, contact always in reach.</p>
+        </div>
+        <div class="wire" style="margin-top:12px">
+          <div class="hero"><i>1</i>Swipeable gallery with floor plan and video (US-05)</div>
+          <div><i>2</i>Five key-fact chunks, with permit QR and updated date (US-04)</div>
+          <div><i>3</i>Price in the visitor&rsquo;s currency, with fees (US-06)</div>
+          <div><i>4</i>Location, schools and commute (US-03)</div>
+          <div><i>5</i>Sticky bar: agent photo, WhatsApp, Call, Share (US-07, US-10)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p9-wireflow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">steps 3 &amp; 4</span>
+      <h2>Wireflow for David, then a clickable mock-up</h2>
+      <p class="lede">The future journey from phase 7, screen by screen. Each screen becomes a frame in Figma, linked into a clickable prototype for the usability test in phase 15.</p>
+    </div>
+    <div class="wireflow reveal" role="region" aria-label="Wireflow" tabindex="0">
+      <div><b>Instagram post</b>Marina 1-bed, link in bio<small>US-13</small></div><span>&rarr;</span>
+      <div><b>Property page</b>Gallery, five chunks, permit QR<small>US-04, 05</small></div><span>&rarr;</span>
+      <div><b>Cost panel</b>Price in USD with fees<small>US-06</small></div><span>&rarr;</span>
+      <div><b>WhatsApp</b>Message pre-filled with ref<small>US-07</small></div><span>&rarr;</span>
+      <div><b>Confirmation</b>Agent, reply time, save<small>US-07, 11</small></div><span>&rarr;</span>
+      <div><b>Viewing</b>Pick a video slot<small>US-08</small></div>
+    </div>
+    <p class="small reveal" style="margin-top:12px"><b>Fidelity plan:</b> paper sketches of the property page first (cheap, thrown away fast), then mid-fidelity wireframes in Figma, then a high-fidelity clickable mock-up using the live Framer styles for the test.</p>
+  </div>
+</section>
+
+<!-- ================= PHASE 10 ================= -->
+<section id="phase10" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--mint)">
+      <span class="eyebrow">Phase 10 &middot; Interaction design patterns</span>
+      <h2>Six patterns for Wealth House</h2>
+      <p>Proven solutions that property buyers already know from the portals, written in the problem, solution, example and usage format, so the team shares one language.</p>
+      <div class="status-strip"><span>Status: pattern set v0.1</span><span>Benchmarked, not tested</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">10</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#patterns">Interaction design patterns</a> in my UX Library. Familiar is intuitive: U-01 already asks for the same terms Bayut and Property Finder use.</p>
+  </div>
+</section>
+
+<section id="p10-patterns">
+  <div class="wrap">
+    <div class="pat">
+      <article class="reveal" style="--c:#b7d8f5"><h4>Search with autocomplete</h4><dl>
+        <dt>Problem</dt><dd>As a buyer new to Dubai, I don&rsquo;t know how areas are spelled or grouped.</dd>
+        <dt>Solution</dt><dd>One search field that suggests communities and buildings as you type, grouped by area.</dd>
+        <dt>Example</dt><dd>&ldquo;mar&rdquo; suggests Dubai Marina, Marina Gate, Marina Promenade.</dd>
+        <dt>Usage</dt><dd>Home and results. Not for price or bedrooms: use chips. Stories: US-01.</dd></dl></article>
+      <article class="reveal" style="--c:#bfe8c9"><h4>Filter with live count</h4><dl>
+        <dt>Problem</dt><dd>As an urgent tenant, I want to narrow results without losing track of how many are left.</dd>
+        <dt>Solution</dt><dd>A filter sheet whose button reads &ldquo;Show 23 homes&rdquo; and updates as you choose.</dd>
+        <dt>Example</dt><dd>Portal-style bottom sheet on mobile, side panel on desktop.</dd>
+        <dt>Usage</dt><dd>Results pages. Fights change blindness (phase 8). Stories: US-02.</dd></dl></article>
+      <article class="reveal" style="--c:#f6b8d1"><h4>Details-view gallery</h4><dl>
+        <dt>Problem</dt><dd>As a remote investor, I want to see every room without leaving the page.</dd>
+        <dt>Solution</dt><dd>A swipeable carousel with a counter, a floor plan tab and video, opening full-screen in place.</dd>
+        <dt>Example</dt><dd>&ldquo;4 / 18&rdquo; with swipe on mobile, arrows on desktop.</dd>
+        <dt>Usage</dt><dd>Property page. Replaces the separate gallery page. Stories: US-05.</dd></dl></article>
+      <article class="reveal" style="--c:#f8de7e"><h4>Sticky contact bar</h4><dl>
+        <dt>Problem</dt><dd>As any buyer, I want to reach the agent the moment I&rsquo;m ready, wherever I am on the page.</dd>
+        <dt>Solution</dt><dd>A bar fixed to the bottom on mobile: agent photo, WhatsApp, Call. A side card on desktop.</dd>
+        <dt>Example</dt><dd>Bottom bar with no more than three actions.</dd>
+        <dt>Usage</dt><dd>Property page only, not on results. Stories: US-07, US-09.</dd></dl></article>
+      <article class="reveal" style="--c:#c9b6f2"><h4>Breadcrumbs</h4><dl>
+        <dt>Problem</dt><dd>As a buyer arriving from Instagram, I land deep in the site and don&rsquo;t know where I am.</dd>
+        <dt>Solution</dt><dd>A trail at the top of the property page.</dd>
+        <dt>Example</dt><dd>Buy &rsaquo; Dubai Marina &rsaquo; 1-bed apartment</dd>
+        <dt>Usage</dt><dd>Property and area pages, so a deep link still offers a way to similar homes. Stories: US-13.</dd></dl></article>
+      <article class="reveal" style="--c:#fbc59c"><h4>Steps left</h4><dl>
+        <dt>Problem</dt><dd>As an urgent tenant, I want to book a viewing and know how much is left to do.</dd>
+        <dt>Solution</dt><dd>A three-step flow with a progress indicator: slot, details, confirm.</dd>
+        <dt>Example</dt><dd>&ldquo;Step 2 of 3&rdquo; above a short form.</dd>
+        <dt>Usage</dt><dd>Viewing booking only; enquiries stay one step. Stories: US-08.</dd></dl></article>
+    </div>
+    <div class="callout reveal" style="margin-top:18px"><b>Pattern not chosen: a bottom navigation bar.</b> It suits apps people return to daily. Most Wealth House visits are a few pages from social media or search, so a simple header menu and the sticky contact bar do more. Revisit if analytics show many returning visitors.</div>
+  </div>
+</section>
+
+<!-- ================= PHASE 11 ================= -->
+<section id="phase11" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--peach)">
+      <span class="eyebrow">Phase 11 &middot; Norman&rsquo;s guidelines</span>
+      <h2>The property page, against Norman&rsquo;s six</h2>
+      <p>Each principle checked against what we know about the live site, with the change it calls for. The property page is where buyers decide, so it&rsquo;s the page reviewed.</p>
+      <div class="status-strip"><span>Status: review v0.1</span><span>From known issues</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">11</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#norman">Norman&rsquo;s six principles</a> in my UX Library. &ldquo;Today&rdquo; uses only what the analytics and earlier phases already showed; anything not yet seen on the live site is marked <span class="tag a">A</span>.</p>
+  </div>
+</section>
+
+<section id="p11-review">
+  <div class="wrap">
+    <div class="table-wrap reveal">
+      <table style="min-width:820px;font-size:14px">
+        <thead><tr><th>Principle</th><th>Today</th><th>Change</th><th>Links to</th></tr></thead>
+        <tbody>
+          <tr><td><b>Consistency</b></td><td>The gallery opens on a separate page, so the property moves between two layouts <span class="tag o">O</span></td><td>One page, one layout. Use the portals&rsquo; terms (beds, baths, sq ft, ready, off-plan) everywhere</td><td>U-01, US-05</td></tr>
+          <tr><td><b>Affordances</b></td><td>&ldquo;Enquire&rdquo; looks like it sends a message, but opens an email app <span class="tag v">V</span></td><td>Buttons say what happens: &ldquo;WhatsApp Layla&rdquo;, &ldquo;Call Layla&rdquo;. Photos show a swipe hint and a counter</td><td>US-07, US-05</td></tr>
+          <tr><td><b>Feedback</b></td><td>No sign an enquiry was received; 0 form sends in 90 days <span class="tag v">V</span></td><td>An in-page confirmation with the agent&rsquo;s name, reference and reply time</td><td>US-07</td></tr>
+          <tr><td><b>Visibility</b></td><td>No permit or updated date in results <span class="tag a">A</span></td><td>Permit badge and &ldquo;updated&rdquo; date visible on every card and above the fold on the property page</td><td>US-04, D-01</td></tr>
+          <tr><td><b>Constraints</b></td><td>Phone field may reject overseas numbers <span class="tag a">A</span></td><td>Country-code picker defaulting from the browser; budget as a range slider so min can&rsquo;t exceed max</td><td>D-03, F-02</td></tr>
+          <tr><td><b>Mappings</b></td><td>Not yet reviewed</td><td>Map pins and the list stay in the same order and highlight together; the gallery counter matches swipe direction</td><td>US-03, US-05</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small reveal" style="margin-top:10px"><b>Biggest break:</b> affordance and feedback on the contact button. Together they explain why nobody has completed the enquiry form in 90 days. The sprint 1 story US-07 fixes both.</p>
+  </div>
+</section>
+
+<!-- ================= PHASE 12 ================= -->
+<section id="phase12" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--pink)">
+      <span class="eyebrow">Phase 12 &middot; Emotion and UX</span>
+      <h2>How buying a home should feel</h2>
+      <p>A home is the biggest purchase most people make. Trust, calm and pride matter as much as speed. This phase designs for each emotional level, and scores David&rsquo;s journeys with Plutchik&rsquo;s wheel.</p>
+      <div class="status-strip"><span>Status: emotional design brief v0.1</span><span>Scores are hypotheses</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">12</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#emotion">Emotion and UX</a> in my UX Library.</p>
+  </div>
+</section>
+
+<section id="p12-levels">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">Norman</span>
+      <h2>Three levels, three jobs</h2>
+    </div>
+    <div class="levels3 reveal">
+      <div style="background:#f6b8d1"><b>Visceral</b><span>First impression in the first second.</span><p>Large, bright, professional photos; calm, premium type; no clutter. Never use urgency tricks (&ldquo;only 1 left!&rdquo;): they break trust with exactly the buyers we want.</p></div>
+      <div style="background:#b7d8f5"><b>Behavioural</b><span>Does it work, without friction?</span><p>The sprint 1 stories: search in 10 seconds, gallery on the page, contact in one tap. This is where today&rsquo;s site loses people.</p></div>
+      <div style="background:#c9b6f2"><b>Reflective</b><span>How they feel about it afterwards.</span><p>David: &ldquo;I made a smart, safe investment.&rdquo; The family: &ldquo;We chose well for the kids.&rdquo; Support it with proof (permit QR) and a follow-up after the viewing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="p12-affordances">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="num">Hartson</span>
+        <h2>The WhatsApp button, four ways</h2>
+        <p class="lede">The single most important control on the site, checked against all four kinds of affordance.</p>
+      </div>
+    </div>
+    <div class="capture reveal" style="grid-template-columns:1fr">
+      <div><b>Cognitive</b>&ldquo;WhatsApp Layla&rdquo; with her photo, not &ldquo;Enquire&rdquo;: says who and how.</div>
+      <div><b>Physical</b>At least 44 px tall, in the thumb zone at the bottom of the screen (E-01).</div>
+      <div><b>Sensory</b>High contrast, readable in bright sun between viewings (E-01).</div>
+      <div><b>Functional</b>Opens WhatsApp with the listing reference and link already typed.</div>
+    </div>
+  </div>
+</section>
+
+<section id="p12-plutchik">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">Plutchik</span>
+      <h2>Scoring David&rsquo;s journeys</h2>
+      <p class="lede">Each step of the phase 7 journeys scored from &minus;3 to +3 with the wheel&rsquo;s rings. A first guess, to be replaced with what participants report in testing <span class="tag a">A</span>.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:760px;font-size:14px">
+        <thead><tr><th>Step</th><th>Today</th><th>Score</th><th>With the backlog</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Taps the Instagram post</td><td>Interest</td><td>+1</td><td>Interest</td><td>+1</td></tr>
+          <tr><td>Lands on the site</td><td>Annoyance: wrong page</td><td>&minus;1</td><td>Joy: it&rsquo;s the flat</td><td>+2</td></tr>
+          <tr><td>Checks if it&rsquo;s real</td><td>Apprehension: no proof</td><td>&minus;1</td><td>Trust: permit QR matches</td><td>+2</td></tr>
+          <tr><td>Looks at photos</td><td>Annoyance: lost his place</td><td>&minus;1</td><td>Anticipation: can picture it</td><td>+2</td></tr>
+          <tr><td>Works out the cost</td><td>Fear: hidden fees?</td><td>&minus;2</td><td>Acceptance: costs clear</td><td>+1</td></tr>
+          <tr><td>Contacts the agent</td><td>Anger: email app at midnight</td><td>&minus;2</td><td>Trust: one tap, named agent</td><td>+2</td></tr>
+          <tr><td>Waits for a reply</td><td>Rage: gives up, goes to Bayut</td><td>&minus;3</td><td>Apprehension: will they reply?</td><td>&minus;1</td></tr>
+          <tr><td><b>Total</b></td><td></td><td><b>&minus;9</b></td><td></td><td><b>+9</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small reveal" style="margin-top:10px">The one negative left is the wait for a reply, the same service gap found in phase 7. Jordan&rsquo;s pleasures add a check per persona: <b>socio</b> for the family (deciding together, US-10), <b>ideo</b> for David (a sound investment), <b>psycho</b> for Sara (fast and certain), and <b>physio</b> barely applies online, beyond beautiful photos.</p>
+  </div>
+</section>
+
+<!-- ================= PHASE 13 ================= -->
+<section id="phase13" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--sky)">
+      <span class="eyebrow">Phase 13 &middot; Social translucence and common ground</span>
+      <h2>Making the agent visible, and the listing shared</h2>
+      <p>Buying a home is a conversation between a buyer, an agent and often a family. Online, the cues that build trust in person disappear. This phase designs them back in, honestly.</p>
+      <div class="status-strip"><span>Status: design rules v0.1</span><span>Check with staff</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">13</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#social">Designing for social interaction</a> in my UX Library.</p>
+  </div>
+</section>
+
+<section id="p13-translucence">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">translucence</span>
+      <h2>Visibility, awareness, accountability</h2>
+      <p class="lede">In a real agency you see the staff, how busy they are and who you&rsquo;re dealing with. On the site you see none of it.</p>
+    </div>
+    <div class="inv reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <div style="background:#b7d8f5"><i>Visibility</i><span>Show the named agent, their photo, languages and RERA licence on every listing. Show when the listing was last updated.</span></div>
+      <div style="background:#bfe8c9"><i>Awareness</i><span>Show the agent&rsquo;s usual reply time (&ldquo;usually replies within 2 hours, 9 am to 9 pm Dubai time&rdquo;), so an overseas buyer knows what to expect.</span></div>
+      <div style="background:#f8de7e"><i>Accountability</i><span>A public reply time makes agents accountable for it. That&rsquo;s the service target from phase 7, made visible.</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="callout reveal"><b>Honest signals only.</b> &ldquo;12 people are viewing this&rdquo; would be social information, but invented or inflated counts are a dark pattern and would destroy trust. Use only true, checkable facts: listed date, updated date, reply time.</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>Privacy, per persona.</b> Khalid wants the opposite of visibility: a private call back, no public saved lists, no remarketing pop-ups (US-09). Different levels of visibility suit different people.</div>
+    </div>
+  </div>
+</section>
+
+<section id="p13-ground">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">common ground</span>
+      <h2>Which channel for which conversation</h2>
+      <p class="lede">Clark and Brennan&rsquo;s constraints applied to the ways a buyer can reach Wealth House. Each channel has a different grounding cost.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="yn" style="min-width:760px;font-size:13.5px">
+        <thead><tr><th>Constraint</th><th>WhatsApp</th><th>Phone call</th><th>Email form</th><th>Video viewing</th><th>In person</th></tr></thead>
+        <tbody>
+          <tr><td>Visibility</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Audibility</td><td>voice notes</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Contemporality</td><td>when online</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Simultaneity</td><td class="n">no</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td></tr>
+          <tr><td>Reviewability</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td></tr>
+          <tr><td>Revisability</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td></tr>
+          <tr><td>Works across time zones</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td><td>booked</td><td class="n">no</td></tr>
+          <tr><td><b>Best for</b></td><td>First contact, sharing listings</td><td>Sara, same-day</td><td>Formal documents</td><td>David, remote viewing</td><td>Final viewing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="card reveal"><h4 style="margin:0">Shared reference = common ground</h4><p class="small" style="margin:6px 0 0">Like Ben and Ann&rsquo;s linked scrolling: the listing reference and link in every WhatsApp message means buyer and agent are looking at the same flat. Same for the family: the shared preview (US-10) shows both partners the same photo and price.</p></div>
+      <div class="card reveal"><h4 style="margin:0">Pointing on a video viewing</h4><p class="small" style="margin:6px 0 0">On a video call David can say &ldquo;show me that corner&rdquo;: the channel supports deixis. Brief agents to narrate what&rsquo;s on screen and confirm afterwards in WhatsApp, so the conversation becomes reviewable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHASE 14 ================= -->
+<section id="phase14" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--lime)">
+      <span class="eyebrow">Phase 14 &middot; Design for inclusion</span>
+      <h2>Who could the site shut out?</h2>
+      <p>An exclusion audit of the property page, in the style of the Cambridge Inclusive Design Toolkit: perceptual, cognitive and motor, plus the access gaps of buyers abroad.</p>
+      <div class="status-strip"><span>Status: exclusion audit v0.1</span><span>Toolkit-style inspection</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">14</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#inclusion">Design for inclusion</a> in my UX Library. Requirements E-01 (readable in sun, contrast, touch targets) and U-01 (plain, familiar terms) already point this way.</p>
+  </div>
+</section>
+
+<section id="p14-audit">
+  <div class="wrap">
+    <div class="table-wrap reveal">
+      <table style="min-width:840px;font-size:14px">
+        <thead><tr><th>Who could be excluded</th><th>Where on the page</th><th>Design response</th><th>Links to</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4" style="background:rgba(106,76,214,.08);font-weight:700">Perceptual</td></tr>
+          <tr><td>Low vision, or anyone outdoors in Dubai sun</td><td>Grey text on photos; small prices</td><td>WCAG 2.2 AA contrast; no text over photos without a scrim; price at least 20 px</td><td>E-01</td></tr>
+          <tr><td>Colour-blind buyers (about 1 in 12 men)</td><td>Status shown only by colour (ready, off-plan, rented)</td><td>Every status has a word and an icon, not just a colour, like the remote that needs shaped buttons</td><td>D-01</td></tr>
+          <tr><td>Reduced visual field or screen magnifier users</td><td>Key facts spread across the page</td><td>The five key-fact chunks sit together in one column (phase 8)</td><td>D-01</td></tr>
+          <tr><td>Blind buyers using a screen reader</td><td>Gallery and map</td><td>Alt text per photo (&ldquo;Living room, sea view&rdquo;), a text list of rooms, and the map&rsquo;s schools also as a list</td><td>US-05, US-03</td></tr>
+          <tr><td colspan="4" style="background:rgba(106,76,214,.08);font-weight:700">Cognitive</td></tr>
+          <tr><td>Buyers reading in a second language</td><td>Jargon: &ldquo;DLD&rdquo;, &ldquo;Ejari&rdquo;, &ldquo;service charge&rdquo;</td><td>Plain words with a one-line explanation on tap; icons beside text (non-text equivalents)</td><td>U-01, U-02</td></tr>
+          <tr><td>Anyone tired or interrupted (memory load)</td><td>Long enquiry form</td><td>One-tap WhatsApp; recently viewed homes; nothing to remember between pages</td><td>US-07, phase 8</td></tr>
+          <tr><td colspan="4" style="background:rgba(106,76,214,.08);font-weight:700">Motor</td></tr>
+          <tr><td>Hypokinetic or hyperkinetic movement; one-handed phone use</td><td>Small gallery arrows, close-together buttons</td><td>Targets at least 44 px with space between; swipe and buttons both work; contact bar in the thumb zone</td><td>E-01, US-05</td></tr>
+          <tr><td colspan="4" style="background:rgba(106,76,214,.08);font-weight:700">Access and the digital divide</td></tr>
+          <tr><td>Buyers abroad on slow or costly mobile data</td><td>Heavy photos and video</td><td>Compressed images, video on tap only, page usable before the gallery loads</td><td>E-03</td></tr>
+          <tr><td>Buyers without WhatsApp, or who prefer a call</td><td>Contact options</td><td>Call and an in-page enquiry always sit next to WhatsApp</td><td>F-04</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small reveal" style="margin-top:10px"><b>Multiple impairments:</b> David at 44 and Khalid at 52 are at the age when reading small text up close gets harder, so text size and contrast serve the primary persona, not just an edge case. Next: run the toolkit&rsquo;s contrast and colour-blindness simulations on the Figma mock-up, and include one participant who uses a screen reader or magnifier in testing.</p>
+  </div>
+</section>
+
+<!-- ================= PHASE 15 ================= -->
+<section id="phase15" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--yellow)">
+      <span class="eyebrow">Phase 15 &middot; Usability testing</span>
+      <h2>The usability test plan</h2>
+      <p>A formative test of the clickable mock-up from phase 9, planned with the seven-choice framework. The tasks are the four persona scenarios from phase 7; the forms are the usability testing kit.</p>
+      <div class="status-strip"><span>Status: plan v1.0</span><span>Not yet run</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">15</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#usability-testing">Usability testing</a> in my UX Library. Ethics and consent forms: <a href="ux-library.html#testing-kit">usability testing kit</a>.</p>
+  </div>
+</section>
+
+<section id="p15-plan">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <ol class="plan7">
+        <li style="--c:#f8de7e"><b>Objectives</b>Formative: find the problems that stop a first-time visitor finding a home and contacting the agent on a phone.
+          <ul class="small"><li>H1: 4 of 5 contact the agent in under 3 minutes (UX-01)</li><li>H2: average SEQ of 5.5 or more (UX-02)</li><li>H3: 4 of 5 rate &ldquo;I trust this listing&rdquo; 4 or more (UX-04)</li></ul></li>
+        <li style="--c:#f6b8d1"><b>Participants</b>8: two per persona (remote buyers, relocating families, high-end buyers, urgent tenants), including at least two abroad and one who uses a screen reader or magnifier. Recruited through the phase 3 survey. Consent and debrief forms from the kit.</li>
+        <li style="--c:#b7d8f5"><b>Environment</b>Remote, moderated, over video with screen share, on the participant&rsquo;s own phone: the field, where they&rsquo;d really use it. Two in person in Dubai.</li>
+        <li style="--c:#bfe8c9"><b>Scenarios</b>The four persona scenarios from phase 7.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <ol class="plan7" start="5" style="counter-reset:p7 4">
+        <li style="--c:#bfe8c9"><b>Tasks</b><ul class="small"><li>T1: From the Instagram post, find out if this flat is still available.</li><li>T2: Find what it would cost you in total.</li><li>T3: Ask the agent for a video viewing.</li><li>T4: Find an available one-bed in Business Bay under your budget and book a viewing for 6 pm.</li><li>T5: Share two homes with your partner and decide which is closer to a good school.</li></ul></li>
+        <li style="--c:#c9b6f2"><b>Questionnaires</b>Before: a short screener and demographics. After each task: SEQ (1 to 7). At the end: SUS, the trust rating, and a short interview.</li>
+        <li style="--c:#fbc59c"><b>Data and analysis</b>Time on task, completion, errors and taps per task (mean, mode, percentage). Think aloud plus cooperative-evaluation probes; problems grouped by theme per task, counted by number of users, rated for severity.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="p15-report">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">report</span>
+      <h2>Results template</h2>
+      <p class="lede">Filled in after the sessions. Empty until then: no numbers are invented.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:760px;font-size:14px">
+        <thead><tr><th>Task</th><th>Completed</th><th>Mean time</th><th>Mean SEQ</th><th>Top problem (users)</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>T1 Is it available?</td><td>&ndash; / 8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>T2 Total cost</td><td>&ndash; / 8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>T3 Video viewing</td><td>&ndash; / 8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>T4 Book for 6 pm</td><td>&ndash; / 8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>T5 Share and decide</td><td>&ndash; / 8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="callout reveal"><b>Questions we won&rsquo;t ask.</b> &ldquo;What else would you like?&rdquo;, &ldquo;What&rsquo;s wrong with it?&rdquo; and &ldquo;What did you like?&rdquo; rarely give useful data. We watch behaviour and probe: &ldquo;What do you expect to happen if you tap that?&rdquo;</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>Feeding back.</b> Results fill the UXI matrix (task completion, SUS and NPS per persona, phase 6), replace the guessed emotions in the journeys (phase 7) and the Plutchik scores (phase 12), and check the expert review below for false positives and negatives.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHASE 16 ================= -->
+<section id="phase16" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--lilac)">
+      <span class="eyebrow">Phase 16 &middot; Inspection methods</span>
+      <h2>Expert review of the live site</h2>
+      <p>A first heuristic evaluation and a cognitive walkthrough of David&rsquo;s key task on today&rsquo;s site, before any users are tested.</p>
+      <div class="status-strip"><span>Status: 1 of 3 to 5 evaluators</span><span>Live site</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">16</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#inspection">Inspection methods</a> in my UX Library. This is one evaluator&rsquo;s pass, limited to issues already observed in the analytics and earlier phases. It needs 2 to 4 more evaluators working independently before the findings are merged.</p>
+  </div>
+</section>
+
+<section id="p16-he">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">heuristic evaluation</span>
+      <h2>Findings so far</h2>
+      <p class="lede">Each finding: the feature, what the user is trying to do, the problem, the heuristic, severity and a fix.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:900px;font-size:14px">
+        <thead><tr><th>Feature</th><th>User is trying to</th><th>Problem</th><th>Heuristic</th><th>Severity</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Enquire button</td><td>Contact the agent</td><td>Opens the phone&rsquo;s email app instead of sending; 0 sends in 90 days</td><td>Match with the real world; visibility of system status</td><td><span class="sev s3">Severe</span></td><td>US-07: WhatsApp, Call and an in-page form with confirmation</td></tr>
+          <tr><td>Social links</td><td>See the property in the post</td><td>Land on the home page; must search again</td><td>Recognition rather than recall</td><td><span class="sev s3">Severe</span></td><td>US-13: deep link to the property</td></tr>
+          <tr><td>Gallery</td><td>See all photos</td><td>Opens a separate page; back loses the place</td><td>User control and freedom; consistency</td><td><span class="sev s2">Repeated</span></td><td>US-05: gallery in place</td></tr>
+          <tr><td>Price</td><td>Know the cost in their currency</td><td>AED only, no fees</td><td>Match with the real world</td><td><span class="sev s2">Repeated</span></td><td>US-06: currency and fees</td></tr>
+          <tr><td>Listing cards</td><td>Know a listing is genuine and current</td><td>No permit or updated date <span class="tag a">A</span> to confirm</td><td>Visibility of system status</td><td><span class="sev s1">Minor</span></td><td>US-04: permit badge and date</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="p16-cw">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">cognitive walkthrough</span>
+      <h2>&ldquo;Ask the agent about the flat in the post&rdquo;</h2>
+      <p class="lede">User: David, an experienced investor, new to Dubai, on his phone. The correct action sequence on today&rsquo;s site, with a success or failure story at each step.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="yn" style="min-width:860px;font-size:14px">
+        <thead><tr><th>Step</th><th>Knows what to do?</th><th>Understands the feedback?</th><th>Story</th></tr></thead>
+        <tbody>
+          <tr><td>1 Tap the post&rsquo;s link</td><td class="y">Yes</td><td class="n">No</td><td><b>Failure.</b> He expects the flat and gets the home page. Nothing tells him where the flat went.</td></tr>
+          <tr><td>2 Search Dubai Marina, 1 bed, buy</td><td class="p">Partly</td><td class="y">Yes</td><td><b>Success, at a cost.</b> The search is familiar from the portals, but he has to remember details from the post.</td></tr>
+          <tr><td>3 Pick the right card</td><td class="p">Partly</td><td class="p">Partly</td><td><b>Risk.</b> Several similar flats; without the reference he can&rsquo;t be sure it&rsquo;s the one.</td></tr>
+          <tr><td>4 Tap Enquire</td><td class="y">Yes</td><td class="n">No</td><td><b>Failure.</b> He&rsquo;s trying the right thing, the action is visible, but the email app opening is not the feedback he expects. Most people abandon here.</td></tr>
+          <tr><td>5 Send the email</td><td class="n">No</td><td class="n">No</td><td><b>Failure.</b> Empty message, no reference, no idea who will read it or when.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="callout reveal"><b>What the two inspections agree on.</b> Both put the contact step and the social landing page first. Both are sprint 1 stories (US-07, US-13), which is a good sign the backlog is pointed at the right problems.</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>Next.</b> Recruit 2 to 4 more evaluators with the heuristic form, merge findings, then compare with the phase 15 test to find false positives (predicted, but users coped) and false negatives (users struggled, experts missed it).</div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= NEXT ================= -->
 <section id="next">
   <div class="wrap">
@@ -2061,7 +2687,7 @@
           <li>Review 3 months of enquiries by channel</li>
           <li>Turn findings into validated personas, an empathy map, and journey maps with real quotes</li>
           <li>Estimate the user stories with a developer and plan sprint 1</li>
-          <li>Prototype the listing card and details page, then test with 5 users</li>
+          <li>Build the Figma mock-up from the phase 9 storylines, then run the phase 15 test with 8 users and the phase 16 expert review</li>
         </ol>
       </div>
       <div class="note pink tape" style="--r:1deg">

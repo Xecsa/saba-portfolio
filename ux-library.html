@@ -390,6 +390,67 @@
   .scen dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 10px; margin: 8px 0 0; font-size: 13.5px; }
   .scen dt { font-weight: 700; }
   .scen dd { margin: 0; }
+  /* Phases 8 to 16 */
+  .letters { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--serif); font-size: 28px; font-weight: 600; }
+  .letters span { width: 44px; height: 52px; display: grid; place-items: center; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); }
+  .letters.chunked span:nth-child(3n) { margin-right: 14px; }
+  .stroop { display: flex; flex-wrap: wrap; gap: 6px 16px; font-weight: 800; font-size: 24px; letter-spacing: .02em; background: #fffdf8; border-radius: 14px; padding: 14px 16px; }
+  .vs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; background: #fffdf8; border-radius: 14px; padding: 12px; font-family: var(--sans); font-weight: 700; font-size: 18px; color: #6b6259; text-align: center; }
+  .vs .t { color: #c0392b; }
+  .vs.plain .t { color: #6b6259; }
+  .mem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mem > div { border-radius: 16px; padding: 14px; color: #1f1b16; position: relative; }
+  .mem > div b { font-family: var(--serif); font-size: 19px; display: block; }
+  .mem > div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .mem > div:not(:last-child)::after { content: "\2192"; position: absolute; right: -11px; top: 50%; transform: translate(50%, -50%); font-weight: 700; color: var(--ink); }
+  @media (max-width: 640px) { .mem { grid-template-columns: 1fr; } .mem > div:not(:last-child)::after { content: "\2193"; right: 50%; top: auto; bottom: -11px; transform: translate(50%, 50%); } }
+  .dd { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+  .dd text { font-family: var(--sans); fill: #1f1b16; }
+  .navtree { display: grid; gap: 10px; }
+  .navtree .root { justify-self: center; background: #1f1b16; color: #fffdf8; border-radius: 12px; padding: 8px 18px; font-weight: 700; }
+  .navtree .lvl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .navtree .lvl > div { background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 13.5px; border-top: 6px solid var(--c, #f8de7e); }
+  .navtree .lvl > div b { display: block; font-size: 15px; }
+  .navtree .lvl > div ul { margin: 6px 0 0; padding-left: 16px; }
+  .wire { display: grid; gap: 8px; background: #fffdf8; color: #1f1b16; border-radius: 14px; padding: 12px; border: 2px solid #1f1b16; font-size: 13px; }
+  .wire > div { border: 1.5px dashed #1f1b16; border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; align-items: flex-start; }
+  .wire > div i { font-style: normal; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1f1b16; color: #fffdf8; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .wire .hero { min-height: 84px; background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(31,27,22,.06) 10px 12px); }
+  .wireflow { display: flex; gap: 10px; align-items: stretch; overflow-x: auto; padding-bottom: 6px; }
+  .wireflow > div { flex: 0 0 150px; background: #fffdf8; color: #1f1b16; border: 2px solid #1f1b16; border-radius: 16px 16px 10px 10px; padding: 10px; font-size: 12.5px; position: relative; }
+  .wireflow > div b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .wireflow > div small { display: block; margin-top: 6px; color: #6a4cd6; font-weight: 700; }
+  .wireflow > span { align-self: center; font-family: var(--hand); font-size: 22px; color: var(--accent); flex: none; }
+  .pat { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .pat article { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 8px solid var(--c, #b7d8f5); }
+  .pat h4 { margin: 0 0 6px; font-family: var(--serif); font-size: 20px; }
+  .pat dl { display: grid; grid-template-columns: 82px 1fr; gap: 6px 10px; margin: 0; font-size: 13.5px; }
+  .pat dt { font-weight: 700; }
+  .pat dd { margin: 0; }
+  .levels3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .levels3 > div { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .levels3 > div b { font-family: var(--serif); font-size: 20px; display: block; }
+  .levels3 > div span { font-size: 13.5px; color: #3b342b; display: block; margin-top: 4px; }
+  .levels3 > div p { margin: 8px 0 0; font-size: 13.5px; color: #1f1b16; }
+  .pairs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .pairs span { display: flex; justify-content: space-between; border-radius: 999px; overflow: hidden; font-weight: 700; font-size: 14px; color: #1f1b16; }
+  .pairs span i, .pairs span em { font-style: normal; flex: 1; text-align: center; padding: 6px 8px; }
+  .yn td.y { color: #1f7a4a; font-weight: 700; }
+  .yn td.n { color: #c0392b; font-weight: 700; }
+  :root[data-theme="dark"] .yn td.y { color: #7fd8a5; } :root[data-theme="dark"] .yn td.n { color: #ff9b8f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn td.y { color: #7fd8a5; } :root:not([data-theme="light"]) .yn td.n { color: #ff9b8f; } }
+  .yn td.p { color: #b5651d; font-weight: 700; }
+  :root[data-theme="dark"] .yn td.p { color: #f2b37a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yn td.p { color: #f2b37a; } }
+  .sev { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .sev.s3 { background: #c0392b; } .sev.s2 { background: #b5651d; } .sev.s1 { background: #6b6259; }
+  .plan7 { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: p7; }
+  .plan7 > li { counter-increment: p7; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px 14px 58px; position: relative; font-size: 14.5px; }
+  .plan7 > li::before { content: counter(p7); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--c, #f8de7e); color: #1f1b16; font-family: var(--serif); font-weight: 600; display: grid; place-items: center; }
+  .plan7 > li b { display: block; font-size: 16px; }
+  .plan7 ul { margin: 6px 0 0; padding-left: 18px; }
+  .wheel { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+  .wheel text { font-family: var(--sans); font-size: 10px; font-weight: 700; fill: #1f1b16; }
 </style>
 </head>
 <body>
@@ -439,6 +500,15 @@
     <a href="#uxi-matrix">UXI matrix</a>
     <a href="#scenarios">Scenarios</a>
     <a href="#user-journeys">User journeys</a>
+    <a href="#memory-attention">Memory &amp; attention</a>
+    <a href="#design-thinking">Design thinking</a>
+    <a href="#patterns">Patterns</a>
+    <a href="#norman">Norman</a>
+    <a href="#emotion">Emotion</a>
+    <a href="#social">Social</a>
+    <a href="#inclusion">Inclusion</a>
+    <a href="#usability-testing">Usability testing</a>
+    <a href="#inspection">Inspection</a>
   </nav>
 </div>
 
@@ -473,6 +543,15 @@
       <a href="#uxi-matrix" class="note peach tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#6b3f22">chapter 15 &middot; phase 6</span><h3 style="margin:4px 0 0">UXI matrix</h3></a>
       <a href="#scenarios" class="note sky tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#22425f">chapter 16 &middot; phase 7</span><h3 style="margin:4px 0 0">Scenarios</h3></a>
       <a href="#user-journeys" class="note lime tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#4a5a12">chapter 17 &middot; phase 7</span><h3 style="margin:4px 0 0">User journeys</h3></a>
+      <a href="#memory-attention" class="note lilac tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 18 &middot; phase 8</span><h3 style="margin:4px 0 0">Memory and attention</h3></a>
+      <a href="#design-thinking" class="note yellow tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#5b5347">chapter 19 &middot; phase 9</span><h3 style="margin:4px 0 0">Design thinking</h3></a>
+      <a href="#patterns" class="note mint tape" style="--r:1deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#2f5a3a">chapter 20 &middot; phase 10</span><h3 style="margin:4px 0 0">Interaction patterns</h3></a>
+      <a href="#norman" class="note peach tape" style="--r:-2deg;text-decoration:none"><span class="small" style="color:#6b3f22">chapter 21 &middot; phase 11</span><h3 style="margin:4px 0 0">Norman&rsquo;s principles</h3></a>
+      <a href="#emotion" class="note pink tape" style="--r:1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b2f47">chapter 22 &middot; phase 12</span><h3 style="margin:4px 0 0">Emotion and UX</h3></a>
+      <a href="#social" class="note sky tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#22425f">chapter 23 &middot; phase 13</span><h3 style="margin:4px 0 0">Social interaction</h3></a>
+      <a href="#inclusion" class="note lime tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4a5a12">chapter 24 &middot; phase 14</span><h3 style="margin:4px 0 0">Design for inclusion</h3></a>
+      <a href="#usability-testing" class="note yellow tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#5b5347">chapter 25 &middot; phase 15</span><h3 style="margin:4px 0 0">Usability testing</h3></a>
+      <a href="#inspection" class="note lilac tape" style="--r:1deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 26 &middot; phase 16</span><h3 style="margin:4px 0 0">Inspection methods</h3></a>
     </div>
   </div>
 </section>
@@ -2866,11 +2945,818 @@
   </div>
 </section>
 
+
+<!-- =================================================================== -->
+<!-- CHAPTER 18: MEMORY AND ATTENTION (PHASE 8) -->
+<!-- =================================================================== -->
+<div class="chapter" id="memory-attention">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lilac)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 18 &middot; Phase 8: the human, memory and attention</span>
+      <h2>Memory and attention</h2>
+      <p>How people hold information for a moment, what they notice and what they miss, and what that means for an interface.</p>
+      <span class="big" aria-hidden="true">&#9673;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="mem-model" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">A model of memory</h3><span class="k">three stores</span></div>
+    <div class="mem reveal">
+      <div style="background:#f8de7e"><b>Sensory memory</b><span>An input buffer, visual (iconic) or acoustic. Lasts under 500 ms. Processed automatically: <i>pre-attentive processing</i> picks up colour, shape, tilt, curve and contrast, not the whole picture.</span></div>
+      <div style="background:#b7d8f5"><b>Short-term memory</b><span>The &ldquo;scratchpad&rdquo;. Holds information for up to a minute. Limited: Miller&rsquo;s &ldquo;magical number seven, plus or minus two&rdquo;, so 5 to 9 similar items at most.</span></div>
+      <div style="background:#bfe8c9"><b>Long-term memory</b><span>Facts and meanings, organised semantically as a network of connected chunks. Getting there takes conscious effort, like revising for an exam.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="mem-chunking">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Chunking</h3><span class="k">try it</span></div>
+      <p style="margin-top:0">Memorise these nine letters in any order:</p>
+      <div class="letters" aria-label="A Z M B X N C Y L"><span>A</span><span>Z</span><span>M</span><span>B</span><span>X</span><span>N</span><span>C</span><span>Y</span><span>L</span></div>
+      <p>Now the same nine, grouped:</p>
+      <div class="letters chunked" aria-label="A B C, L M N, X Y Z"><span>A</span><span>B</span><span>C</span><span>L</span><span>M</span><span>N</span><span>X</span><span>Y</span><span>Z</span></div>
+      <p class="small muted">Nine items become three familiar chunks, well inside short-term memory.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Primacy and recency</h3>
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Serial position curve: recall is high for the first items, low in the middle and highest for the last items">
+        <line x1="40" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1.5"/><line x1="40" y1="20" x2="40" y2="140" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M45 40 C 80 85, 110 110, 160 112 S 240 105, 260 70 S 290 30, 298 28" fill="none" stroke="#f2876b" stroke-width="3"/>
+        <text x="170" y="160" font-size="11" text-anchor="middle" fill="currentColor">position in list</text>
+        <text x="18" y="85" font-size="11" text-anchor="middle" fill="currentColor" transform="rotate(-90 18 85)">chance of recall</text>
+        <text x="60" y="34" font-size="11" fill="currentColor">primacy</text><text x="240" y="24" font-size="11" fill="currentColor">recency</text>
+      </svg>
+      <p class="small">The last items learned are recalled best (recency), the first few are recalled better than the middle (primacy). Put what matters most at the start and the end.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="mem-design">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Consequences for design</h3><span class="k">memory</span></div>
+      <ul class="checklist" style="margin:0">
+        <li>Most interaction happens in sensory and short-term memory.</li>
+        <li>Show no more than 9 chunks in one visualisation, ideally 5 or fewer, and keep it to one view: once attention moves on, the first is quickly forgotten.</li>
+        <li>Menu items stay visible, so they aren&rsquo;t held in short-term memory, but still group them into sensible clusters.</li>
+        <li>Memory decays: don&rsquo;t make people remember what they did before.</li>
+        <li>Use <b>recognition</b> (a cue activates the memory) rather than <b>recall</b> (searching with no cue).</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Post-completion error</h3>
+      <p style="margin-top:0">Missing a step that comes <b>after</b> the goal is reached, because it isn&rsquo;t part of the goal.</p>
+      <ol class="sflow" style="grid-template-columns:1fr">
+        <li style="--c:#bfe8c9"><b>Goal: make a photocopy</b>Put in the original</li>
+        <li style="--c:#bfe8c9">Carry out the copying</li>
+        <li style="--c:#bfe8c9">Take the copies <span class="small muted">goal reached</span></li>
+        <li style="--c:#f6b8d1">Take the original <span class="small muted">forgotten</span></li>
+      </ol>
+      <p class="small muted">Design out post-completion steps, or make the system prompt for them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="attention">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Attention</h3><span class="k">selective by nature</span></div>
+      <p style="margin-top:0">Attention is selectively concentrating on one aspect of information. There are many competing stimuli and limited mental resources, so we focus, select and filter, like a radio tuning into one channel. Research began with the <b>cocktail party effect</b> (Cherry, 1953), driven by the problems of air traffic controllers.</p>
+      <div class="grid g2" style="gap:12px">
+        <div class="note sky" style="width:auto;--r:-1deg"><h4 style="margin:0">Focused</h4><p class="small" style="margin:6px 0 0">One thing at a time. Voluntary or involuntary. Shaped by meaning, display structure, colour, intensity and modality.</p></div>
+        <div class="note peach" style="width:auto;--r:1deg"><h4 style="margin:0">Divided</h4><p class="small" style="margin:6px 0 0">Spread over two or more things, and performance drops, worse if both use the same mental resources (driving and phoning).</p></div>
+      </div>
+      <p class="small" style="margin-top:12px"><b>Design challenges:</b> make sure the user focuses on the important stimuli, and understands the stimulus that has their attention.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">The Stroop effect</h3>
+      <p class="small" style="margin-top:0">Name the <b>ink colour</b> of each word, not the word:</p>
+      <div class="stroop" aria-label="Colour words printed in mismatched colours"><span style="color:#c0392b">BLUE</span><span style="color:#1f7a4a">RED</span><span style="color:#2f5fb3">GREEN</span><span style="color:#b5651d">PURPLE</span><span style="color:#6a4cd6">ORANGE</span><span style="color:#2f5fb3">RED</span><span style="color:#c0392b">GREEN</span></div>
+      <p class="small">The delay you feel is cognitive interference from mismatched stimuli (Stroop, 1935). Labels and colours that disagree slow people down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="attention-blind">
+  <div class="wrap grid g3 reveal" style="align-items:start">
+    <div class="card"><h4 style="margin:0">Inattentional blindness</h4><p class="small" style="margin:6px 0 0">Failing to notice something clear to see because attention is on another task. In the invisible gorilla test (Simons and Chabris), about half of people counting basketball passes miss a gorilla walking through.</p></div>
+    <div class="card"><h4 style="margin:0">Change blindness</h4><p class="small" style="margin:6px 0 0">Failing to detect even large changes when they happen during a visual disruption (Rensink, 2000). The mind keeps a partial view of the world, full of assumptions.</p></div>
+    <div class="card"><h4 style="margin:0">Automatic actions</h4><p class="small" style="margin:6px 0 0">Anything done often becomes a habit that needs no conscious attention. So a confirmation dialog doesn&rsquo;t reliably prevent errors: people click OK by habit. Raskin suggests making the confirmation impossible to do on autopilot.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="attention-search">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Visual search and pop-out</h3><span class="k">find the B</span></div>
+      <div class="grid g2" style="gap:12px">
+        <div class="vs plain" aria-label="Grid of letters with one B, all the same colour"><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span class="t">B</span><span>R</span><span>P</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span></div>
+        <div class="vs" aria-label="The same grid with the B in red"><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span class="t">B</span><span>R</span><span>P</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span><span>P</span><span>R</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">In the first grid, search time grows with the number of distractors. In the second, the target pops out instantly. Feature integration theory (Treisman and Gelade, 1980): some basic features are processed pre-attentively, without thinking.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">What affects attention</h3>
+      <div class="encompass"><span style="background:#f8de7e">organisation and grouping</span><span style="background:#b7d8f5">meaning and importance</span><span style="background:#f6b8d1">number of stimuli</span><span style="background:#bfe8c9">colour and intensity</span><span style="background:#c9b6f2">movement and change</span><span style="background:#fbc59c">emotional state</span></div>
+      <p class="small">Structure matters too: finding a hotel&rsquo;s phone number in a well-structured table is far faster than in a dense block of text.</p>
+      <div class="callout" style="margin-top:12px"><b>Design for focus.</b> Help people attend to the task, not the interface; decide what to focus on; stay focused without distraction. Use basic feature differences, simplify and reduce choices, and create distractions only when really necessary.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 19: DESIGN THINKING AND WORKFLOW (PHASE 9) -->
+<!-- =================================================================== -->
+<div class="chapter" id="design-thinking">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--yellow)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 19 &middot; Phase 9: design thinking and design workflow</span>
+      <h2>Design thinking and workflow</h2>
+      <p>From understanding users to prototyping: the process, the kinds of prototype, and a workflow from personas to a clickable mock-up.</p>
+      <span class="big" aria-hidden="true">&#9670;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="dt-stages" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Five stages</h3><span class="k">iterative, not a line</span></div>
+    <div class="inv reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
+      <div style="background:#f6b8d1"><b>1</b><i>Empathise</i><span>Observe, engage and empathise with people to understand their experiences and motivations; immerse yourself in their environment.</span></div>
+      <div style="background:#fbc59c"><b>2</b><i>Define</i><span>Analyse and synthesise observations into a human-centred problem statement.</span></div>
+      <div style="background:#f8de7e"><b>3</b><i>Ideate</i><span>Look for alternative ways to view the problem; think freely and widen the problem space.</span></div>
+      <div style="background:#bfe8c9"><b>4</b><i>Prototype</i><span>Cheap, scaled-down versions of the product or features, to investigate the ideas.</span></div>
+      <div style="background:#b7d8f5"><b>5</b><i>Test</i><span>Try the prototypes; results often redefine the problem and loop back.</span></div>
+    </div>
+    <p class="small reveal" style="margin-top:12px">Design thinking is a solution-based approach that suits ill-defined or &ldquo;wicked&rdquo; problems: understand the human needs, reframe the problem in human terms, generate many ideas, prototype and test hands-on, and iterate. Source: Interaction Design Foundation.</p>
+  </div>
+</section>
+
+<section class="topic" id="dt-diamond">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">The double diamond</h3><span class="k">diverge, converge, twice</span></div>
+    <svg class="dd reveal" viewBox="0 0 760 200" role="img" aria-label="Double diamond: discover and define form the first diamond from problem to problem definition; develop and deliver form the second from problem definition to solution">
+      <path d="M20 100 L195 20 L370 100 L195 180 Z" fill="#b7d8f5" stroke="#1f1b16" stroke-width="2"/>
+      <path d="M390 100 L565 20 L740 100 L565 180 Z" fill="#bfe8c9" stroke="#1f1b16" stroke-width="2"/>
+      <line x1="195" y1="20" x2="195" y2="180" stroke="#1f1b16" stroke-dasharray="4 4"/><line x1="565" y1="20" x2="565" y2="180" stroke="#1f1b16" stroke-dasharray="4 4"/>
+      <text x="125" y="105" font-size="15" font-weight="700" text-anchor="middle">Discover</text><text x="270" y="105" font-size="15" font-weight="700" text-anchor="middle">Define</text>
+      <text x="495" y="105" font-size="15" font-weight="700" text-anchor="middle">Develop</text><text x="640" y="105" font-size="15" font-weight="700" text-anchor="middle">Deliver</text>
+      <text x="20" y="196" font-size="11" style="fill:currentColor">problem</text><text x="380" y="196" font-size="11" text-anchor="middle" style="fill:currentColor">problem definition</text><text x="740" y="196" font-size="11" text-anchor="end" style="fill:currentColor">solution</text>
+    </svg>
+    <p class="small muted reveal" style="text-align:center">After the Design Council&rsquo;s double diamond. The first diamond makes sure we solve the right problem; the second, that we solve it right.</p>
+  </div>
+</section>
+
+<section class="topic" id="dt-prototypes">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Prototypes</h3><span class="k">explore before committing</span></div>
+      <p style="margin-top:0">A prototype is a representation of a design idea that lets us explore possibilities and consequences (Preece, Rogers and Sharp).</p>
+      <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Low fidelity</th><th>High fidelity</th></tr></thead><tbody>
+        <tr><td>Early in the process</td><td>Later in the process</td></tr>
+        <tr><td>Cheap and easy to make</td><td>Expensive and harder to make</td></tr>
+        <tr><td>Non-final materials</td><td>Often final materials</td></tr>
+        <tr><td>Easy to throw away: fail fast</td><td>A firmer commitment to a solution</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Fidelity</h3>
+      <div class="hier tight"><div style="background:#f8de7e"><b>Sketches</b><span>low</span></div><div style="background:#b7d8f5"><b>Wireframes</b><span>medium</span></div><div style="background:#c9b6f2"><b>Interactive mock-ups</b><span>high</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="dt-workflow">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">A design workflow</h3><span class="k">research in, prototype out</span></div>
+    <div class="hier reveal">
+      <div style="background:#f6b8d1"><b>Research</b><span>Personas, scenarios, user stories, journey maps, UXI matrix (chapters 10 to 17).</span></div>
+      <div style="background:#f8de7e"><b>1 Navigation model</b><span>Information architecture: the pages of the site or screens of the app.</span></div>
+      <div style="background:#b7d8f5"><b>2 Page storylines</b><span>The goal, strategy and storyline of each page.</span></div>
+      <div style="background:#bfe8c9"><b>3 Wireflow</b><span>Wireframes joined by the flows between them.</span></div>
+      <div style="background:#c9b6f2"><b>4 Clickable mock-up</b><span>A prototype people can test.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="dt-storyline">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Page storylines</h3><span class="k">goal before layout</span></div>
+      <p style="margin-top:0">A storyline states what a page is for, starting from the impact it should have on people, then how that will be achieved. Write one for each page in the navigation model, then translate it into a wireframe, one block per beat.</p>
+      <div class="card"><span class="small muted">Example: a pottery shop home page</span>
+        <p style="margin:6px 0 0"><b>Main goal:</b> outline the product and company values; provide navigation.<br><b>Strategy:</b> simple and clean, with splashes of colour.</p>
+        <ol style="margin:8px 0 0;padding-left:20px;font-size:14px"><li>Hero image with a product; what you can do here and the key benefit.</li><li>Explain the company&rsquo;s role.</li><li>Demonstrate the product with examples.</li><li>Inspire with uses and benefits.</li><li>Express fair-trade values.</li></ol>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Storyline to wireframe</h3>
+      <div class="wire" aria-label="Wireframe with five numbered blocks matching the storyline">
+        <div class="hero"><i>1</i>Hero image, headline and key benefit</div>
+        <div><i>2</i>Who we are and what we do</div>
+        <div><i>3</i>Product examples</div>
+        <div><i>4</i>Uses and benefits</div>
+        <div><i>5</i>Fair-trade values</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 20: INTERACTION DESIGN PATTERNS (PHASE 10) -->
+<!-- =================================================================== -->
+<div class="chapter" id="patterns">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--mint)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 20 &middot; Phase 10: interaction design patterns</span>
+      <h2>Interaction design patterns</h2>
+      <p>Proven solutions to recurring design problems, written down so a whole team can share them.</p>
+      <span class="big" aria-hidden="true">&#9638;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="pat-history" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Where patterns come from</h3><span class="k">architecture, 1977</span></div>
+      <p style="margin-top:0">Architect <b>Christopher Alexander</b> coined &ldquo;patterns&rdquo; and &ldquo;pattern language&rdquo; in the 1970s, publishing 253 architectural and urban design patterns. Each solved a problem of conflicting forces in a given context, and he stressed user empowerment: towns and buildings only come alive &ldquo;made by all the people in society&rdquo;.</p>
+      <p class="small">An Alexandrian pattern has a name, rating, picture, context, short problem, detailed problem, solution, diagram and references. Example: <i>Cascade of roofs</i>.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Definitions</h3>
+      <div class="note white tape" style="width:auto;--r:-1deg"><p style="margin:0;color:#1f1b16">&ldquo;A design pattern is a structured textual and graphical description of a proven solution to a recurring design problem.&rdquo; <span class="small">Borchers, 2001</span></p></div>
+      <div class="note yellow" style="width:auto;--r:1deg;margin-top:12px"><p style="margin:0">&ldquo;Patterns &hellip; capture common solutions to design tensions.&rdquo; <span class="small">Tidwell, 2006</span></p></div>
+      <p class="small">UXPin: a formalised best practice that designers, developers and product managers can use to solve common problems.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="pat-why">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Why use them</h3><span class="k">two reasons</span></div>
+      <div class="card" style="margin-bottom:12px"><h4 style="margin:0">A shared language</h4><p class="small" style="margin:6px 0 0">Design involves many disciplines, users and subject experts. Patterns give a non-technical language for communication and collaboration.</p></div>
+      <div class="card"><h4 style="margin:0">User knowledge</h4><p class="small" style="margin:6px 0 0">People get used to particular ways of interacting. &ldquo;Intuitive&rdquo; means &ldquo;familiar&rdquo; (Raskin, 1994). Car controls took from 1896 to the 1920s to settle into the layout every driver now knows.</p></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Example: breadcrumbs</h3>
+      <div class="card"><p style="margin:0;font-size:14px"><a href="#pat-why">Home</a> &rsaquo; <a href="#pat-why">Patterns</a> &rsaquo; <a href="#pat-why">Navigation</a> &rsaquo; <b>Breadcrumbs</b></p><p class="small" style="margin:10px 0 0">Shows where you are in a hierarchy and lets you jump back up a level. Full pattern in Martijn van Welie&rsquo;s library (welie.com).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="pat-format">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Writing a UI pattern</h3><span class="k">four parts</span></div>
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><b>Problem summary</b>What user problem are you solving? One sentence, phrased like a user story.</div>
+        <div><b>Solution</b>How have others solved it? Navigation and shortcuts, inputs, data and integrations, how content is shown, defaults.</div>
+        <div><b>Example</b>A screenshot or mock-up, or a user flow with notes.</div>
+        <div><b>Usage</b>When should it (not) be used? Architecture, layout, device, technology.</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Example: steps left</h3>
+      <div class="card">
+        <div style="display:flex;gap:6px;margin-bottom:10px" aria-hidden="true"><span class="tag v">1 Details</span><span class="tag v">2 Date</span><span class="tag r">3 Confirm</span><span class="tag" style="background:var(--line)">4 Done</span></div>
+        <p class="small" style="margin:0">Use when a goal splits into smaller steps best shown on separate screens, or when a process is long enough that people need guidance. Usually shows the current step in context (ui-patterns.com).</p>
+      </div>
+      <p class="small" style="margin-top:12px"><b>The interactive imperative:</b> many new patterns grew out of gestures and animation in mobile apps (UXPin).</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="pat-mobile">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Mobile navigation patterns</h3><span class="k">six common ones</span></div>
+    <div class="include6 reveal">
+      <div><b>Full-screen flat menu</b>Every category laid out on one screen.</div>
+      <div><b>List menu (hamburger)</b>A compact button that opens a long list of content.</div>
+      <div><b>Bottom bar</b>Key features pinned to the foot of the screen. No more than 5.</div>
+      <div><b>Top tabs</b>Core actions or sections as tabs along the top.</div>
+      <div><b>Pictorial circle menu</b>A branded round button, often in the bottom bar.</div>
+      <div><b>Gestures</b>Swipes and pinches: invisible, but now expected.</div>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:16px;align-items:start">
+      <div class="card"><h4 style="margin:0">Pattern categories</h4><p class="small" style="margin:6px 0 0"><b>Navigation:</b> custom navigation, search and autocomplete, GPS, details view. <b>Screens:</b> sign in or up, settings, profiles, comments, activity feeds. <b>Actions:</b> create, add, edit, remove, filter, sort. <b>Engagement and retention.</b></p></div>
+      <div class="card"><h4 style="margin:0">Best practice, not yet patterns</h4><p class="small" style="margin:6px 0 0">Call-to-action buttons and hero images. Reported CTA tests: SAP saw a 32.5% lift with orange, Performable 21% with red. Contrast with the page matters more than any one colour.</p></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">Libraries: Tidwell&rsquo;s <i>Designing Interfaces</i>, welie.com, UXPin&rsquo;s mobile design patterns, ui-patterns.com, mobile-patterns.com, pttrns.com.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 21: NORMAN'S GUIDELINES (PHASE 11) -->
+<!-- =================================================================== -->
+<div class="chapter" id="norman">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--peach)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 21 &middot; Phase 11: Don Norman&rsquo;s design guidelines</span>
+      <h2>Norman&rsquo;s six principles</h2>
+      <p>Consistency, affordances, feedback, visibility, constraints and mappings: generic knowledge that makes it easy to spot when a design is broken.</p>
+      <span class="big" aria-hidden="true">&#9758;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="norman-why" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Why guidelines?</h3><span class="k">two kinds of knowledge</span></div>
+      <div class="grid g2" style="gap:12px">
+        <div class="note sky" style="width:auto;--r:-1deg"><h4 style="margin:0">Specific</h4><p class="small" style="margin:6px 0 0">Knowledge of this problem: users, tasks, context, stakeholders. Comes from research.</p></div>
+        <div class="note mint" style="width:auto;--r:1deg"><h4 style="margin:0">Generic</h4><p class="small" style="margin:6px 0 0">Knowledge of good practice: patterns and guidelines. Fairly universal and worth knowing.</p></div>
+      </div>
+      <p class="small" style="margin-top:12px">Decide which principles matter most for your system and use them to make design decisions. Once you know them, it&rsquo;s easy to see when they&rsquo;re broken.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Three collections</h3>
+      <p class="small" style="margin-top:0">Norman (<i>The Design of Everyday Things</i>, 2013), Nielsen&rsquo;s heuristics (<a href="#usability">chapter 4</a>) and Shneiderman&rsquo;s golden rules. Where they overlap is mapped in <a href="#guidelines">chapter 8</a>. This chapter goes deeper into Norman.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="norman-six">
+  <div class="wrap">
+    <div class="pat reveal">
+      <article style="--c:#f8de7e"><h4>Consistency</h4><p class="small" style="margin:0 0 8px">Things that look alike work alike. Mandel: sustain the context of users&rsquo; tasks, and be consistent within and across products in <b>presentation</b> (colour, layout, capitals, fonts), <b>behaviour</b> (things work the same everywhere) and <b>interaction</b> (the same steps in similar situations). It also gives aesthetic integrity, helping people read the page.</p></article>
+      <article style="--c:#f6b8d1"><h4>Affordances</h4><p class="small" style="margin:0 0 8px">Well-designed objects show how they work just by looking. The term is Gibson&rsquo;s: what the environment offers an animal. Norman applied it to design: &ldquo;the perceived and actual properties of the thing &hellip; that determine just how the thing could possibly be used.&rdquo; Plates are for pushing, knobs for turning, slots for inserting.</p></article>
+      <article style="--c:#bfe8c9"><h4>Feedback</h4><p class="small" style="margin:0 0 8px">Every action gets appropriate, timely, informative feedback: a sound, a moving dial, a spinning wheel. You need to know your action made something happen. Visual, auditory or haptic.</p></article>
+      <article style="--c:#b7d8f5"><h4>Visibility</h4><p class="small" style="margin:0 0 8px">Usability and learnability improve when people can see the options and how to reach them. The more visible, the more likely it&rsquo;s used. But not everything can be visible: it trades off against simplicity and clutter, especially on small screens. The <i>steps left</i> pattern shows progress visibly.</p></article>
+      <article style="--c:#c9b6f2"><h4>Constraints</h4><p class="small" style="margin:0 0 8px">Limit what the user can do: a form of simplification. Constraints prevent invalid input and guide people. <b>Physical</b> (a plug only fits one way) and <b>semantic</b> (the meaning of the situation rules out some actions).</p></article>
+      <article style="--c:#fbc59c"><h4>Mappings</h4><p class="small" style="margin:0 0 8px">The relationship between controls and their effects in the world. &ldquo;Natural mapping, taking advantage of physical analogies and cultural standards, leads to immediate understanding.&rdquo; Cooker knobs laid out like the hobs they control.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="norman-demo">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Mapping, seen</h3><span class="k">which knob is which?</span></div>
+      <p style="margin-top:0" class="small">Four hobs, four knobs. On the left the knobs sit in a row, so every cook has to read a label or guess. On the right they follow the layout of the hobs, so the mapping is natural.</p>
+    </div>
+    <svg class="reveal" viewBox="0 0 420 160" width="100%" role="img" aria-label="Two cooker diagrams: knobs in a row with arbitrary mapping, and knobs arranged like the hobs with natural mapping">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="10" y="10" width="180" height="140" rx="10"/><circle cx="55" cy="45" r="20"/><circle cx="145" cy="45" r="20"/><circle cx="55" cy="95" r="16"/><circle cx="145" cy="95" r="16"/>
+        <rect x="230" y="10" width="180" height="140" rx="10"/><circle cx="275" cy="45" r="20"/><circle cx="365" cy="45" r="20"/><circle cx="275" cy="95" r="16"/><circle cx="365" cy="95" r="16"/>
+      </g>
+      <g fill="#f2876b" stroke="#1f1b16" stroke-width="1.5"><circle cx="40" cy="132" r="7"/><circle cx="80" cy="132" r="7"/><circle cx="120" cy="132" r="7"/><circle cx="160" cy="132" r="7"/>
+      <circle cx="300" cy="125" r="7"/><circle cx="315" cy="138" r="7"/><circle cx="325" cy="125" r="7"/><circle cx="340" cy="138" r="7"/></g>
+      <text x="100" y="158" font-size="11" text-anchor="middle" fill="currentColor">arbitrary</text><text x="320" y="158" font-size="11" text-anchor="middle" fill="currentColor">natural</text>
+    </svg>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 22: EMOTION AND UX (PHASE 12) -->
+<!-- =================================================================== -->
+<div class="chapter" id="emotion">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--pink)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 22 &middot; Phase 12: emotion and user experience</span>
+      <h2>Emotion and UX</h2>
+      <p>Effective and efficient isn&rsquo;t enough. People choose products by how they make them feel, and leave the ones that make them feel stupid.</p>
+      <span class="big" aria-hidden="true">&#9829;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="emo-what" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">The forgotten element</h3><span class="k">satisfaction</span></div>
+      <p style="margin-top:0">Of effectiveness, efficiency and satisfaction, satisfaction is the one most often ignored. HCI used to be about effective, efficient systems. Now interfaces also aim to motivate learning or play, encourage exploration and creativity, be social, feel calm, and build trust.</p>
+      <div class="note white tape" style="width:auto;--r:-1deg"><p style="margin:0;color:#1f1b16"><b>Emotions</b> are psychophysiological changes caused by events around us, mediated by our <b>cognition</b> (how we interpret), our <b>disposition</b> (how we feel at the time) and the <b>environment</b>.</p></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">What frustrates users</h3>
+      <ul class="checklist" style="margin:0">
+        <li>The application doesn&rsquo;t work properly or crashes.</li>
+        <li>The system doesn&rsquo;t do what the user wants.</li>
+        <li>Expectations aren&rsquo;t met.</li>
+        <li>Not enough information to know what to do next.</li>
+        <li>Vague error messages.</li>
+        <li>A long series of steps, then an error means starting again.</li>
+      </ul>
+      <p class="small">Poor interfaces can make people look stupid or feel insulted or threatened. Since we can choose an alternative, products must enhance the positives and remove the negatives, which needs knowing who the users are, where and when they use it, and how.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="emo-hartson">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Four kinds of affordance</h3><span class="k">Hartson, 2003</span></div>
+    <p class="reveal" style="margin-top:0">Affordances are key to avoiding negative experiences: objects should signal their function with perceptible cues, so people can judge without trial and error (picture a watering can whose spout points at its own filling hole). Hartson split them into four:</p>
+    <div class="capture reveal">
+      <div><b>Cognitive</b>Helps users <i>know</i> something: a button label that says what will happen.</div>
+      <div><b>Physical</b>Helps users <i>do</i> something: touch buttons big enough for a finger.</div>
+      <div><b>Sensory</b>Helps users <i>sense</i> it: a label font large enough to read at normal distance.</div>
+      <div><b>Functional</b>Helps users <i>accomplish</i> work: sorting a folder by name or date.</div>
+    </div>
+    <p class="small reveal" style="margin-top:10px"><b>The product-emotion cycle:</b> a product affects the user, and the user&rsquo;s actions change the product&rsquo;s behaviour. Considering all four affordances helps people understand intuitively what something is for and how to use it.</p>
+  </div>
+</section>
+
+<section class="topic" id="emo-norman">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Norman&rsquo;s three levels of design</h3><span class="k">emotional design</span></div>
+    <div class="levels3 reveal">
+      <div style="background:#f6b8d1"><b>Visceral</b><span>Rapid judgements: good, bad, safe, dangerous. Mostly aesthetics.</span><p>Can improve the experience, or be used to push a business goal on the user.</p></div>
+      <div style="background:#b7d8f5"><b>Behavioural</b><span>Managing everyday behaviour: most of what we do. Usually called usability.</span><p>How the product supports efficient, error-free task completion.</p></div>
+      <div style="background:#c9b6f2"><b>Reflective</b><span>Conscious reflection on past experience and meaning.</span><p>The hardest: people bring different attitudes, memories and values.</p></div>
+    </div>
+    <p class="small reveal" style="margin-top:10px">Colour works at every level: it separates interface elements (behavioural) and becomes part of how we consciously perceive a brand (reflective).</p>
+  </div>
+</section>
+
+<section class="topic" id="emo-plutchik">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Plutchik&rsquo;s wheel</h3><span class="k">a palette of emotions</span></div>
+      <p style="margin-top:0">Robert Plutchik&rsquo;s wheel works like a colour palette for emotional design: blend emotions for different responses and intensities. Four opposing pairs:</p>
+      <div class="pairs">
+        <span><i style="background:#f8de7e">Joy</i><em style="background:#b7d8f5">Sadness</em></span>
+        <span><i style="background:#bfe8c9">Trust</i><em style="background:#c9b6f2">Disgust</em></span>
+        <span><i style="background:#9fd6a8">Fear</i><em style="background:#f6a49a">Anger</em></span>
+        <span><i style="background:#a8d8f0">Surprise</i><em style="background:#fbc59c">Anticipation</em></span>
+      </div>
+      <p class="small"><b>Measuring with it</b> (Garcia and Hammond): start at 0, neutral. The inner circle scores &plusmn;3, the middle &plusmn;2, the outer &plusmn;1. Use it to see whether key journeys leave people positive, find features that cause negative emotions, and give personas real emotions. Criticism: it ignores pride and shame, which designers often play on, and can be too simple.</p>
+    </div>
+    <svg class="wheel reveal" viewBox="-110 -110 220 220" role="img" aria-label="Simplified wheel of eight emotions in three rings of intensity">
+      <g stroke="#fffdf8" stroke-width="1.5">
+        <path d="M0 0 L0 -100 A100 100 0 0 1 70.7 -70.7 Z" fill="#f8de7e"/><path d="M0 0 L70.7 -70.7 A100 100 0 0 1 100 0 Z" fill="#bfe8c9"/>
+        <path d="M0 0 L100 0 A100 100 0 0 1 70.7 70.7 Z" fill="#9fd6a8"/><path d="M0 0 L70.7 70.7 A100 100 0 0 1 0 100 Z" fill="#a8d8f0"/>
+        <path d="M0 0 L0 100 A100 100 0 0 1 -70.7 70.7 Z" fill="#b7d8f5"/><path d="M0 0 L-70.7 70.7 A100 100 0 0 1 -100 0 Z" fill="#c9b6f2"/>
+        <path d="M0 0 L-100 0 A100 100 0 0 1 -70.7 -70.7 Z" fill="#f6a49a"/><path d="M0 0 L-70.7 -70.7 A100 100 0 0 1 0 -100 Z" fill="#fbc59c"/>
+      </g>
+      <circle r="66" fill="none" stroke="#fffdf8" stroke-width="2"/><circle r="33" fill="none" stroke="#fffdf8" stroke-width="2"/>
+      <text x="30" y="-80" text-anchor="middle">joy</text><text x="80" y="-30" text-anchor="middle">trust</text><text x="80" y="35" text-anchor="middle">fear</text><text x="30" y="85" text-anchor="middle">surprise</text>
+      <text x="-30" y="85" text-anchor="middle">sadness</text><text x="-80" y="35" text-anchor="middle">disgust</text><text x="-80" y="-30" text-anchor="middle">anger</text><text x="-30" y="-80" text-anchor="middle">anticip.</text>
+      <text x="0" y="4" text-anchor="middle">&plusmn;3</text><text x="0" y="-44" text-anchor="middle">&plusmn;2</text>
+    </svg>
+  </div>
+</section>
+
+<section class="topic" id="emo-jordan">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Jordan&rsquo;s four pleasures</h3><span class="k">Designing Pleasurable Products, 2000</span></div>
+    <div class="inv reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+      <div style="background:#fbc59c"><b>Physio</b><i>The body</i><span>Sensory pleasure: touch, taste, smell.</span></div>
+      <div style="background:#b7d8f5"><b>Psycho</b><i>The mind</i><span>Emotional and cognitive reactions to using it. Close to Norman&rsquo;s behavioural level.</span></div>
+      <div style="background:#bfe8c9"><b>Socio</b><i>Other people</i><span>Enjoying the company of loved ones, friends and colleagues.</span></div>
+      <div style="background:#c9b6f2"><b>Ideo</b><i>Values</i><span>What people believe in. Close to Norman&rsquo;s reflective level.</span></div>
+    </div>
+    <p class="small reveal" style="margin-top:10px">Oatley and Johnson-Laird (1987): emotions help us choose which goals to pursue, a barometer of whether an approach will succeed. If a product doesn&rsquo;t give a positive experience, people look for another.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 23: SOCIAL TRANSLUCENCE AND COMMON GROUND (PHASE 13) -->
+<!-- =================================================================== -->
+<div class="chapter" id="social">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--sky)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 23 &middot; Phase 13: social translucence and common ground</span>
+      <h2>Designing for social interaction</h2>
+      <p>Two theories about how people coordinate with each other, and what digital systems lose when they hide the social cues we rely on.</p>
+      <span class="big" aria-hidden="true">&#9787;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="soc-translucence" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Social translucence</h3><span class="k">Erickson and Kellogg, 2000</span></div>
+      <p style="margin-top:0">&ldquo;The difficulty of digital communication and collaboration stands in stark contrast to our ability to communicate and collaborate with one another in the physical world.&rdquo;</p>
+      <p class="small">You pick a restaurant because you can see it&rsquo;s cosy and busy. You join a conversation because people are listening intently. You grab the wine another shopper just said &ldquo;Aha!&rdquo; about. We are immersed in social information and act on it all the time. Digital systems are often opaque, leaving us socially blind, unless awareness is designed in.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Three properties</h3>
+      <div class="inv" style="grid-template-columns:1fr">
+        <div style="background:#b7d8f5"><i>Visibility</i><span>Socially significant information is visible. Think of a glass door with &ldquo;please open slowly&rdquo;.</span></div>
+        <div style="background:#bfe8c9"><i>Awareness</i><span>Seeing others brings social rules into play.</span></div>
+        <div style="background:#f8de7e"><i>Accountability</i><span>I know that you know I&rsquo;m there, so I&rsquo;m held accountable.</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">Not transparent, not opaque: <b>translucent</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="soc-constraints">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Privacy and constraints</h3><span class="k">how much to show</span></div>
+      <ul class="checklist" style="margin:0">
+        <li>Privacy is neither good nor bad. Different levels of visibility suit different situations.</li>
+        <li>Translucence stands in for physical constraints, which shape how others can take part.</li>
+        <li>In a crowded room, hearing fades with distance, so people position themselves and adjust their volume. They understand the physics of the space.</li>
+        <li>In digital spaces, those constraints are often unclear.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">The Babble prototype</h3>
+      <svg viewBox="0 0 200 140" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="Social proxy: a circle with dots; dots near the centre are active participants">
+        <circle cx="100" cy="70" r="55" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="#6a4cd6"><circle cx="92" cy="62" r="6"/><circle cx="110" cy="78" r="6"/><circle cx="125" cy="55" r="6"/></g>
+        <g fill="#b5871d"><circle cx="60" cy="90" r="6"/><circle cx="175" cy="30" r="6"/><circle cx="20" cy="120" r="6"/></g>
+      </svg>
+      <p class="small">IBM&rsquo;s Babble kept conversations as persistent documents, so newcomers could pick up the norms by skimming. Its <b>social proxy</b> shows the conversation as a circle and people as dots; activity moves a dot to the centre. Findings: people waylaid each other, kept group awareness and formed rules for joining.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="soc-ground">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Common ground</h3><span class="k">what we both know we know</span></div>
+      <p style="margin-top:0">A proposition is common ground only if everyone in the conversation knows it, knows that everyone knows it, and so on. &ldquo;This lecture is in English&rdquo;: you know it, I know you know it, you know I know you know it.</p>
+      <p class="small"><b>Ben and Ann</b> discuss an architectural plan over video. Their common ground: the agreed task, the town, the language, that they&rsquo;ll signal misunderstandings, that Ann is the architect, and the shared view. When Ben scrolls, he wrongly assumes Ann sees what he sees. Linked scrolling would have prevented it. Does the system support pointing (deixis)?</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Grounding has a cost</h3>
+      <p class="small" style="margin-top:0">Different media make grounding harder or easier: typing a message costs more effort than speaking. Clark and Brennan (1991) list eight constraints:</p>
+      <div class="table-wrap"><table class="yn" style="min-width:520px;font-size:13px">
+        <thead><tr><th>Constraint</th><th>Face to face</th><th>Phone</th><th>IM</th><th>Email</th><th>Webcam</th></tr></thead>
+        <tbody>
+          <tr><td>Copresence</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="n">no</td></tr>
+          <tr><td>Visibility</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Audibility</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Contemporality</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes*</td><td class="y">yes</td></tr>
+          <tr><td>Simultaneity</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Sequentiality</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td><td class="y">yes</td></tr>
+          <tr><td>Reviewability</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td></tr>
+          <tr><td>Revisability</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td></tr>
+        </tbody></table></div>
+      <p class="small muted" style="margin-top:6px">From Monk (2009), after Clark and Brennan (1991).</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 24: DESIGN FOR INCLUSION (PHASE 14) -->
+<!-- =================================================================== -->
+<div class="chapter" id="inclusion">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lime)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 24 &middot; Phase 14: design for inclusion</span>
+      <h2>Design for inclusion</h2>
+      <p>Designing for the whole range of people: different access, abilities and ages, and often more than one impairment at once.</p>
+      <span class="big" aria-hidden="true">&#9775;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="inc-divide" style="padding-top:24px">
+  <div class="wrap">
+    <div class="levels3 reveal">
+      <div style="background:#fbc59c"><b>Digital divide</b><span>The gap between people with effective access to digital technology and those with little or none: physical access, the resources to use it, and the skills to take part as a digital citizen.</span></div>
+      <div style="background:#bfe8c9"><b>Digital inclusion</b><span>Technology runs work, education, public services and home life. But access, service design, personal capacity, trust, skills, willingness and awareness can block the very people who&rsquo;d benefit most.</span></div>
+      <div style="background:#f6b8d1"><b>Digital exclusion</b><span>Vital information, better deals and some public services are now only online, and they&rsquo;re often most useful to the people not using them (SEEDS project).</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="inc-impair">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Types of impairment</h3><span class="k">perceptual, cognitive, motor</span></div>
+    <div class="pat reveal">
+      <article style="--c:#b7d8f5"><h4>Perceptual</h4><p class="small" style="margin:0">Many kinds of visual impairment, each making different demands: macular degeneration, retinitis pigmentosa, cataract, colour blindness, reduced contrast sensitivity, a narrowed field of view. Only a small share of registered blind people see nothing at all. Also loss of hearing.</p></article>
+      <article style="--c:#c9b6f2"><h4>Cognitive</h4><p class="small" style="margin:0">Poor memory, perhaps short-term loss after an accident or with age (needs explicit, continuous cues). Low literacy (needs icons and non-text equivalents). Learning difficulties (hard to form mental models of complex interactions).</p></article>
+      <article style="--c:#fbc59c"><h4>Motor</h4><p class="small" style="margin:0">Lack of movement, control or strength; fatigue; pain. <b>Hypokinetic:</b> movement is restricted. <b>Hyperkinetic:</b> movement is unsteady and prone to involuntary motion.</p></article>
+    </div>
+    <div class="callout reveal" style="margin-top:14px"><b>Multiple impairments.</b> One person often has several, and age tends to bring progressive loss: failing sight and hearing, arthritis. A solution for one person may not suit another, so design case by case, or make it flexible and customisable. With an ageing population, this is a significant share of users.</div>
+  </div>
+</section>
+
+<section class="topic" id="inc-approach">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Three approaches</h3><span class="k">loose definitions</span></div>
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><b>Accessibility plug-ins and add-ons</b>Adapting existing software or hardware for people the original spec ignored: screen readers and Braille browsers; trackballs and switch controls.</div>
+        <div><b>Inclusive design</b>Designing for the whole spectrum of users from the start. Very hard to cover everybody.</div>
+        <div><b>Specialist technology</b>Designed for a particular group or person&rsquo;s needs.</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Example: a TV remote</h3>
+      <ul class="checklist" style="margin:0">
+        <li>Shaped to fit the hand; weight and width allow one-handed use.</li>
+        <li>Logical layout and distinctive buttons that are easy to find.</li>
+        <li>Clusters of differently shaped buttons for navigating without looking.</li>
+        <li>A notch on the 5 key to find your way round the keypad by touch.</li>
+        <li>But: coloured buttons that differ only by colour fail colour-blind users. They should differ in shape too.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="inc-toolkit">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Cambridge Inclusive Design Toolkit</h3><span class="k">inspect for exclusion</span></div>
+    <p class="reveal" style="margin-top:0">The toolkit (inclusivedesigntoolkit.com) supports inspecting an interface from the point of view of people with impairments, producing a list of enhancements, and assessing who would be excluded and what to do about it. Its visual checks:</p>
+    <div class="include6 reveal">
+      <div><b>Size and shape</b>Are elements big and distinct enough?</div>
+      <div><b>Reduced clarity</b>Does it still work blurred?</div>
+      <div><b>Contrast</b>Is there enough between text and background?</div>
+      <div><b>Contrast sensitivity</b>Does it survive washed-out viewing?</div>
+      <div><b>Colour blindness</b>Is meaning carried by more than colour?</div>
+      <div><b>Reduced visual field</b>Can the layout be followed through a small window?</div>
+    </div>
+    <p class="small reveal" style="margin-top:10px"><b>Conclusion:</b> design for impairment has always been at the leading edge of design. Much of what helps cognitive and physical impairment is simply good design for all; visual impairment needs more specific support.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 25: USABILITY TESTING (PHASE 15) -->
+<!-- =================================================================== -->
+<div class="chapter" id="usability-testing">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--yellow)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 25 &middot; Phase 15: usability testing and evaluation</span>
+      <h2>Usability testing</h2>
+      <p>Watching real people try to use a design, then turning what they did and said into changes. Plan it, run it, analyse it.</p>
+      <span class="big" aria-hidden="true">&#9673;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="ut-kinds" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Kinds of evaluation</h3><span class="k">part of every iteration</span></div>
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><b>Usability testing</b>Test the design on users, in a lab or the field. This chapter.</div>
+        <div><b>Inspection methods</b>Experts review a prototype to find problems: heuristic evaluation, cognitive walkthrough. <a href="#inspection">Chapter 26</a>.</div>
+        <div><b>Theory-based predictive models</b>A model estimates performance or finds problems.</div>
+        <div><b>Experiments</b>Controlled comparisons testing a specific hypothesis.</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Formative or summative?</h3>
+      <div class="grid g2" style="gap:12px">
+        <div class="note mint" style="width:auto;--r:-1deg"><h4 style="margin:0">Formative</h4><p class="small" style="margin:6px 0 0">How can this be improved? Checks we understand users&rsquo; needs and still meet them.</p></div>
+        <div class="note peach" style="width:auto;--r:1deg"><h4 style="margin:0">Summative</h4><p class="small" style="margin:6px 0 0">Is it as good as it needs to be? Against standards (ISO), other systems or earlier versions.</p></div>
+      </div>
+      <h3>The 4 Ws</h3>
+      <p class="small" style="margin:0"><b>Why:</b> can people use it, and do they like it? <b>What:</b> simple prototypes, complete prototypes, the final system. <b>Where:</b> lab, field or remote. <b>When:</b> throughout the design lifecycle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="ut-plan">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Planning: seven choices</h3><span class="k">a framework</span></div>
+      <ol class="plan7">
+        <li style="--c:#f8de7e"><b>Objectives</b>The goal, hypotheses (&ldquo;participants can complete the main tasks easily&rdquo;) and objectives (find problems, check it meets needs, check it&rsquo;s understood).</li>
+        <li style="--c:#f6b8d1"><b>Participants</b>Representative of the intended users. How many? 5 (Nielsen), 8 to 16 (usability.gov), &ldquo;it depends&rdquo;. Some beats none; more beats fewer. Recruitment and ethics.</li>
+        <li style="--c:#b7d8f5"><b>Environment and equipment</b>Lab or field. &ldquo;We can&rsquo;t test because we don&rsquo;t have a lab&rdquo; is nonsense.</li>
+        <li style="--c:#bfe8c9"><b>Scenarios</b>Realistic, common situations tied to your personas.</li>
+        <li style="--c:#bfe8c9"><b>Tasks</b>Representative tasks per scenario that test your hypothesis, with a way to tell success.</li>
+        <li style="--c:#c9b6f2"><b>Questionnaires</b>Before (demographics), after each task, and at the end: SUS, SUMI, Likert or visual analogue scales, a post-test interview.</li>
+        <li style="--c:#fbc59c"><b>Data, analysis, results</b>What will be collected and how it will be analysed.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Lab or field</h3>
+      <div class="table-wrap"><table style="min-width:0;font-size:13.5px"><thead><tr><th>Lab</th><th>Field</th></tr></thead><tbody>
+        <tr><td>Controlled; observed and timed</td><td>Natural settings; natural tasks</td></tr>
+        <tr><td>Video and key logging</td><td>Observation, video, notes, interviews, diaries</td></tr>
+        <tr><td>Performance times and errors</td><td>More qualitative, messier, more realistic</td></tr>
+        <tr><td>No usual distractions or social context</td><td>Minutes to months; shows how technology is adopted (Gaver&rsquo;s Drift Table)</td></tr>
+      </tbody></table></div>
+      <h3>What you can learn</h3>
+      <ul class="checklist" style="margin:0"><li>Can participants complete the tasks? How fast? In how many clicks?</li><li>How satisfied are they? What would help them succeed?</li><li>Specific questions, e.g. do they browse or search, and what words do they type?</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="ut-data">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Collecting data</h3><span class="k">numbers and words</span></div>
+      <div class="grid g2" style="gap:12px">
+        <div class="card"><h4 style="margin:0">Quantitative</h4><ul class="small" style="margin:6px 0 0;padding-left:16px"><li>Task completion time</li><li>Errors per task</li><li>Users making a particular error</li><li>Users completing a task</li></ul></div>
+        <div class="card"><h4 style="margin:0">Qualitative</h4><ul class="small" style="margin:6px 0 0;padding-left:16px"><li>Problems per task</li><li>What users think, say and feel</li></ul></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h4 style="margin:0">Think aloud</h4><p class="small" style="margin:6px 0 0">Users say what they&rsquo;re thinking, seeing, doing and feeling. But it&rsquo;s hard to articulate, and people go quiet when things get difficult.</p></div>
+      <div class="card" style="margin-top:12px"><h4 style="margin:0">Cooperative evaluation</h4><p class="small" style="margin:6px 0 0">User and evaluator work as a pair, with probes: &ldquo;What are you looking at now?&rdquo; &ldquo;What do you think it means?&rdquo; &ldquo;What are you trying to do?&rdquo; &ldquo;What do you expect to happen?&rdquo;</p></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Running and analysing</h3>
+      <ol class="sflow" style="grid-template-columns:1fr">
+        <li style="--c:#f8de7e"><b>Run</b>Follow the plan; one user at a time; record every session; debrief with an interview or questionnaire.</li>
+        <li style="--c:#b7d8f5"><b>Describe</b>Mean time per task, mode of errors, percentage completing.</li>
+        <li style="--c:#c9b6f2"><b>Quantify the qualitative</b>Group similar problems and remarks per task, and count how many users hit each.</li>
+        <li style="--c:#f6b8d1"><b>Interpret</b>Rate severity, find unmet needs, note guideline violations.</li>
+        <li style="--c:#bfe8c9"><b>Redesign</b>Report per task, then change the prototype.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="ut-pitfalls">
+  <div class="wrap grid g3 reveal" style="align-items:start">
+    <div class="card"><h4 style="margin:0">Observer effects</h4><p class="small" style="margin:6px 0 0">Users try harder and try to please. Let them be users, talk about what they&rsquo;re doing, and make clear the system is being tested, not them.</p></div>
+    <div class="card"><h4 style="margin:0">Faulty approaches</h4><p class="small" style="margin:6px 0 0">Asking users to be designers. Questions that rarely give useful data: &ldquo;What else would you like?&rdquo; &ldquo;What&rsquo;s wrong with it?&rdquo; &ldquo;What did you like?&rdquo;</p></div>
+    <div class="card"><h4 style="margin:0">Eye tracking</h4><p class="small" style="margin:6px 0 0">Shows where people look: a way to see inside their head, or at least their gaze.</p></div>
+  </div>
+  <div class="wrap reveal" style="margin-top:14px"><div class="callout"><b>Worked example from the lecture:</b> 14 participants, three tasks each, think aloud, to find problems and check completion. Task 1, &ldquo;Create an account, log in and choose English&rdquo;: 11 of 14 completed, average 10.5 seconds, with problems split into critical and non-critical. The forms are in my <a href="#testing-kit">usability testing kit</a>.</div></div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 26: INSPECTION METHODS (PHASE 16) -->
+<!-- =================================================================== -->
+<div class="chapter" id="inspection">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lilac)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 26 &middot; Phase 16: inspection and theory-based evaluation</span>
+      <h2>Inspection methods</h2>
+      <p>Evaluation by experts, with no users in the room: heuristic evaluation and the cognitive walkthrough.</p>
+      <span class="big" aria-hidden="true">&#9737;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="he" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Heuristic evaluation</h3><span class="k">Nielsen</span></div>
+      <p style="margin-top:0">The best-known inspection method. A small set of guidelines, based on a study of a large set of documented usability problems, focuses the evaluator&rsquo;s attention. Done by usability specialists, not users.</p>
+      <ul class="checklist" style="margin:0">
+        <li>The evaluator goes through the interface several times, comparing each element with the heuristics (<a href="#heuristics">chapter 4</a>). Tasks or scenarios can guide the route.</li>
+        <li>Record each problem and the heuristic that found it.</li>
+        <li>Use <b>3 to 5 evaluators</b>. Different experts find different things; each extra one adds less.</li>
+        <li>Work individually, then compare.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Estimating severity</h3>
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><span class="sev s3">Severe</span> The user can&rsquo;t continue the task beyond the problem.</div>
+        <div><span class="sev s2">Repeated</span> Can be solved, but is likely to happen again.</div>
+        <div><span class="sev s1">Minor</span> Some inconvenience or irritation.</div>
+      </div>
+      <p class="small" style="margin-top:10px"><b>The form:</b> choose the guidelines you set earlier, set a scale (e.g. 1 to 4), prepare a form, and give one to each expert.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="cw">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Cognitive walkthrough</h3><span class="k">first-time use, imagined</span></div>
+      <p style="margin-top:0">&ldquo;A formalised way of imagining people&rsquo;s thoughts and actions when they use an interface for the first time.&rdquo; Experts assume the user doesn&rsquo;t know the task in detail and explores to find the right actions, simulating learning by exploration.</p>
+      <ol class="sflow" style="grid-template-columns:1fr">
+        <li style="--c:#f8de7e"><b>Prepare</b>A prototype and design description; who the users are and what they know; representative tasks; the correct sequence of actions for each.</li>
+        <li style="--c:#b7d8f5"><b>Walk through</b>As a team, take each step in turn and ask the standard questions.</li>
+        <li style="--c:#bfe8c9"><b>Tell stories</b>A story of success or failure at each step, not just yes or no.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">The four questions</h3>
+      <ul class="qs">
+        <li>Will the user be trying to achieve the right effect?</li>
+        <li>Will the user know the correct action is available?</li>
+        <li>Will the user realise it is the correct action?</li>
+        <li>If they take it, will they understand the feedback and see they&rsquo;re making progress?</li>
+      </ul>
+      <p class="small" style="margin-top:10px"><b>Simplified:</b> how will the user know what to do? Will they understand the feedback and see they&rsquo;re progressing?</p>
+      <div class="callout" style="margin-top:10px"><b>Common mistakes.</b> Start with the correct list of actions; exploring to find them isn&rsquo;t the walkthrough. And it doesn&rsquo;t test real users: it applies expert judgement to whole classes of users, so it often finds more problems than one test session.</div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="inspect-critique">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Writing up an inspection</h3><span class="k">five parts</span></div>
+      <ol style="margin:0;padding-left:20px"><li>The interface feature involved</li><li>What the user is trying to do there</li><li>The problem</li><li>Its severity</li><li>A possible fix</li></ol>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Experts vs users</h3>
+      <p class="small" style="margin-top:0">Expert reviews can miss issues testing finds, find issues testing misses, and raise false alarms. They tend to find high-level breaches of rules and consistency; testing is better at problems with users&rsquo; knowledge and task flow. Check predictions against testing:</p>
+      <div class="grid g2" style="gap:12px">
+        <div class="note peach" style="width:auto;--r:-1deg"><h4 style="margin:0">False positive</h4><p class="small" style="margin:6px 0 0">Predicted by inspection, but didn&rsquo;t trouble users.</p></div>
+        <div class="note pink" style="width:auto;--r:1deg"><h4 style="margin:0">False negative</h4><p class="small" style="margin:6px 0 0">Users had a problem the inspection missed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 7</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 21</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>
