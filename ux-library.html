@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba's UX Library</title>
+<meta name="description" content="An illustrated library of UX fundamentals: what user experience is, a bad UX example, factors influencing UX, understanding use, user research methods and how to learn from users after launch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js"></script>
+<style>
+  .chapter { padding: 72px 0 24px; }
+  .chapter-title { display: grid; gap: 10px; padding: 34px 26px; border-radius: 28px; color: #1f1b16; position: relative; overflow: hidden; }
+  .chapter-title h2 { color: #1f1b16; margin: 0; font-size: clamp(34px, 6vw, 64px); }
+  .chapter-title p { margin: 0; max-width: 60ch; color: #3b342b; font-size: 18px; }
+  .chapter-title .big { position: absolute; right: -10px; bottom: -40px; font-family: var(--serif); font-size: 200px; opacity: .12; line-height: 1; }
+
+  .topic { padding: 56px 0; }
+  .topic-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+  .topic-head .k { font-family: var(--hand); font-size: 26px; color: var(--accent); }
+
+  /* UX definition illustration */
+  .ux-def { display: grid; gap: 30px; align-items: center; }
+  @media (min-width: 900px) { .ux-def { grid-template-columns: 1fr 1fr; } }
+  .quote { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.35; margin: 0; }
+  .quote b { background: linear-gradient(transparent 60%, var(--lime) 60%); color: inherit; font-weight: 600; }
+  :root[data-theme="dark"] .quote b { color: #1f1b16; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .quote b { color: #1f1b16; } }
+
+  /* Strasbourg */
+  .crash { display: grid; gap: 24px; }
+  @media (min-width: 900px) { .crash { grid-template-columns: .9fr 1.1fr; } }
+  .crash-story { background: #14161c; color: #eef0f5; border-radius: 24px; padding: 26px; position: relative; }
+  .crash-story h3 { color: #fff; }
+  .crash-story .date { font-family: var(--hand); font-size: 24px; color: #f2c14e; }
+  .crash-story p { color: #d6d9e2; }
+  .fcu { background: #14161c; border-radius: 24px; padding: 18px; }
+  .fcu svg { width: 100%; height: auto; display: block; }
+  .toggle { display: inline-flex; background: #2a2d36; border-radius: 999px; padding: 4px; margin-bottom: 12px; }
+  .toggle button { border: 0; background: transparent; color: #cfd3dd; padding: 8px 14px; border-radius: 999px; font: 600 13px var(--sans); cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: #f2c14e; color: #14161c; }
+  .fcu-caption { color: #cfd3dd; font-size: 14px; margin: 10px 4px 0; min-height: 3.2em; }
+
+  /* Flip cards for factors */
+  .flip-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .flip { display: block; width: 100%; perspective: 900px; min-height: 170px; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .flip-inner { display: block; position: relative; width: 100%; height: 100%; min-height: 170px; transition: transform .5s ease; transform-style: preserve-3d; }
+  .flip[aria-expanded="true"] .flip-inner { transform: rotateY(180deg); }
+  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #1f1b16; box-shadow: var(--shadow); }
+  .flip-title { font-family: var(--serif); font-weight: 600; font-size: 24px; color: #1f1b16; }
+  .flip-back { transform: rotateY(180deg); background: #fffdf8; }
+  .flip-face .hint { font-size: 12px; color: #5b5347; }
+  @media (prefers-reduced-motion: reduce) { .flip[aria-expanded="true"] .flip-front { visibility: hidden; } .flip-back { transform: none; visibility: hidden; } .flip[aria-expanded="true"] .flip-back { visibility: visible; } }
+
+  .prompt { text-align: center; padding: 40px 18px; }
+  .prompt .q { font-family: var(--serif); font-size: clamp(24px, 4vw, 40px); max-width: 22ch; margin: 0 auto; }
+
+  /* Sources diagram */
+  .sources-diagram { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .sources-diagram { grid-template-columns: 1fr 1fr; } .sources-diagram .center { grid-column: 1 / -1; justify-self: center; width: min(420px, 100%); } }
+  .sources-diagram .center { background: var(--ink); color: var(--paper); border-radius: 22px; padding: 26px; text-align: center; }
+  .sources-diagram .center h3 { color: var(--paper); margin: 0; }
+
+  .look7 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); counter-reset: look; }
+  .look7 .note { counter-increment: look; }
+  .look7 .note::after { content: counter(look); position: absolute; right: 12px; top: 6px; font-family: var(--hand); font-size: 30px; color: rgba(0,0,0,.28); }
+
+  .tracking { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .tool { background: var(--card); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .tool .ill { border-radius: 16px; height: 150px; display: grid; place-items: center; overflow: hidden; }
+  .tool .ill svg { width: 100%; height: 100%; }
+  .tool dl { margin: 0; font-size: 14px; }
+  .tool dt { font-weight: 700; margin-top: 8px; }
+  .tool dd { margin: 2px 0 0; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M10.5 37.5l4-4M33.5 14.5l4-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Saba<span>&rsquo;s Portfolio</span></a>
+  <nav class="pill-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="real-estate-research.html">Research</a>
+    <a href="ux-library.html" aria-current="page">UX Library</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+<div class="subnav">
+  <nav aria-label="On this page">
+    <a href="#ux">User Experience</a>
+    <a href="#bad-ux">Bad UX</a>
+    <a href="#factors">Factors</a>
+    <a href="#use">Understanding use</a>
+    <a href="#research">User Research</a>
+    <a href="#triangulation">Triangulation</a>
+    <a href="#after">After implementation</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<section class="hero" style="padding-top:28px;padding-bottom:20px">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Library &middot; notes I keep coming back to</div>
+      <h1>UX <span class="hl">Library</span></h1>
+      <p class="lede">The ideas behind my research, turned into pictures. Each chapter is short, and each idea links back to how I used it on a real project.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn" href="#ux">Open chapter 1 &darr;</a>
+        <a class="btn ghost" href="real-estate-research.html">See it applied &rarr;</a>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+      <a href="#ux" class="note yellow tape" style="--r:-3deg;text-decoration:none"><span class="small" style="color:#5b5347">chapter 1</span><h3 style="margin:4px 0 0">User Experience</h3></a>
+      <a href="#research" class="note lilac tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 2</span><h3 style="margin:4px 0 0">User Research</h3></a>
+      <a href="#after" class="note mint tape" style="--r:1.5deg;text-decoration:none;grid-column:1/-1;justify-self:center;width:min(260px,100%)"><span class="small" style="color:#2f5a3a">chapter 3</span><h3 style="margin:4px 0 0">After implementation</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 1: USER EXPERIENCE -->
+<!-- =================================================================== -->
+<div class="chapter" id="ux">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--yellow)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 1</span>
+      <h2>User Experience</h2>
+      <p>What UX is, what happens when it goes wrong, what makes it good, and how we come to understand use.</p>
+      <span class="big" aria-hidden="true">UX</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px">
+  <div class="wrap ux-def">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What is user experience?</h3><span class="k">the definition</span></div>
+      <p class="quote">&ldquo;User experience (UX) focuses on having a deep understanding of users, what they <b>need</b>, what they <b>value</b>, their <b>abilities</b>, and also their <b>limitations</b>. It also takes into account the <b>business goals</b> and objectives of the group managing the project. UX best practices promote improving the quality of the user&rsquo;s interaction with and perceptions of your product and any related services.&rdquo;</p>
+      <p class="small muted" style="margin-top:14px">Source: <a href="https://www.usability.gov/what-and-why/user-experience.html">usability.gov, User Experience Basics</a></p>
+      <p class="hand" style="margin-top:18px">in short: know the person, know the business, then improve how it feels to use.</p>
+    </div>
+
+    <svg class="reveal" viewBox="0 0 520 460" role="img" aria-label="Illustration: a person at the centre surrounded by four notes, needs, values, abilities and limitations, with a business goals card beneath, all feeding a better experience">
+      <defs>
+        <marker id="ua" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6a4cd6"/></marker>
+      </defs>
+      <circle cx="260" cy="200" r="120" fill="#fffdf8" stroke="#1f1b16" stroke-width="2" stroke-dasharray="4 8" opacity=".7"/>
+      <!-- person -->
+      <circle cx="260" cy="168" r="34" fill="#e9b48f"/>
+      <path d="M226 160c4-34 64-34 68 0-10-12-58-12-68 0z" fill="#2b2722"/>
+      <circle cx="248" cy="170" r="3" fill="#2b2722"/><circle cx="272" cy="170" r="3" fill="#2b2722"/>
+      <path d="M250 184q10 7 20 0" stroke="#2b2722" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M204 270c6-48 106-48 112 0z" fill="#6a4cd6"/>
+      <rect x="238" y="226" width="44" height="30" rx="5" fill="#1b2a4a"/><rect x="243" y="231" width="34" height="20" rx="2" fill="#b7d8f5"/>
+      <!-- notes -->
+      <g font-family="Fraunces, serif" font-size="19" fill="#1f1b16" text-anchor="middle">
+        <g transform="rotate(-6 80 70)"><rect x="20" y="40" width="120" height="70" fill="#f8de7e"/><text x="80" y="82">Needs</text></g>
+        <g transform="rotate(5 440 70)"><rect x="380" y="40" width="120" height="70" fill="#f6b8d1"/><text x="440" y="82">Values</text></g>
+        <g transform="rotate(4 80 300)"><rect x="20" y="270" width="120" height="70" fill="#bfe8c9"/><text x="80" y="312">Abilities</text></g>
+        <g transform="rotate(-5 440 300)"><rect x="380" y="270" width="120" height="70" fill="#2b2722"/><text x="440" y="312" fill="#f3eee6">Limitations</text></g>
+        <rect x="160" y="380" width="200" height="60" rx="14" fill="#c9b6f2"/><text x="260" y="417">Business goals</text>
+      </g>
+      <g stroke="#6a4cd6" stroke-width="2.5" fill="none" marker-end="url(#ua)">
+        <path d="M140 90 Q190 110 214 140"/><path d="M380 90 Q330 110 306 140"/>
+        <path d="M140 300 Q180 290 206 258"/><path d="M380 300 Q340 290 314 258"/>
+        <path d="M260 380 L260 330"/>
+      </g>
+      <text x="260" y="20" text-anchor="middle" font-family="Caveat, cursive" font-size="24" fill="#6a4cd6">a deep understanding of users</text>
+    </svg>
+  </div>
+</section>
+
+<section class="topic" id="bad-ux">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">An example of bad UX</h3><span class="k">when design costs lives</span></div>
+    <div class="crash">
+      <div class="crash-story reveal">
+        <span class="date">20 January 1992</span>
+        <h3>Strasbourg air crash</h3>
+        <p>On approach into Strasbourg, an aircraft hit the side of a mountain. The cause was found to be a faulty design in the autopilot mode selector, which led the crew to select a <b style="color:#f2c14e">3,300 feet per minute</b> descent rate instead of the intended <b style="color:#f2c14e">3.3&deg; flight path angle</b>.</p>
+        <p>The pilots entered data that was wrong for the mode the aircraft was in, and did not notice the rapid loss of altitude.</p>
+        <p style="font-size:20px;color:#fff;font-family:var(--serif);margin-bottom:0">86 people died. It was recorded as &ldquo;pilot error&rdquo;, but the design made that error easy to make.</p>
+      </div>
+
+      <div class="fcu reveal">
+        <div class="toggle" role="group" aria-label="Autopilot mode">
+          <button type="button" data-mode="fpa" aria-pressed="true">FPA mode (intended)</button>
+          <button type="button" data-mode="vs" aria-pressed="false">V/S mode (selected)</button>
+        </div>
+        <svg viewBox="0 0 640 250" role="img" aria-labelledby="fcu-t">
+          <title id="fcu-t">Recreation of the flight control unit. The same dial and display read minus 3.2 in flight path angle mode and minus 32 in vertical speed mode. The only difference is a small mode label and a decimal point.</title>
+          <rect x="6" y="6" width="628" height="238" rx="10" fill="#d9dbe0"/>
+          <rect x="22" y="22" width="596" height="70" rx="4" fill="#4a4d55"/>
+          <g font-family="Inter, sans-serif" fill="#e7e9ee">
+            <text x="44" y="42" font-size="11">SPD MACH</text><text x="44" y="76" font-size="26" letter-spacing="3">240</text>
+            <text x="180" y="42" font-size="11">HDG TRK</text>
+            <text x="300" y="42" font-size="11">LAT</text>
+            <text x="420" y="42" font-size="11">ALT</text><text x="420" y="76" font-size="26" letter-spacing="3">5200</text>
+            <text x="530" y="42" font-size="11">V/S FPA</text>
+          </g>
+          <rect id="mode-box" x="292" y="50" width="70" height="34" rx="3" fill="none" stroke="#3d7bf0" stroke-width="4"/>
+          <text id="mode-label" x="327" y="74" font-family="Inter, sans-serif" font-size="18" text-anchor="middle" fill="#ffffff">FPA</text>
+          <rect x="520" y="50" width="86" height="34" rx="3" fill="none" stroke="#f08a3d" stroke-width="4"/>
+          <text id="vs-value" x="563" y="76" font-family="Inter, sans-serif" font-size="24" text-anchor="middle" fill="#ffffff" letter-spacing="2">-3.2</text>
+          <g fill="#6b6e76"><circle cx="80" cy="150" r="26"/><circle cx="190" cy="150" r="26"/><circle cx="460" cy="150" r="26"/><circle cx="570" cy="150" r="26"/></g>
+          <g fill="#8a8d95" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+            <rect x="268" y="128" width="48" height="30" rx="3"/><rect x="326" y="128" width="48" height="30" rx="3"/>
+            <rect x="160" y="196" width="60" height="28" rx="3"/><rect x="296" y="196" width="60" height="28" rx="3"/><rect x="430" y="196" width="60" height="28" rx="3"/><rect x="540" y="196" width="60" height="28" rx="3"/>
+          </g>
+          <g fill="#1f1b16" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+            <text x="292" y="148">AP 1</text><text x="350" y="148">AP 2</text>
+            <text x="190" y="215">LOC</text><text x="326" y="215">A/THR</text><text x="460" y="215">EXPED</text><text x="570" y="215">APPR</text>
+          </g>
+        </svg>
+        <p class="fcu-caption" id="fcu-caption" aria-live="polite">FPA mode: &ldquo;-3.2&rdquo; means descend at a 3.2&deg; angle. A gentle, normal approach.</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="note pink reveal" style="--r:-1deg"><h4>Same input, two meanings</h4><p class="small" style="margin:0">One dial and one display meant two very different things, depending on a mode the crew could easily miss.</p></div>
+      <div class="note yellow reveal" style="--r:1deg"><h4>Weak feedback</h4><p class="small" style="margin:0">The only clue was a small label and a missing decimal point. Nothing made the rapid descent obvious.</p></div>
+      <div class="note mint reveal" style="--r:-1.5deg"><h4>Lesson for any product</h4><p class="small" style="margin:0">Make modes visible, make dangerous values look different and confirm high-risk input. &ldquo;User error&rdquo; is often a design problem.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Reference: E. Johnson &amp; A. Pritchett (1995). <i>Experimental Study of Vertical Flight Path Mode Awareness</i>. The panel above is a simplified redrawing.</p>
+  </div>
+</section>
+
+<section class="topic" id="factors">
+  <div class="wrap">
+    <div class="prompt reveal">
+      <span class="hand">a question to start with</span>
+      <p class="q">What do you think gives you a <span class="hl">valuable</span> user experience?</p>
+    </div>
+    <div class="topic-head"><h3 style="margin:0">Factors influencing UX</h3><span class="k">tap a card to flip it</span></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="honey reveal" role="img" aria-label="Honeycomb: useful, usable, findable, valuable, desirable, accessible, credible">
+        <div class="r1"><div class="hex" style="background:var(--sky)">Useful</div><div class="hex" style="background:var(--lilac)">Usable</div></div>
+        <div class="r2"><div class="hex" style="background:var(--mint)">Findable</div><div class="hex" style="background:var(--yellow)">Valuable</div><div class="hex" style="background:var(--peach)">Desirable</div></div>
+        <div class="r3"><div class="hex" style="background:var(--lime)">Accessible</div><div class="hex" style="background:var(--pink)">Credible</div></div>
+      </div>
+      <div class="flip-grid">
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--sky)"><span class="flip-title">Useful</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>Your content should meet the needs people have.</span><span class="hint">e.g. price, size and location on every listing</span></span></span></button>
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--lilac)"><span class="flip-title">Usable</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>The site must be easy to use.</span><span class="hint">e.g. filters that remember what you chose</span></span></span></button>
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--peach)"><span class="flip-title">Desirable</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>Image, identity, brand and other design elements evoke emotion and appreciation.</span><span class="hint">e.g. big, beautiful photos</span></span></span></button>
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--mint)"><span class="flip-title">Findable</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>Content is easy to navigate to and locate, on the site and off it.</span><span class="hint">e.g. clear navigation and search engine results</span></span></span></button>
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--lime)"><span class="flip-title">Accessible</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>Content is accessible to people with disabilities.</span><span class="hint">e.g. alt text, keyboard use, good contrast</span></span></span></button>
+        <button class="flip" type="button" aria-expanded="false"><span class="flip-inner"><span class="flip-face flip-front" style="background:var(--pink)"><span class="flip-title">Credible</span><span class="hint">tap to flip</span></span><span class="flip-face flip-back"><span>Content is trustworthy and believable.</span><span class="hint">e.g. real reviews and verified listings</span></span></span></button>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:16px">Source: <a href="https://www.usability.gov/">usability.gov</a>, based on Peter Morville's user experience honeycomb.</p>
+  </div>
+</section>
+
+<section class="topic" id="use">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Understanding use</h3><span class="k">three questions</span></div>
+      <div class="grid" style="gap:14px">
+        <div class="bubble"><b>How can we better understand target users and uses?</b><br><span class="small muted">Needs, abilities, capabilities, interests, activities</span></div>
+        <div class="bubble" style="margin-left:24px"><b>Environments</b><br><span class="small muted">Where does use take place?</span></div>
+        <div class="bubble"><b>How can we capture and communicate the things we find?</b><br><span class="small muted">Personas, empathy maps, journey maps, video, stories</span></div>
+      </div>
+    </div>
+    <svg class="reveal" viewBox="0 0 360 300" role="img" aria-label="Cycle: understanding use leads to prototyping, then testing, then back to understanding use" style="max-width:420px;margin:0 auto;display:block">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6a4cd6"/></marker></defs>
+      <ellipse cx="180" cy="60" rx="92" ry="42" fill="#f8de7e"/>
+      <ellipse cx="290" cy="236" rx="70" ry="40" fill="#b7d8f5"/>
+      <ellipse cx="70" cy="236" rx="66" ry="40" fill="#f6b8d1"/>
+      <text x="180" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#1f1b16">Understanding</text>
+      <text x="180" y="76" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#1f1b16">use</text>
+      <text x="290" y="242" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#1f1b16">Prototyping</text>
+      <text x="70" y="242" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#1f1b16">Testing</text>
+      <path d="M262 92 Q300 140 296 190" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah2)"/>
+      <path d="M218 240 L146 240" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah2)"/>
+      <path d="M62 194 Q62 130 98 96" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah2)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 2: USER RESEARCH -->
+<!-- =================================================================== -->
+<div class="chapter" id="research">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lilac)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 2</span>
+      <h2>User Research</h2>
+      <p>An area of UX that focuses on understanding user behaviours, needs and motivations through observation, task analysis, interviews and other feedback methods.</p>
+      <span class="big" aria-hidden="true">UR</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px">
+  <div class="wrap">
+    <div class="grid g4" style="margin-bottom:46px">
+      <div class="note yellow tape reveal" style="--r:-2deg"><h4>Observation</h4><p class="small" style="margin:0">Watch what people actually do.</p></div>
+      <div class="note sky tape reveal" style="--r:1deg"><h4>Task analysis</h4><p class="small" style="margin:0">Break a goal into steps and decisions.</p></div>
+      <div class="note pink tape reveal" style="--r:-1deg"><h4>Interviews</h4><p class="small" style="margin:0">Hear why they do it and what matters.</p></div>
+      <div class="note mint tape reveal" style="--r:2deg"><h4>Other feedback</h4><p class="small" style="margin:0">Surveys, diaries, card sorts, tests.</p></div>
+    </div>
+
+    <div class="topic-head"><h3 style="margin:0">Sources of understanding</h3><span class="k">two inputs, one picture</span></div>
+    <div class="sources-diagram">
+      <div class="card reveal" style="display:flex;gap:16px;align-items:center">
+        <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true" style="flex:none"><rect width="90" height="90" rx="20" fill="#fbc59c"/><circle cx="38" cy="34" r="12" fill="#1f1b16"/><path d="M18 74c2-18 38-18 40 0" fill="#1f1b16"/><rect x="52" y="44" width="24" height="30" rx="4" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/></svg>
+        <div><h4>Study real users</h4><p class="small" style="margin:0">carrying out specific activities in specific places</p></div>
+      </div>
+      <div class="card reveal" style="display:flex;gap:16px;align-items:center">
+        <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true" style="flex:none"><rect width="90" height="90" rx="20" fill="#b7d8f5"/><path d="M22 66V30l23-10 23 10v36" fill="none" stroke="#1f1b16" stroke-width="3"/><path d="M30 38h30M30 48h30M30 58h30" stroke="#1f1b16" stroke-width="3"/></svg>
+        <div><h4>Use general theories</h4><p class="small" style="margin:0">about human behaviour and capabilities</p></div>
+      </div>
+      <div class="arrow-down hand" aria-hidden="true" style="grid-column:1/-1;text-align:center;font-size:26px;color:var(--accent)">&searr; &swarr;</div>
+      <div class="center reveal"><h3>Build up a picture of users and their needs</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">What to look for&hellip;</h3><span class="k">seven lenses</span></div>
+    <div class="look7">
+      <div class="note yellow reveal" style="--r:-1.5deg"><h4>Target users and their abilities</h4><p class="small" style="margin:0">Who they are and what they can and can't do.</p></div>
+      <div class="note sky reveal" style="--r:1deg"><h4>Activities, sequences and tasks</h4><p class="small" style="margin:0">What they do, in what order.</p></div>
+      <div class="note pink reveal" style="--r:-1deg"><h4>Information flows</h4><p class="small" style="margin:0">Where information comes from and where it goes.</p></div>
+      <div class="note mint reveal" style="--r:2deg"><h4>Objects and how they're used</h4><p class="small" style="margin:0">Documents, devices, tools and workarounds.</p></div>
+      <div class="note peach reveal" style="--r:-2deg"><h4>Physical environment</h4><p class="small" style="margin:0">Light, noise, space, time pressure.</p></div>
+      <div class="note lilac reveal" style="--r:1deg"><h4>Organisation and roles</h4><p class="small" style="margin:0">Who decides, who helps, who is affected.</p></div>
+      <div class="note lime reveal" style="--r:-1deg"><h4>Current problems and opportunities</h4><p class="small" style="margin:0">Where it hurts today, and what could be better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="triangulation">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Triangulation</h3><span class="k">look from more than one angle</span></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="card reveal" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 480 340" role="img" aria-labelledby="lh-t" style="display:block;width:100%;height:auto">
+          <title id="lh-t">Illustration after Liu Hui: two measuring poles on the shore sight the top of a sea island. Two lines of sight from two places give the island's height.</title>
+          <rect width="480" height="340" fill="#f7f3ea"/>
+          <path d="M0 250 Q120 236 240 250 T480 250 V340 H0z" fill="#b7d8f5"/>
+          <path d="M0 262 Q120 250 240 262 T480 262" fill="none" stroke="#8fbde6" stroke-width="2"/>
+          <path d="M20 250 L80 120 L105 150 L140 70 L190 160 L220 250z" fill="#2b2722" opacity=".85"/>
+          <path d="M80 120 L92 128 M140 70 L150 84 L132 92" stroke="#f7f3ea" stroke-width="2" fill="none"/>
+          <rect x="250" y="240" width="230" height="14" fill="#c9b18a"/>
+          <rect x="300" y="190" width="5" height="52" fill="#1f1b16"/><rect x="420" y="190" width="5" height="52" fill="#1f1b16"/>
+          <path d="M140 70 L302 190 M302 190 L330 240" stroke="#f2876b" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+          <path d="M140 70 L422 190 M422 190 L440 240" stroke="#6a4cd6" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+          <circle cx="330" cy="240" r="5" fill="#f2876b"/><circle cx="440" cy="240" r="5" fill="#6a4cd6"/>
+          <g font-family="Caveat, cursive" font-size="22">
+            <text x="300" y="290" fill="#f2876b">view 1</text><text x="410" y="290" fill="#6a4cd6">view 2</text>
+            <text x="160" y="56" fill="#1f1b16">the truth</text>
+          </g>
+          <text x="16" y="326" font-family="Inter, sans-serif" font-size="11" fill="#4a433a">After Liu Hui (c. 263), How to measure the height of a sea island</text>
+        </svg>
+      </div>
+      <div class="reveal">
+        <p class="lede" style="margin-bottom:14px">If you want to understand something better, look at it from different perspectives. Use more than one data collection technique to cross-check that your finding is valid.</p>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Triangle. Method 1 and Method 2 at the base, confirmation of results at the top." style="max-width:380px;display:block;margin:0 auto">
+          <path d="M200 40 350 260H50z" fill="var(--lime)" fill-opacity=".35" stroke="currentColor" stroke-width="3" stroke-linejoin="round" style="color:var(--ink)"/>
+          <g font-family="Inter, sans-serif" font-size="15" text-anchor="middle" fill="currentColor" style="color:var(--ink)">
+            <text x="200" y="26" fill="#6a4cd6" font-weight="600">Confirmation of results</text>
+            <text x="50" y="288">Method 1</text><text x="350" y="288">Method 2</text>
+            <text x="200" y="196" font-family="Fraunces, serif" font-size="20">Triangulation</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="note yellow tape reveal" style="--r:-1deg"><h4>Observation</h4><p class="small" style="margin:0">to get a detailed understanding of the tasks people carry out</p></div>
+      <div class="note pink tape reveal" style="--r:1.5deg"><h4>Interviews</h4><p class="small" style="margin:0">to build up a picture of why they do it and what they think is important</p></div>
+      <div class="note sky tape reveal" style="--r:-1.5deg"><h4>Questionnaires</h4><p class="small" style="margin:0">to check whether this applies to the wider population</p></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Further reading: <a href="https://www.betterevaluation.org/en/evaluation-options/triangulation">BetterEvaluation, Triangulation</a></p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 3: AFTER IMPLEMENTATION -->
+<!-- =================================================================== -->
+<div class="chapter" id="after">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--mint)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 3</span>
+      <h2>After implementation</h2>
+      <p>Research doesn't stop at launch. Once the product is live, we watch how real people use it and feed what we learn into the next version.</p>
+      <span class="big" aria-hidden="true">&#8635;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Video ethnography</h3><span class="k">watch real life</span></div>
+    <div class="grid g2" style="align-items:center;margin-bottom:56px">
+      <div class="card reveal" style="padding:0;overflow:hidden">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration: a camera on a tripod records a person using a phone at home; film frames run along the bottom" style="display:block;width:100%;height:auto">
+          <rect width="480" height="300" fill="#fde7d6"/>
+          <rect x="250" y="70" width="200" height="140" rx="16" fill="#fffdf8"/>
+          <circle cx="330" cy="120" r="22" fill="#c98f6b"/><path d="M308 116c2-24 42-24 44 0-8-8-36-8-44 0z" fill="#2b2722"/>
+          <path d="M290 200c4-40 76-40 80 0z" fill="#6a4cd6"/>
+          <rect x="366" y="140" width="22" height="38" rx="4" fill="#1b2a4a"/>
+          <g transform="translate(70 90)">
+            <rect x="0" y="0" width="90" height="56" rx="10" fill="#1b2a4a"/>
+            <circle cx="45" cy="28" r="18" fill="#4a4d55"/><circle cx="45" cy="28" r="10" fill="#b7d8f5"/>
+            <rect x="70" y="-10" width="14" height="10" rx="2" fill="#1b2a4a"/>
+            <circle cx="14" cy="12" r="4" fill="#f2876b"/>
+            <path d="M45 56 L20 150 M45 56 L70 150 M45 56 L45 150" stroke="#1b2a4a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M160 118 L300 120" stroke="#f2876b" stroke-width="2" stroke-dasharray="6 6"/>
+          <g fill="#2b2722"><rect x="0" y="252" width="480" height="48"/></g>
+          <g fill="#fde7d6"><rect x="20" y="260" width="70" height="32" rx="4"/><rect x="110" y="260" width="70" height="32" rx="4"/><rect x="200" y="260" width="70" height="32" rx="4"/><rect x="290" y="260" width="70" height="32" rx="4"/><rect x="380" y="260" width="70" height="32" rx="4"/></g>
+          <text x="30" y="40" font-family="Caveat, cursive" font-size="26" fill="#1f1b16">REC &bull; in context</text>
+        </svg>
+      </div>
+      <div class="reveal">
+        <p>Video ethnography means filming people as they use a product in their own setting, at home, at work or on the move, then studying the footage closely. It captures what people actually do, including workarounds, pauses and context they would never mention in an interview.</p>
+        <dl style="margin:0">
+          <dt style="font-weight:700">Use it to</dt><dd style="margin:2px 0 10px;color:var(--ink-2)">see the physical environment, interruptions, shared use and real workarounds</dd>
+          <dt style="font-weight:700">How</dt><dd style="margin:2px 0 10px;color:var(--ink-2)">get informed consent, record a session or a diary of short clips, tag moments, then share highlight reels with the team</dd>
+          <dt style="font-weight:700">Watch out for</dt><dd style="margin:2px 0 0;color:var(--ink-2)">people act differently on camera at first, and footage is personal data, so store it safely and keep only what you need</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="topic-head"><h3 style="margin:0">User tracking on websites and apps</h3><span class="k">what people do, at scale</span></div>
+    <div class="tracking">
+      <article class="tool reveal">
+        <div class="ill" style="background:#e5f0fb">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <rect x="20" y="20" width="260" height="110" rx="10" fill="#fffdf8"/>
+            <g fill="#3d7bf0"><rect x="44" y="90" width="22" height="30" rx="3"/><rect x="78" y="70" width="22" height="50" rx="3"/><rect x="112" y="80" width="22" height="40" rx="3"/><rect x="146" y="52" width="22" height="68" rx="3"/><rect x="180" y="62" width="22" height="58" rx="3"/></g>
+            <path d="M44 60 L90 46 L130 54 L170 34 L210 40 L256 28" fill="none" stroke="#f2876b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="240" cy="90" r="20" fill="none" stroke="#bfe8c9" stroke-width="10"/><circle cx="240" cy="90" r="20" fill="none" stroke="#6a4cd6" stroke-width="10" stroke-dasharray="80 126"/>
+          </svg>
+        </div>
+        <h3>Google Analytics</h3>
+        <p class="small" style="margin:0">Measures traffic and behaviour across the whole site: who visits, from where, which pages, and which goals they complete.</p>
+        <dl>
+          <dt>Answers</dt><dd>How many? Where from? Which pages? Where do people drop off?</dd>
+          <dt>Example</dt><dd>What share of listing views lead to an enquiry, by device and country</dd>
+          <dt>Limit</dt><dd>Tells you <i>what</i> happened, not <i>why</i></dd>
+        </dl>
+      </article>
+      <article class="tool reveal">
+        <div class="ill" style="background:#fbe3ee">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <defs><radialGradient id="heat"><stop offset="0" stop-color="#e8442e"/><stop offset=".45" stop-color="#f2c14e" stop-opacity=".8"/><stop offset="1" stop-color="#bfe8c9" stop-opacity="0"/></radialGradient></defs>
+            <rect x="60" y="10" width="180" height="130" rx="10" fill="#fffdf8"/>
+            <rect x="72" y="22" width="156" height="50" rx="6" fill="#e3dccf"/>
+            <rect x="72" y="80" width="100" height="8" rx="4" fill="#e3dccf"/><rect x="72" y="94" width="130" height="8" rx="4" fill="#e3dccf"/>
+            <rect x="72" y="112" width="70" height="18" rx="6" fill="#1b2a4a"/>
+            <circle cx="108" cy="121" r="30" fill="url(#heat)"/><circle cx="150" cy="46" r="34" fill="url(#heat)"/><circle cx="210" cy="98" r="16" fill="url(#heat)" opacity=".6"/>
+            <path d="M200 130 l10 -26 6 12 12 -4z" fill="#1f1b16"/>
+          </svg>
+        </div>
+        <h3>PX insights and behaviour analytics</h3>
+        <p class="small" style="margin:0">Product experience (PX) tools show how people move on a page: heatmaps of clicks and scrolls, session recordings, rage clicks and on-page feedback.</p>
+        <dl>
+          <dt>Answers</dt><dd>Where do people click, how far do they scroll, where do they get stuck?</dd>
+          <dt>Example</dt><dd>Watching people tap a listing photo that isn't a link, then leave</dd>
+          <dt>Limit</dt><dd>Needs consent and masking of personal data. Recordings take time to review.</dd>
+        </dl>
+      </article>
+      <article class="tool reveal">
+        <div class="ill" style="background:#e6f6ea">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <rect x="60" y="14" width="180" height="122" rx="10" fill="#fffdf8"/>
+            <g fill="none" stroke="#6a4cd6" stroke-width="2"><path d="M84 36 L200 38 L96 62 L170 64 L92 92 L140 96"/></g>
+            <g fill="#6a4cd6" fill-opacity=".75" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">
+              <circle cx="84" cy="36" r="10"/><circle cx="200" cy="38" r="7"/><circle cx="96" cy="62" r="9"/><circle cx="170" cy="64" r="6"/><circle cx="92" cy="92" r="8"/><circle cx="140" cy="96" r="5"/>
+            </g>
+            <g fill="#fff" font-family="Inter, sans-serif" font-size="9" text-anchor="middle"><text x="84" y="39">1</text><text x="200" y="41">2</text><text x="96" y="65">3</text><text x="170" y="67">4</text><text x="92" y="95">5</text></g>
+            <ellipse cx="34" cy="74" rx="22" ry="14" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/><circle cx="34" cy="74" r="7" fill="#1f1b16"/>
+          </svg>
+        </div>
+        <h3>Eye tracking</h3>
+        <p class="small" style="margin:0">A sensor follows where people look and for how long. Results appear as gaze plots (the path of the eye) and heatmaps (where attention gathers).</p>
+        <dl>
+          <dt>Answers</dt><dd>What do people notice first? What do they never see?</dd>
+          <dt>Example</dt><dd>Do people see the price and the agent's WhatsApp button on a listing page?</dd>
+          <dt>Limit</dt><dd>Needs special hardware or a lab and small samples. Looking at something doesn't mean understanding it.</dd>
+        </dl>
+      </article>
+    </div>
+
+    <div class="callout reveal" style="margin-top:30px">
+      <b>Put them together.</b> Analytics shows <i>where</i> a problem is. Behaviour analytics and eye tracking show <i>what</i> happens there. Video and interviews explain <i>why</i>. That's triangulation again, after launch.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Week 1</span>
+    <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script>
+  // Flip cards
+  document.querySelectorAll('.flip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+    });
+  });
+  // FCU mode toggle
+  (function () {
+    var btns = document.querySelectorAll('.toggle button');
+    var label = document.getElementById('mode-label');
+    var value = document.getElementById('vs-value');
+    var cap = document.getElementById('fcu-caption');
+    var states = {
+      fpa: { label: 'FPA', value: '-3.2', cap: 'FPA mode: "-3.2" means descend at a 3.2° angle. A gentle, normal approach.' },
+      vs:  { label: 'VS',  value: '-32',  cap: 'V/S mode: "-32" means descend at 3,300 feet per minute. Several times steeper, from almost the same display.' }
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = states[b.dataset.mode];
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        label.textContent = s.label; value.textContent = s.value; cap.textContent = s.cap;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

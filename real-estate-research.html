@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Design Research</title>
+<meta name="description" content="UX design research for Wealth House, a Dubai real estate brokerage website whose main job is helping people browse property listings and view property details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js"></script>
+<style>
+  .brief-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; align-items: start; }
+  .brief-collage .note { width: auto; }
+  .bc1 { --r: -3deg; }
+  .bc2 { --r: 2.5deg; margin-top: 34px; }
+  .bc3 { --r: 2deg; margin-top: -10px; }
+  .bc4 { --r: -2deg; margin-top: 20px; }
+  @media (max-width: 520px) { .brief-collage { grid-template-columns: 1fr; } .brief-collage .note { margin-top: 0; } }
+  .ux-board { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .z-users { background: #fde7d6; }
+  .z-needs { background: #e5f0fb; }
+  .z-value { background: #fbe3ee; }
+  .z-abil { background: #e6f6ea; }
+  .z-limit { background: #2b2722; color: #f3eee6; }
+  .z-limit h4 { color: #f3eee6; }
+  .z-biz { background: #ece4fb; }
+  :root[data-theme="dark"] .zone:not(.z-limit) { color: #1f1b16; }
+  :root[data-theme="dark"] .zone:not(.z-limit) h4 { color: #1f1b16; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .zone:not(.z-limit), :root:not([data-theme="light"]) .zone:not(.z-limit) h4 { color: #1f1b16; } }
+
+  .factor-row { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .factor-row { grid-template-columns: .8fr 1.2fr; } }
+
+  .env-card { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+  .env-card svg { width: 100%; height: 130px; display: block; margin-bottom: 10px; }
+
+  .cycle { position: relative; max-width: 380px; margin: 0 auto; }
+
+  .src-grid { display: grid; gap: 18px; align-items: stretch; }
+  @media (min-width: 900px) { .src-grid { grid-template-columns: 1fr 1fr; } }
+  .arrow-down { text-align: center; font-family: var(--hand); font-size: 26px; color: var(--accent); margin: 10px 0; }
+  .picture { background: var(--ink); color: var(--paper); border-radius: 22px; padding: 26px; text-align: center; }
+  .picture h3 { color: var(--paper); }
+
+  .look { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .look .card h3 { display: flex; align-items: center; gap: 10px; }
+  .look .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .look ul { padding-left: 18px; margin: 0; font-size: 15px; }
+  .look li { margin-bottom: 6px; }
+
+  .infoflow { width: 100%; height: auto; display: block; }
+  .pp { display: grid; gap: 14px; }
+  .pp-row { display: grid; gap: 12px; align-items: center; }
+  @media (min-width: 760px) { .pp-row { grid-template-columns: 1fr 40px 1fr; } }
+  .pp .sticky { min-height: 0; padding: 12px 14px; }
+  .pp-row .arrow { text-align: center; font-size: 22px; color: var(--ink-3); }
+  @media (max-width: 759px) { .pp-row .arrow { transform: rotate(90deg); } }
+
+  .wire { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+  .wire .blk { border-radius: 10px; background: var(--paper-2); padding: 10px 12px; font-size: 13px; margin-bottom: 8px; position: relative; }
+  .wire .blk b { display: block; font-size: 13px; }
+  .wire .blk .n { position: absolute; right: 10px; top: 8px; font-family: var(--hand); font-size: 20px; color: var(--accent); }
+  .wire .img { height: 120px; background: repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 10px, var(--paper) 10px, var(--paper) 20px); display: grid; place-items: center; color: var(--ink-3); }
+  .tri { max-width: 440px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-house" viewBox="0 0 48 48"><path d="M6 23 24 8l18 15M11 19v21h26V19M20 40V28h8v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m30 30 11 11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 43s13-13 13-23a13 13 0 0 0-26 0c0 10 13 23 13 23z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M23 24h19m-6 0v7m-6-7v5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M21 37h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 5 9 11v11c0 10 7 17 15 21 8-4 15-11 15-21V11z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="m17 24 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 48 48"><circle cx="17" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="33" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M29 40c0-6 1-11 7-11s7 5 7 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 48 48"><rect x="5" y="8" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="29" y="30" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 18v8a4 4 0 0 0 4 4h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m25 26 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 48 48"><path d="M24 5 41 14v20L24 43 7 34V14zM7 14l17 9 17-9M24 23v20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M10.5 37.5l4-4M33.5 14.5l4-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-org" viewBox="0 0 48 48"><rect x="18" y="5" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="34" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="31" y="34" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 14v10M11 34v-6h26v6" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M17 30a12 12 0 1 1 14 0v5H17zM19 41h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Saba<span>&rsquo;s Portfolio</span></a>
+  <nav class="pill-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="real-estate-research.html" aria-current="page">Research</a>
+    <a href="ux-library.html">UX Library</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+<div class="subnav" aria-hidden="false">
+  <nav aria-label="On this page">
+    <a href="#brief">Brief</a>
+    <a href="#step1">1 · UX</a>
+    <a href="#step2">2 · Factors</a>
+    <a href="#step3">3 · Use</a>
+    <a href="#step4">4 · Sources</a>
+    <a href="#step5">5 · Look for</a>
+    <a href="#triangulate">Triangulate</a>
+    <a href="#implications">Implications</a>
+    <a href="#next">Next</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding-top:28px">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Case study · Discovery phase · Nov 2026</div>
+      <h1>Real estate industry <span class="hl">design research</span></h1>
+      <p class="lede">Before designing a single screen for <b>Wealth House</b>, a real estate brokerage in Dubai, I studied who uses a brokerage website, what they are trying to get done and what gets in their way. The site has one main job: help people <b>browse property listings</b> and <b>view property details</b>.</p>
+      <div class="legend" style="margin:18px 0 22px">
+        <span><span class="tag v">Verified</span> from a cited source</span>
+        <span><span class="tag o">Observed</span> on the current site</span>
+        <span><span class="tag a">Assumption</span> to validate with users</span>
+        <span><span class="tag r">Recommendation</span> design response</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="#step1">Start reading &darr;</a>
+        <a class="btn ghost" href="ux-library.html">Methods used &rarr;</a>
+      </div>
+    </div>
+
+    <div class="brief-collage" aria-label="Project brief notes">
+      <div class="note tape bc1">
+        <div class="small muted" style="color:#5b5347">the client</div>
+        <h3 style="margin:6px 0">Wealth House Real Estate</h3>
+        <p class="small" style="margin:0">Brokerage in Dubai, UAE. Buy, Sell, Rent and Mortgage. Premium villas, apartments and off-plan homes, priced in AED.</p>
+      </div>
+      <div class="note lilac pin bc2">
+        <div class="small" style="color:#4b3f6b">the goal</div>
+        <h3 style="margin:6px 0">Find it. Trust it. Ask about it.</h3>
+        <p class="small" style="margin:0">Browse listings &rarr; open a property &rarr; get the details that matter &rarr; contact an agent.</p>
+      </div>
+      <div class="note mint tape bc3">
+        <div class="small" style="color:#2f5a3a">brand promise</div>
+        <p class="hand" style="font-size:26px;margin:6px 0 0;color:#1f1b16">&ldquo;the most simplified &amp; efficient service the market has to offer&rdquo;</p>
+      </div>
+      <div class="note peach bc4">
+        <div class="small" style="color:#6b4426">method</div>
+        <p class="small" style="margin:6px 0 0">5 discovery steps from CST3180 (Introduction to UX): UX, factors, understanding use, sources of understanding, what to look for. Then triangulate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRIEF: 5 STEPS ================= -->
+<section id="brief" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">the plan</span>
+      <h2>Five steps to understand the problem</h2>
+      <p class="lede">Each step asks a different question about the same product. Together they build a picture of users and their needs before we design.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+      <a class="step s1 reveal" href="#step1">
+        <span class="step-n">Step 1</span>
+        <div class="art"><svg width="84" height="84" style="color:#c2562b" aria-hidden="true"><use href="#i-people"/></svg></div>
+        <div class="folder"><h3>User experience</h3><p>Who are the users, what do they need and value, and what does the business need?</p></div>
+      </a>
+      <a class="step s2 reveal" href="#step2">
+        <span class="step-n">Step 2</span>
+        <div class="art"><svg width="84" height="84" style="color:#2f6fb3" aria-hidden="true"><use href="#i-cube"/></svg></div>
+        <div class="folder"><h3>Factors</h3><p>Useful, usable, desirable, findable, accessible, credible, valuable.</p></div>
+      </a>
+      <a class="step s3 reveal" href="#step3">
+        <span class="step-n">Step 3</span>
+        <div class="art"><svg width="84" height="84" style="color:#6a4cd6" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <div class="folder"><h3>Understanding use</h3><p>Needs and abilities, where use happens, how we capture it.</p></div>
+      </a>
+      <a class="step s4 reveal" href="#step4">
+        <span class="step-n">Step 4</span>
+        <div class="art"><svg width="84" height="84" style="color:#2f8a4a" aria-hidden="true"><use href="#i-search"/></svg></div>
+        <div class="folder"><h3>Sources</h3><p>Real users plus theory, combined into personas.</p></div>
+      </a>
+      <a class="step s5 reveal" href="#step5">
+        <span class="step-n">Step 5</span>
+        <div class="art"><svg width="84" height="84" style="color:#c23a7a" aria-hidden="true"><use href="#i-bulb"/></svg></div>
+        <div class="folder"><h3>What to look for</h3><p>Users, tasks, information, objects, place, roles, problems.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 1 ================= -->
+<section id="step1">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 1</span>
+      <h2>User experience: who, what and why</h2>
+      <p class="lede">UX means a deep understanding of users: what they <b>need</b>, what they <b>value</b>, their <b>abilities</b> and their <b>limitations</b>, alongside the <b>business goals</b> of the people running the project. Here is that picture for a Dubai brokerage website.</p>
+    </div>
+
+    <div class="board reveal">
+      <div class="board-title">
+        <h3 style="margin:0">Discovery board &middot; Wealth House website</h3>
+        <span class="hand">sticky notes from desk research</span>
+      </div>
+      <div class="ux-board">
+        <div class="zone z-users">
+          <h4>Who uses it</h4>
+          <div class="stickies">
+            <div class="sticky" style="--r:-2deg">Overseas investors buying for rental yield <span class="tag a">A</span></div>
+            <div class="sticky w" style="--r:1deg">Families relocating to Dubai for work <span class="tag a">A</span></div>
+            <div class="sticky" style="--r:2deg">High-net-worth buyers of villas and branded residences <span class="tag o">O</span></div>
+            <div class="sticky w" style="--r:-1deg">Tenants who need a home fast <span class="tag o">O</span></div>
+            <div class="sticky p" style="--r:1deg">Owners and landlords who want to sell or let <span class="tag o">O</span></div>
+            <div class="sticky s" style="--r:-2deg">Wealth House agents who share links with clients <span class="tag a">A</span></div>
+          </div>
+        </div>
+        <div class="zone z-needs">
+          <h4>What they need</h4>
+          <div class="stickies">
+            <div class="sticky" style="--r:1deg">See only homes that fit budget, area, type and bedrooms</div>
+            <div class="sticky" style="--r:-2deg">Real photos, size, price, status (ready or off-plan)</div>
+            <div class="sticky w" style="--r:2deg">Know where it is: map, community, commute, schools</div>
+            <div class="sticky" style="--r:-1deg">Talk to a named agent quickly, often on WhatsApp</div>
+            <div class="sticky w" style="--r:1deg">Shortlist and compare a few homes, share with family</div>
+            <div class="sticky" style="--r:-1deg">For off-plan: handover date and payment plan</div>
+          </div>
+        </div>
+        <div class="zone z-value">
+          <h4>What they value</h4>
+          <div class="stickies">
+            <div class="sticky w" style="--r:-1deg">Trust: the listing is real and still available</div>
+            <div class="sticky p" style="--r:2deg">Speed and responsiveness (praised again and again in reviews) <span class="tag o">O</span></div>
+            <div class="sticky w" style="--r:-2deg">Transparent price, fees and service charges</div>
+            <div class="sticky p" style="--r:1deg">Discretion and personal service at the luxury end</div>
+          </div>
+        </div>
+        <div class="zone z-abil">
+          <h4>Their abilities</h4>
+          <div class="stickies">
+            <div class="sticky m" style="--r:1deg">Comfortable searching online: 43% of US buyers start by looking at listings online <span class="tag v">V</span></div>
+            <div class="sticky m" style="--r:-2deg">Mobile-first: 69% of US buyers used a phone or tablet in their search <span class="tag v">V</span></div>
+            <div class="sticky w" style="--r:2deg">Used to portal patterns (filters, map, gallery) from big listing portals <span class="tag a">A</span></div>
+          </div>
+        </div>
+        <div class="zone z-limit">
+          <h4>Their limitations</h4>
+          <div class="stickies">
+            <div class="sticky" style="--r:-1deg">Don't know Dubai's areas or which community is which</div>
+            <div class="sticky w" style="--r:2deg">Think in another currency and in sq m, not AED and sq ft</div>
+            <div class="sticky" style="--r:-2deg">Different time zones: browse when the office is closed</div>
+            <div class="sticky w" style="--r:1deg">English may be a second language</div>
+            <div class="sticky" style="--r:-1deg">Older buyers: US median buyer age is 56 <span class="tag v">V</span></div>
+            <div class="sticky w" style="--r:2deg">Slow mobile data abroad vs a heavy video hero</div>
+          </div>
+        </div>
+        <div class="zone z-biz">
+          <h4>Business goals</h4>
+          <div class="stickies">
+            <div class="sticky s" style="--r:2deg">Turn browsing into qualified enquiries (call, WhatsApp, form)</div>
+            <div class="sticky w" style="--r:-1deg">Showcase premium inventory and the brand</div>
+            <div class="sticky s" style="--r:1deg">Win seller and landlord listings</div>
+            <div class="sticky w" style="--r:-2deg">Route each lead to the right agent</div>
+            <div class="sticky s" style="--r:1deg">Stay compliant with Dubai ad rules (permit QR on ads) <span class="tag v">V</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="small muted" style="margin:16px 0 0">US figures come from NAR's 2024 Profile of Home Buyers and Sellers and are a stand-in until we have Dubai data. Treat them as direction, not as fact about Wealth House users.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 2 ================= -->
+<section id="step2">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 2</span>
+      <h2>Factors influencing UX</h2>
+      <p class="lede">Seven qualities decide whether the site feels valuable. For each one I wrote what it means for a property website, what I saw on the current home page, and what we should do.</p>
+    </div>
+
+    <div class="factor-row">
+      <div class="reveal">
+        <div class="honey" role="img" aria-label="Honeycomb of UX factors: useful, usable, findable, valuable, desirable, accessible, credible">
+          <div class="r1"><div class="hex" style="background:var(--sky)">Useful</div><div class="hex" style="background:var(--lilac)">Usable</div></div>
+          <div class="r2"><div class="hex" style="background:var(--mint)">Findable</div><div class="hex" style="background:var(--yellow)">Valuable</div><div class="hex" style="background:var(--peach)">Desirable</div></div>
+          <div class="r3"><div class="hex" style="background:var(--lime)">Accessible</div><div class="hex" style="background:var(--pink)">Credible</div></div>
+        </div>
+        <p class="hand" style="text-align:center;margin-top:18px">valuable sits in the middle: it's what the other six add up to</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Factor</th><th>For a listing site</th><th>Seen today</th><th>Design response</th></tr></thead>
+          <tbody>
+            <tr><td><b>Useful</b></td><td>Every listing answers the buyer's first questions: price, size, beds, location, status.</td><td><span class="tag o">O</span> Cards show name and a number like "63,296,000" with no currency or size.</td><td><span class="tag r">R</span> Card shows AED price, beds, baths, sq ft, area and Ready or Off-plan.</td></tr>
+            <tr><td><b>Usable</b></td><td>Search, filter, sort and go back without losing your place.</td><td><span class="tag o">O</span> Home page has carousels but no search or filters. Enquiries open the visitor's email app.</td><td><span class="tag r">R</span> Search bar in the hero, filters that remember choices, an enquiry form that sends in place.</td></tr>
+            <tr><td><b>Desirable</b></td><td>Calm, premium look that matches the price point and makes homes look their best.</td><td><span class="tag o">O</span> Strong brand: navy, serif type, full-bleed video.</td><td><span class="tag r">R</span> Keep the brand. Lead with large, quality photos. 41% of US buyers call photos "very useful" <span class="tag v">V</span>.</td></tr>
+            <tr><td><b>Findable</b></td><td>Listings found on site (search, nav, map) and off site (Google, shared links).</td><td><span class="tag o">O</span> Nav is Buy, Sell, Rent, Mortgage. No listing pages to share or index yet.</td><td><span class="tag r">R</span> One page per property with its own URL and preview, plus area pages for search engines.</td></tr>
+            <tr><td><b>Accessible</b></td><td>Works for screen readers, keyboard, low vision, older users and slow networks.</td><td><span class="tag o">O</span> Autoplay video hero and image-only carousels.</td><td><span class="tag r">R</span> WCAG 2.2 AA baseline, alt text on photos, pause control, captions on videos, light pages.</td></tr>
+            <tr><td><b>Credible</b></td><td>The home is real, the price is current and the broker is licensed.</td><td><span class="tag o">O</span> Strong 5-star reviews that name agents.</td><td><span class="tag r">R</span> Show the DLD permit QR on each listing <span class="tag v">V</span>, a "last updated" date, agent licence and photo.</td></tr>
+            <tr><td><b>Valuable</b></td><td>The visitor gets closer to a home. The business gets a qualified lead.</td><td>Not measured yet.</td><td><span class="tag r">R</span> Track listing views to enquiries, and time to first reply.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 3 ================= -->
+<section id="step3">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 3</span>
+      <h2>Understanding use</h2>
+      <p class="lede">Three questions: How can we better understand target users and their uses? Where does use take place? How do we capture and share what we find?</p>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:36px">
+      <div class="note sky tape reveal" style="--r:-1.5deg">
+        <h3>Users and uses</h3>
+        <ul>
+          <li><b>Needs:</b> a shortlist of homes that fit, fast</li>
+          <li><b>Abilities:</b> confident with phones and maps, less so with Dubai areas</li>
+          <li><b>Capabilities:</b> budget, mortgage eligibility, visa status shape what they can buy</li>
+          <li><b>Interests:</b> lifestyle, views, schools, rental yield</li>
+          <li><b>Activities:</b> scroll, filter, open, compare, save, share, ask</li>
+        </ul>
+      </div>
+      <div class="note peach tape reveal" style="--r:1.2deg">
+        <h3>Environments</h3>
+        <p class="small" style="margin-bottom:8px">Where does use take place?</p>
+        <ul>
+          <li>On a phone, in short bursts</li>
+          <li>Overseas, at a desk, late in the evening</li>
+          <li>In the car between viewings, in bright sun</li>
+          <li>On a sofa, deciding with a partner over WhatsApp</li>
+        </ul>
+      </div>
+      <div class="note lilac tape reveal" style="--r:-1deg">
+        <h3>Capture and communicate</h3>
+        <ul>
+          <li>Interview notes and affinity map in Miro</li>
+          <li>Personas and empathy maps</li>
+          <li>Journey map: browse to enquiry</li>
+          <li>Task flows for "find a home" and "view details"</li>
+          <li>Short video clips from usability sessions</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-bottom:18px">Where use happens</h3>
+    <div class="grid g4" style="margin-bottom:40px">
+      <div class="env-card reveal">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <rect x="0" y="0" width="220" height="130" rx="16" fill="#fde7d6"/>
+          <rect x="16" y="88" width="188" height="10" rx="5" fill="#f2c7a6"/>
+          <rect x="88" y="20" width="44" height="80" rx="9" fill="#1b2a4a"/>
+          <rect x="93" y="28" width="34" height="56" rx="3" fill="#fbc59c"/>
+          <path d="M98 40h24M98 48h18M98 56h22" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="58" cy="44" r="10" fill="#f8de7e"/><path d="M40 92c2-22 34-22 36 0" fill="#6a4cd6"/>
+          <text x="150" y="40" font-family="Caveat" font-size="18" fill="#1b2a4a">8:12am</text>
+        </svg>
+        <h4>Commute scroll</h4>
+        <p class="small muted">Two-minute bursts on a phone. Needs a fast page and a save button.</p>
+      </div>
+      <div class="env-card reveal">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <rect width="220" height="130" rx="16" fill="#e5f0fb"/>
+          <circle cx="185" cy="28" r="12" fill="#f8de7e"/><circle cx="191" cy="24" r="10" fill="#e5f0fb"/>
+          <rect x="44" y="34" width="132" height="70" rx="6" fill="#1b2a4a"/>
+          <rect x="52" y="42" width="116" height="54" rx="2" fill="#b7d8f5"/>
+          <rect x="58" y="48" width="48" height="30" rx="3" fill="#fffdf8"/><rect x="112" y="48" width="50" height="30" rx="3" fill="#fffdf8"/>
+          <rect x="30" y="104" width="160" height="6" rx="3" fill="#7a7166"/>
+          <text x="16" y="26" font-family="Caveat" font-size="18" fill="#1b2a4a">London, 11pm</text>
+        </svg>
+        <h4>Overseas desk</h4>
+        <p class="small muted">Long research sessions comparing homes. The office is closed, so details must answer questions.</p>
+      </div>
+      <div class="env-card reveal">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <rect width="220" height="130" rx="16" fill="#fff3c4"/>
+          <circle cx="40" cy="34" r="16" fill="#f8de7e"/><path d="M40 8v8M40 52v8M14 34h8M58 34h8" stroke="#f2a63b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 104c4-26 18-34 50-34s46 8 50 34z" fill="#1b2a4a"/>
+          <rect x="94" y="78" width="32" height="20" rx="4" fill="#fbc59c"/>
+          <circle cx="82" cy="106" r="9" fill="#4a433a"/><circle cx="140" cy="106" r="9" fill="#4a433a"/>
+          <text x="150" y="40" font-family="Caveat" font-size="18" fill="#1b2a4a">glare!</text>
+        </svg>
+        <h4>Between viewings</h4>
+        <p class="small muted">Bright sun and one free hand. Needs high contrast, big tap targets, tap to call or open the map.</p>
+      </div>
+      <div class="env-card reveal">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <rect width="220" height="130" rx="16" fill="#fbe3ee"/>
+          <rect x="30" y="74" width="160" height="34" rx="12" fill="#c9b6f2"/>
+          <circle cx="80" cy="50" r="12" fill="#f2876b"/><circle cx="140" cy="50" r="12" fill="#6a4cd6"/>
+          <path d="M66 78c2-12 26-12 28 0M126 78c2-12 26-12 28 0" fill="#fffdf8"/>
+          <rect x="98" y="58" width="24" height="34" rx="5" fill="#1b2a4a"/>
+          <path d="M150 22c10 0 18 6 18 13s-8 13-18 13l-6 6v-7c-7-2-12-7-12-12 0-7 8-13 18-13z" fill="#bfe8c9"/>
+        </svg>
+        <h4>Deciding together</h4>
+        <p class="small muted">Links shared on WhatsApp. Listing previews and a clean share link matter.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="align-items:center">
+      <div class="reveal">
+        <h3>Understanding feeds a loop</h3>
+        <p>Understanding use is not one phase. What we learn here shapes prototypes, testing shows what we missed, and that sends us back to understanding. For Wealth House the first loop is the listing card and the property details page.</p>
+        <p class="hand">understand &rarr; prototype &rarr; test &rarr; repeat</p>
+      </div>
+      <svg class="cycle reveal" viewBox="0 0 360 300" role="img" aria-label="Cycle: understanding use leads to prototyping, which leads to testing, which leads back to understanding use">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6a4cd6"/></marker></defs>
+        <ellipse cx="180" cy="60" rx="92" ry="42" fill="#f8de7e"/>
+        <ellipse cx="290" cy="236" rx="70" ry="40" fill="#b7d8f5"/>
+        <ellipse cx="70" cy="236" rx="66" ry="40" fill="#f6b8d1"/>
+        <text x="180" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#1f1b16">Understanding</text>
+        <text x="180" y="76" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#1f1b16">use</text>
+        <text x="290" y="242" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#1f1b16">Prototyping</text>
+        <text x="70" y="242" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#1f1b16">Testing</text>
+        <path d="M262 92 Q300 140 296 190" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah)"/>
+        <path d="M218 240 L146 240" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah)"/>
+        <path d="M62 194 Q62 130 98 96" fill="none" stroke="#6a4cd6" stroke-width="3" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 4 ================= -->
+<section id="step4">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 4</span>
+      <h2>Sources of understanding</h2>
+      <p class="lede">Two sources feed one picture: study real users doing real tasks in real places, and use general theories about how people behave. Then build up a picture of users and their needs.</p>
+    </div>
+
+    <div class="src-grid">
+      <div class="card reveal">
+        <h3>Study real users <span class="hand" style="font-size:20px">doing specific things, in specific places</span></h3>
+        <div class="table-wrap" style="box-shadow:none;margin-top:12px">
+          <table style="min-width:480px">
+            <thead><tr><th>Method</th><th>With whom</th><th>What we learn</th></tr></thead>
+            <tbody>
+              <tr><td>Contextual interviews</td><td>5 to 8 recent buyers and tenants in Dubai</td><td>How they really searched, what made them trust or drop a listing</td></tr>
+              <tr><td>Agent shadowing</td><td>2 to 3 Wealth House agents for a day</td><td>The questions clients ask first, how leads arrive, what slows replies</td></tr>
+              <tr><td>Competitive usability test</td><td>5 people searching on two big portals</td><td>Where filters, maps and galleries help or fail</td></tr>
+              <tr><td>Enquiry log review</td><td>Last 3 months of calls, WhatsApp and emails</td><td>Which details people ask for that listings don't show</td></tr>
+              <tr><td>Analytics baseline</td><td>Current site visitors</td><td>Devices, countries, entry pages, drop-off</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Use general theories <span class="hand" style="font-size:20px">about human behaviour and capabilities</span></h3>
+        <ul style="padding-left:18px;margin:12px 0 0">
+          <li><b>Hick's law:</b> more choices, slower decisions. Show the five filters people use most, put the rest behind "More filters".</li>
+          <li><b>Recognition over recall:</b> show selected filters as chips, keep a "recently viewed" strip, save searches.</li>
+          <li><b>Cognitive load:</b> one card layout everywhere, so people compare by scanning, not by reading.</li>
+          <li><b>Fitts's law:</b> large, thumb-reachable Call and WhatsApp buttons on mobile.</li>
+          <li><b>Gestalt proximity:</b> group price, beds, baths and size into one line of facts.</li>
+          <li><b>Web credibility:</b> real photos, named people, up-to-date info and visible licensing raise trust.</li>
+          <li><b>Visibility of system status:</b> show result counts as filters change, and say when a listing is reserved or rented.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="arrow-down" aria-hidden="true">&darr; both feed &darr;</div>
+    <div class="picture reveal">
+      <h3>A picture of users and their needs</h3>
+      <p style="margin:0;opacity:.85">Four early personas. They're built from desk research and still need checking in interviews <span class="tag a">Assumption</span></p>
+    </div>
+
+    <div class="clothesline grid g4" style="margin-top:34px">
+      <article class="persona reveal" style="--r:-2deg">
+        <div class="face" style="background:#f6b8d1">
+          <svg viewBox="0 0 120 90" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="40" r="22" fill="#e9b48f"/><path d="M38 38c0-18 44-18 44 0-6-8-38-8-44 0z" fill="#2b2722"/><rect x="47" y="36" width="10" height="7" rx="2" fill="none" stroke="#2b2722" stroke-width="2"/><rect x="63" y="36" width="10" height="7" rx="2" fill="none" stroke="#2b2722" stroke-width="2"/><path d="M53 51q7 5 14 0" stroke="#2b2722" stroke-width="2" fill="none"/><path d="M26 90c4-20 64-20 68 0" fill="#1b2a4a"/></svg>
+        </div>
+        <div class="meta">Persona 01 &middot; Buy</div>
+        <h3>The remote investor</h3>
+        <div class="role">Lives abroad, buying an apartment to rent out</div>
+        <ul>
+          <li>Wants price in their own currency, service charges and likely rent</li>
+          <li>Needs proof the listing is real before calling</li>
+          <li>Browses late at night, their time</li>
+        </ul>
+      </article>
+      <article class="persona reveal" style="--r:1.5deg">
+        <div class="face" style="background:#bfe8c9">
+          <svg viewBox="0 0 120 90" width="100%" height="100%" aria-hidden="true"><circle cx="46" cy="44" r="18" fill="#c98f6b"/><path d="M28 44c0-22 36-22 36 0 0-10-36-10-36 0z" fill="#6b3b1f"/><circle cx="78" cy="46" r="16" fill="#f1c9a5"/><path d="M62 42c2-16 32-16 32 4-4-6-28-10-32-4z" fill="#d8a13b"/><circle cx="40" cy="44" r="1.8" fill="#2b2722"/><circle cx="52" cy="44" r="1.8" fill="#2b2722"/><circle cx="73" cy="46" r="1.8" fill="#2b2722"/><circle cx="84" cy="46" r="1.8" fill="#2b2722"/><path d="M18 90c3-18 56-18 58 0" fill="#6a4cd6"/><path d="M54 90c3-16 46-16 48 0" fill="#f2876b"/></svg>
+        </div>
+        <div class="meta">Persona 02 &middot; Rent then buy</div>
+        <h3>The relocating family</h3>
+        <div class="role">Moving to Dubai for a new job</div>
+        <ul>
+          <li>Picks a community first: schools, commute, parks</li>
+          <li>Needs maps and area guides more than listing lists</li>
+          <li>Decides together, shares links</li>
+        </ul>
+      </article>
+      <article class="persona reveal" style="--r:-1deg">
+        <div class="face" style="background:#f8de7e">
+          <svg viewBox="0 0 120 90" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="40" r="22" fill="#b98262"/><path d="M40 34c4-16 36-16 40 0-10-6-30-6-40 0z" fill="#d9d2c7"/><path d="M46 52c6 10 22 10 28 0" fill="#d9d2c7"/><circle cx="52" cy="40" r="2" fill="#2b2722"/><circle cx="68" cy="40" r="2" fill="#2b2722"/><path d="M26 90c4-20 64-20 68 0" fill="#2b2722"/><path d="M56 70l4 10 4-10" fill="#fffdf8"/></svg>
+        </div>
+        <div class="meta">Persona 03 &middot; Luxury buy</div>
+        <h3>The discreet buyer</h3>
+        <div class="role">Senior executive, buying a villa or branded residence</div>
+        <ul>
+          <li>Expects beautiful media, floor plans and a private viewing</li>
+          <li>Little patience for clutter or pushy pop-ups</li>
+          <li>Wants one trusted agent, by phone or WhatsApp</li>
+        </ul>
+      </article>
+      <article class="persona reveal" style="--r:2deg">
+        <div class="face" style="background:#b7d8f5">
+          <svg viewBox="0 0 120 90" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="42" r="20" fill="#d9a47f"/><path d="M38 44c-2-26 46-26 44 0l-4-10c-10 4-26 4-36 0z" fill="#2b2722"/><path d="M38 44c-2 14 2 26 6 30M82 44c2 14-2 26-6 30" stroke="#2b2722" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="53" cy="44" r="2" fill="#2b2722"/><circle cx="67" cy="44" r="2" fill="#2b2722"/><path d="M54 53q6 4 12 0" stroke="#2b2722" stroke-width="2" fill="none"/><path d="M28 90c4-18 60-18 64 0" fill="#f2876b"/></svg>
+        </div>
+        <div class="meta">Persona 04 &middot; Rent</div>
+        <h3>The urgent tenant</h3>
+        <div class="role">Needs keys within days</div>
+        <ul>
+          <li>Filters by move-in date, furnished, number of cheques</li>
+          <li>Phone only, between other tasks</li>
+          <li>One tap to call: speed wins the deal</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="card reveal" style="margin-top:40px">
+      <h3>Desk research so far</h3>
+      <div class="grid g3" style="margin-top:10px">
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">51%</p><p class="small">of US buyers found the home they bought through online search. 29% found it through an agent. <span class="tag v">V</span> NAR 2024</p></div>
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">41 / 39 / 31%</p><p class="small">found photos, detailed property information and floor plans "very useful". <span class="tag v">V</span> NAR 2024</p></div>
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">88%</p><p class="small">bought through an agent or broker. The website feeds agents, it does not replace them. <span class="tag v">V</span> NAR 2024</p></div>
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">QR</p><p class="small">Since 24 April 2023, Dubai property ads must carry a DLD QR code so buyers can check the ad is approved and whether the home is still available. <span class="tag v">V</span> Dubai Media Office</p></div>
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">filters</p><p class="small">A benchmark of five large US listing sites found filter and sort problems on all of them, and "inaccurate or untrustworthy information" was common. <span class="tag v">V</span> MeasuringU 2022</p></div>
+        <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">images</p><p class="small">In the same study, "quality images of the homes" and good neighbourhood information were among the strongest drivers of the score. <span class="tag v">V</span> MeasuringU 2022</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 5 ================= -->
+<section id="step5">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">step 5</span>
+      <h2>What to look for</h2>
+      <p class="lede">Seven lenses for every interview, observation and analytics review. What we expect to find for Wealth House is listed below each one, ready to be confirmed or proven wrong.</p>
+    </div>
+
+    <div class="look">
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--peach)"><svg width="24" height="24" aria-hidden="true"><use href="#i-people"/></svg></span>Target users and their abilities</h3>
+        <ul>
+          <li>Buyers: investors, families, luxury buyers. Tenants. Sellers and landlords.</li>
+          <li>A wide range of ages, languages and ways of measuring space and money</li>
+          <li>Familiar with big portals, so expect the same patterns</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--sky)"><svg width="24" height="24" aria-hidden="true"><use href="#i-flow"/></svg></span>Activities, sequences and tasks</h3>
+        <ul>
+          <li>Pick Buy or Rent &rarr; pick area &rarr; set budget and beds &rarr; scan cards &rarr; open details &rarr; view photos &rarr; check map &rarr; save or share &rarr; contact agent &rarr; book a viewing</li>
+          <li>Often spread across days and devices</li>
+          <li>Off-plan adds: developer, handover date, payment plan</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--lilac)"><svg width="24" height="24" aria-hidden="true"><use href="#i-search"/></svg></span>Information flows</h3>
+        <ul>
+          <li>Listing data: owner or developer &rarr; agent &rarr; permit &rarr; CRM or feed &rarr; website and portals</li>
+          <li>Enquiry: visitor &rarr; form, call or WhatsApp &rarr; agent &rarr; viewing &rarr; offer</li>
+          <li>Risk: website and portals fall out of sync and show sold homes</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--mint)"><svg width="24" height="24" aria-hidden="true"><use href="#i-cube"/></svg></span>Objects and how they're used</h3>
+        <ul>
+          <li>Listing card: scanned, not read</li>
+          <li>Photo gallery and video: the main reason to open a listing</li>
+          <li>Floor plan, map, brochure PDF, permit QR code</li>
+          <li>WhatsApp: the real "contact form" in the UAE <span class="tag a">A</span></li>
+          <li>Mortgage calculator: the Mortgage nav item already promises one</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--yellow)"><svg width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg></span>Physical environment</h3>
+        <ul>
+          <li>Phone outdoors in strong sunlight: contrast and tap size</li>
+          <li>Overseas networks and roaming: page weight</li>
+          <li>Shared screens and sofas: families deciding together</li>
+          <li>On site at viewings: compare the listing with the real home</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="ic" style="background:var(--pink)"><svg width="24" height="24" aria-hidden="true"><use href="#i-org"/></svg></span>Organisation and roles</h3>
+        <ul>
+          <li>Brokerage leadership: brand, growth</li>
+          <li>Listing agents: own listings and client relationships</li>
+          <li>Marketing or admin: photos, copy, permits, publishing</li>
+          <li>External: RERA and DLD (rules, permits), developers (off-plan), portals, banks and mortgage brokers</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="board reveal" style="margin-top:30px">
+      <div class="board-title"><h3 style="margin:0">Current problems &rarr; opportunities</h3><span class="hand">the seventh lens</span></div>
+      <div class="pp">
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Prices show without currency or size, so cards can't be compared <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">One fact line on every card: AED price, beds, baths, sq ft, area, status</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">No way to search or filter, only carousels <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">Hero search (Buy/Rent, area, budget) leading to a filterable results page with a map</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:-2deg">Listings have no detail page to open or share <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:2deg">A property details page with its own URL and a WhatsApp-friendly preview</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">Contact form opens the visitor's email app, so many will give up <span class="tag o">O</span> <span class="tag a">A</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">Send enquiries in place, with the listing attached, plus WhatsApp and call buttons</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Fake or stale listings are an industry-wide trust problem <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">Permit QR code, "updated on" date and a named, licensed agent on every listing</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:2deg">Buyers from abroad don't know the areas <span class="tag a">A</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-2deg">Short area guides and a map with commute times, schools and beaches</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:30px">
+      <h3>Information flow, end to end</h3>
+      <svg class="infoflow" viewBox="0 0 1000 230" role="img" aria-label="Listing data flows from owner or developer to agent, permit, CRM and the website. The visitor browses, opens details and enquires, and the enquiry returns to the agent.">
+        <defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7a7166"/></marker></defs>
+        <g font-family="Inter, sans-serif" font-size="15" text-anchor="middle" fill="#1f1b16">
+          <rect x="10" y="20" width="150" height="60" rx="12" fill="#fbc59c"/><text x="85" y="55">Owner / developer</text>
+          <rect x="210" y="20" width="150" height="60" rx="12" fill="#f6b8d1"/><text x="285" y="55">Listing agent</text>
+          <rect x="410" y="20" width="150" height="60" rx="12" fill="#f8de7e"/><text x="485" y="48">DLD permit</text><text x="485" y="66" font-size="13">(Trakheesi + QR)</text>
+          <rect x="610" y="20" width="150" height="60" rx="12" fill="#c9b6f2"/><text x="685" y="55">CRM / feed</text>
+          <rect x="810" y="20" width="170" height="60" rx="12" fill="#b7d8f5"/><text x="895" y="55">Website + portals</text>
+          <rect x="810" y="150" width="170" height="60" rx="12" fill="#bfe8c9"/><text x="895" y="185">Visitor browses</text>
+          <rect x="560" y="150" width="180" height="60" rx="12" fill="#bfe8c9"/><text x="650" y="185">Opens details</text>
+          <rect x="310" y="150" width="180" height="60" rx="12" fill="#bfe8c9"/><text x="400" y="178">Enquires</text><text x="400" y="196" font-size="13">form · call · WhatsApp</text>
+          <rect x="10" y="150" width="236" height="60" rx="12" fill="#f6b8d1"/><text x="128" y="185">Agent replies, books viewing</text>
+        </g>
+        <g stroke="#7a7166" stroke-width="2.5" fill="none" marker-end="url(#fa)">
+          <path d="M160 50h44"/><path d="M360 50h44"/><path d="M560 50h44"/><path d="M760 50h44"/>
+          <path d="M895 80v64"/><path d="M810 180h-64"/><path d="M560 180h-64"/><path d="M310 180h-58"/>
+          <path d="M128 150 Q140 110 270 82" stroke-dasharray="6 6"/>
+        </g>
+        <text x="200" y="125" font-family="Caveat, cursive" font-size="20" fill="#6a4cd6">time to reply = trust</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIANGULATION ================= -->
+<section id="triangulate">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <span class="num hand" style="color:var(--accent);font-size:28px">checking ourselves</span>
+      <h2>Triangulation plan</h2>
+      <p class="lede">No single method gets the truth. Each early finding above is checked with at least two methods before it shapes the design.</p>
+      <ul>
+        <li><b>Observation</b> of people searching for a home, to see the tasks in detail</li>
+        <li><b>Interviews</b> to learn why they do it and what matters to them</li>
+        <li><b>Questionnaire</b> (short, in English and Arabic) to check whether it holds for the wider audience</li>
+        <li><b>Analytics</b> on the live site, as a fourth angle once it launches</li>
+      </ul>
+      <p class="callout small">Example: "WhatsApp is the preferred way to contact an agent" <span class="tag a">A</span>. Check it against enquiry logs (what people do), interviews (why) and the questionnaire (how many).</p>
+    </div>
+    <svg class="tri reveal" viewBox="-50 0 500 370" role="img" aria-label="Triangle with Observation and Interviews at the base corners and Questionnaire at the top; confirmed findings in the centre">
+      <path d="M200 40 360 320H40z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" style="color:var(--ink)"/>
+      <circle cx="200" cy="40" r="30" fill="#c9b6f2"/><circle cx="40" cy="320" r="30" fill="#f8de7e"/><circle cx="360" cy="320" r="30" fill="#f6b8d1"/>
+      <svg x="186" y="26" width="28" height="28" viewBox="0 0 48 48" style="color:#1f1b16"><use href="#i-org"/></svg>
+      <svg x="26" y="306" width="28" height="28" viewBox="0 0 48 48" style="color:#1f1b16"><use href="#i-search"/></svg>
+      <svg x="346" y="306" width="28" height="28" viewBox="0 0 48 48" style="color:#1f1b16"><use href="#i-people"/></svg>
+      <g font-family="Fraunces, serif" font-size="16" text-anchor="middle" fill="currentColor" style="color:var(--ink)">
+        <text x="290" y="46" text-anchor="start">Questionnaire</text>
+        <text x="40" y="352">Observation</text>
+        <text x="360" y="352">Interviews</text>
+      </g>
+      <text x="200" y="230" text-anchor="middle" font-family="Caveat, cursive" font-size="26" fill="#6a4cd6">confirmed</text>
+      <text x="200" y="256" text-anchor="middle" font-family="Caveat, cursive" font-size="26" fill="#6a4cd6">finding</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= IMPLICATIONS ================= -->
+<section id="implications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">so what?</span>
+      <h2>What this means for listings and details</h2>
+      <p class="lede">A first take on the two core screens. These are hypotheses to prototype and test, not final designs <span class="tag r">Recommendation</span></p>
+    </div>
+    <div class="grid g2">
+      <div class="wire reveal">
+        <h3>Listing card</h3>
+        <div class="blk img">photo &middot; swipe for more &middot; &#9825; save</div>
+        <div class="blk"><span class="n">1</span><b>AED 8,000,000</b>with your currency on tap</div>
+        <div class="blk"><span class="n">2</span><b>4 bed &middot; 5 bath &middot; 6,200 sq ft</b>one line of facts, same order every time</div>
+        <div class="blk"><span class="n">3</span><b>Farm Gardens, The Valley</b>area name links to the area guide</div>
+        <div class="blk"><span class="n">4</span><b>Ready &middot; Villa &middot; For sale</b>status chips</div>
+        <div class="blk"><span class="n">5</span><b>WhatsApp &middot; Call</b>quick contact without opening the page</div>
+      </div>
+      <div class="wire reveal">
+        <h3>Property details page</h3>
+        <div class="blk img">gallery &middot; video &middot; floor plan &middot; 3D tour</div>
+        <div class="blk"><span class="n">1</span><b>Price, facts, location, status</b>everything from the card, above the fold</div>
+        <div class="blk"><span class="n">2</span><b>Sticky contact bar</b>named agent, photo, WhatsApp, Call, book a viewing</div>
+        <div class="blk"><span class="n">3</span><b>About the home</b>short description, key features, amenities</div>
+        <div class="blk"><span class="n">4</span><b>Map and neighbourhood</b>schools, commute, beaches, malls</div>
+        <div class="blk"><span class="n">5</span><b>Costs</b>service charge, payment plan (off-plan), mortgage estimate</div>
+        <div class="blk"><span class="n">6</span><b>Trust</b>DLD permit QR, reference no., updated date</div>
+        <div class="blk"><span class="n">7</span><b>Similar homes</b>keep browsing without going back</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section id="next">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">next</span>
+      <h2>Next steps and open questions</h2>
+    </div>
+    <div class="grid g2">
+      <div class="note mint tape" style="--r:-1deg">
+        <h3>Next steps</h3>
+        <ol style="padding-left:20px;margin:0">
+          <li>Confirm who the users are with Wealth House leadership and agents</li>
+          <li>Run 5 to 8 interviews and 2 agent shadowing days</li>
+          <li>Review 3 months of enquiries by channel</li>
+          <li>Turn findings into validated personas, an empathy map and a journey map</li>
+          <li>Prototype the listing card and details page, then test with 5 users</li>
+        </ol>
+      </div>
+      <div class="note pink tape" style="--r:1deg">
+        <h3>Open questions for the client</h3>
+        <ul>
+          <li>Which buyer group brings the most revenue today?</li>
+          <li>Where does listing data live: a CRM, a portal feed, spreadsheets?</li>
+          <li>Which languages do clients use? Is Arabic needed at launch?</li>
+          <li>How do leads arrive today, and how fast do agents reply?</li>
+          <li>How much off-plan versus ready stock is there?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:34px">
+      <h3>Sources</h3>
+      <ul class="sources" style="padding-left:18px">
+        <li>National Association of Realtors (2024). <a href="https://nar.realtor/sites/default/files/2024-11/2024-profile-of-home-buyers-and-sellers-highlights-11-04-2024_2.pdf">2024 Profile of Home Buyers and Sellers: Highlights</a>. US data, used as a stand-in.</li>
+        <li>National Association of Realtors (2024). <a href="https://www.nar.realtor/blogs/economists-outlook/the-top-10-highlights-from-nars-2024-profile-of-home-buyers-and-sellers">The top 10 highlights from NAR's 2024 Profile</a>.</li>
+        <li>Government of Dubai Media Office (18 April 2023). <a href="https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check">Dubai Land Department launches Madmoun QR code service for real estate ads</a>.</li>
+        <li>MeasuringU (2022). <a href="https://measuringu.com/real-estate-benchmark-2022/">UX and NPS Benchmarks of Real Estate Websites</a>.</li>
+        <li>usability.gov. <a href="https://www.usability.gov/what-and-why/user-experience.html">User Experience Basics</a> (definition and factors).</li>
+        <li>CST3180 User Experience Design, Week 1: Introduction to User Experience (lecture slides).</li>
+        <li>Wealth House home page, observed November 2026.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+    <span>Saba &middot; Product designer &middot; Research for Wealth House, Dubai</span>
+    <span><a href="ux-library.html">UX Library</a> &middot; <a href="index.html">Home</a></span>
+  </div>
+</footer>
+</body>
+</html>

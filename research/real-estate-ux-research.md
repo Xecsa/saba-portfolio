@@ -1,0 +1,96 @@
+# Real estate industry design research: Wealth House
+
+Discovery research for the website of Wealth House, a real estate brokerage in Dubai (Buy, Sell, Rent, Mortgage). The site's main job: help people **browse property listings** and **view property details**.
+
+Method: the five discovery steps from CST3180 Week 1 (Introduction to User Experience), followed by triangulation.
+
+Evidence tags: **[Verified]** cited source · **[Observed]** current Wealth House home page (Nov 2026) · **[Assumption]** to validate with users · **[Recommendation]** design response.
+
+## 1. User experience: users, needs, values, abilities, limitations, business goals
+
+**Users**
+- Overseas investors buying for rental yield [Assumption]
+- Families relocating to Dubai for work [Assumption]
+- High-net-worth buyers of villas and branded residences [Observed: listing inventory]
+- Tenants who need a home fast [Observed: reviews mention keys within 24 hours]
+- Owners and landlords who want to sell or let [Observed: Sell nav item]
+- Wealth House agents who share listing links with clients [Assumption]
+
+**Needs:** see only homes that fit budget, area, type and bedrooms; real photos, size, price, ready or off-plan status; location context (map, community, commute, schools); a named agent quickly, often via WhatsApp; shortlist, compare and share; for off-plan, handover date and payment plan.
+
+**Values:** trust that the listing is real and available; speed and responsiveness [Observed: recurring theme in reviews]; transparent price, fees and service charges; discretion at the luxury end.
+
+**Abilities:** comfortable searching online (43% of US buyers' first step was looking at properties online [Verified: NAR 2024]); mobile use (69% of US buyers used mobile or tablet [Verified: NAR 2024]); familiar with big portal patterns [Assumption].
+
+**Limitations:** unfamiliar with Dubai areas; think in other currencies and sq m; time zones; English as a second language; older buyers (US median buyer age 56 [Verified: NAR 2024]); slow networks vs a heavy video hero.
+
+**Business goals:** qualified enquiries (call, WhatsApp, form); showcase premium inventory and brand; win seller and landlord listings; route leads to the right agent; comply with Dubai advertising rules (DLD Madmoun QR code on ads [Verified: Dubai Media Office 2023]).
+
+US NAR figures are a stand-in until Dubai data is available.
+
+## 2. Factors influencing UX
+
+| Factor | For a listing site | Seen today [Observed] | Design response [Recommendation] |
+|---|---|---|---|
+| Useful | Every listing answers price, size, beds, location, status | Cards show name and a number with no currency or size | Card fact line: AED price, beds, baths, sq ft, area, Ready/Off-plan |
+| Usable | Search, filter, sort, go back without losing place | Carousels, no search or filters; contact form opens email app | Hero search, persistent filters, in-place enquiry form |
+| Desirable | Calm premium look; homes look their best | Strong brand: navy, serif, video | Keep brand; lead with quality photos (41% of US buyers rate photos "very useful" [Verified]) |
+| Findable | On site (search, map) and off site (Google, shared links) | No individual listing pages | One URL per property with link preview; area pages |
+| Accessible | Screen reader, keyboard, low vision, older users, slow networks | Autoplay video hero, image-only carousels | WCAG 2.2 AA baseline, alt text, pause control, captions, light pages |
+| Credible | Home is real, price current, broker licensed | Strong 5-star reviews naming agents | DLD permit QR, updated date, agent licence and photo on each listing |
+| Valuable | Visitor gets closer to a home; business gets a qualified lead | Not measured | Track listing view to enquiry, time to first reply |
+
+## 3. Understanding use
+
+- **Users and uses:** needs (a fitting shortlist, fast), abilities, capabilities (budget, mortgage eligibility, visa status), interests (lifestyle, views, schools, yield), activities (scroll, filter, open, compare, save, share, ask).
+- **Environments:** phone in short bursts; overseas desk late at night; car between viewings in bright sun; sofa, deciding with a partner over WhatsApp.
+- **Capture and communicate:** Miro affinity map, personas, empathy maps, journey map (browse to enquiry), task flows, usability video clips.
+- Understanding feeds a loop: understand, prototype, test, repeat.
+
+## 4. Sources of understanding
+
+**Study real users:** contextual interviews (5 to 8 recent Dubai buyers and tenants); agent shadowing (2 to 3 agents); competitive usability test on two portals (5 people); enquiry log review (3 months); analytics baseline.
+
+**General theories:** Hick's law (prioritise filters); recognition over recall (filter chips, recently viewed, saved searches); cognitive load (one consistent card); Fitts's law (large Call and WhatsApp targets); Gestalt proximity (one fact line); web credibility (real photos, named people, licensing); visibility of system status (result counts, reserved/rented states).
+
+**Proto-personas [Assumption]:** the remote investor; the relocating family; the discreet luxury buyer; the urgent tenant.
+
+**Desk research [Verified]:**
+- 51% of US buyers found their home through online search; 29% through an agent (NAR 2024).
+- 41% / 39% / 31% found photos / detailed property information / floor plans "very useful" (NAR 2024).
+- 88% bought through an agent or broker (NAR 2024).
+- From 24 April 2023, Dubai real estate ads must carry the DLD Madmoun QR code so customers can verify the ad is RERA-approved and whether the property is sold or rented (Dubai Media Office).
+- A 2022 benchmark of five US listing sites found filter and sort problems on all five and common "inaccurate/untrustworthy information"; quality images and neighbourhood information were key drivers (MeasuringU 2022).
+
+## 5. What to look for
+
+- **Target users and abilities:** investors, families, luxury buyers, tenants, sellers, landlords; varied ages, languages and units.
+- **Activities, sequences, tasks:** Buy/Rent → area → budget and beds → scan cards → open details → photos → map → save/share → contact agent → viewing. Spread over days and devices. Off-plan adds developer, handover, payment plan.
+- **Information flows:** owner/developer → agent → DLD permit → CRM/feed → website and portals; visitor → enquiry → agent → viewing → offer. Risk: channels out of sync.
+- **Objects:** listing card, gallery and video, floor plan, map, brochure, permit QR, WhatsApp [Assumption: main contact channel], mortgage calculator.
+- **Physical environment:** sunlight glare, roaming data, shared screens, on-site comparison.
+- **Organisation and roles:** leadership, listing agents, marketing/admin; external RERA/DLD, developers, portals, banks.
+- **Problems → opportunities:** no currency/size → fact line; no search → hero search + results with map; no detail pages → shareable details page; mailto form → in-place enquiry + WhatsApp/Call; stale listings → permit QR + updated date + named agent; unfamiliar areas → area guides and map.
+
+## Triangulation plan
+
+Observation (what people do) + interviews (why) + short bilingual questionnaire (how many), plus live analytics after launch. Example: test "WhatsApp is the preferred contact channel" against enquiry logs, interviews and the questionnaire.
+
+## Implications (hypotheses to prototype)
+
+**Listing card:** photo with save; AED price with currency toggle; beds, baths, sq ft; area linked to guide; status chips; WhatsApp and Call.
+
+**Details page:** gallery, video, floor plan; price, facts, location, status above the fold; sticky contact bar with named agent; description and amenities; map and neighbourhood; costs (service charge, payment plan, mortgage estimate); trust (permit QR, reference, updated date); similar homes.
+
+## Open questions for Wealth House
+
+Which buyer group brings most revenue? Where does listing data live? Which languages, and is Arabic needed at launch? How do leads arrive and how fast do agents reply? How much off-plan vs ready stock?
+
+## Sources
+
+- NAR (2024). 2024 Profile of Home Buyers and Sellers, Highlights. https://nar.realtor/sites/default/files/2024-11/2024-profile-of-home-buyers-and-sellers-highlights-11-04-2024_2.pdf
+- NAR (2024). The top 10 highlights from NAR's 2024 Profile. https://www.nar.realtor/blogs/economists-outlook/the-top-10-highlights-from-nars-2024-profile-of-home-buyers-and-sellers
+- Government of Dubai Media Office (2023). DLD Madmoun barcode check. https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check
+- MeasuringU (2022). UX and NPS Benchmarks of Real Estate Websites. https://measuringu.com/real-estate-benchmark-2022/
+- usability.gov. User Experience Basics. https://www.usability.gov/what-and-why/user-experience.html
+- CST3180 User Experience Design, Week 1 lecture slides.

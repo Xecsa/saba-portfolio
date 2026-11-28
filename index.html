@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba's Portfolio</title>
+<meta name="description" content="Saba, product designer. Research, case studies and a UX library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js"></script>
+<style>
+  .desk { position: relative; min-height: 520px; margin-top: 10px; }
+  .desk > * { position: absolute; }
+  .d-hello { left: 50%; top: 30px; width: min(320px, 86vw); transform: translateX(-50%) rotate(-2deg); --r: -2deg; z-index: 2; }
+  .d-hello:hover { transform: translateX(-50%) rotate(0deg) translateY(-4px); }
+  .d-hello h1 { font-size: clamp(30px, 4.6vw, 40px); color: #1f1b16; margin: 6px 0 12px; }
+  .d-focus { left: 4%; top: 110px; width: 230px; --r: -5deg; }
+  .d-tools { right: 4%; top: 70px; width: 240px; --r: 4deg; }
+  .d-quote { right: 10%; top: 330px; width: 250px; --r: -3deg; }
+  .d-cta { left: 50%; top: 440px; transform: translateX(-50%); }
+  .d-doodle1 { left: 18%; top: 20px; }
+  .d-doodle2 { right: 30%; top: 380px; }
+  .d-doodle3 { left: 12%; top: 380px; }
+  @media (max-width: 900px) {
+    .desk { min-height: 0; display: grid; gap: 26px; padding-top: 10px; }
+    .desk > * { position: relative; left: auto !important; right: auto !important; top: auto !important; width: auto !important; }
+    .d-hello, .d-hello:hover, .d-cta { transform: none; }
+    .d-doodle1, .d-doodle2, .d-doodle3 { display: none; }
+    .d-cta { justify-self: center; }
+  }
+  .work-card { position: relative; display: block; text-decoration: none; color: #1f1b16; border-radius: 6px; padding: 14px 14px 18px; box-shadow: var(--shadow); transform: rotate(var(--r, 0deg)); transition: transform .25s ease, box-shadow .25s ease; }
+  .work-card:hover { transform: rotate(0) translateY(-6px); box-shadow: var(--shadow-lift); }
+  .work-card .shot { border-radius: 4px; aspect-ratio: 16/11; background: #fffdf8; overflow: hidden; display: grid; place-items: center; margin-bottom: 14px; }
+  .work-card .shot svg { width: 100%; height: 100%; }
+  .work-card .meta { font-size: 12px; color: #4a433a; }
+  .work-card h3 { color: #1f1b16; margin: 4px 0; }
+  .work-card p { font-size: 14px; color: #3b342b; margin: 0 0 10px; }
+  .work-card .open { font-size: 13px; font-weight: 600; display: flex; justify-content: flex-end; border-top: 1px solid rgba(0,0,0,.12); padding-top: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M10.5 37.5l4-4M33.5 14.5l4-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol></defs></svg>
+
+<header class="topbar">
+  <a class="brand" href="index.html">Saba<span>&rsquo;s Portfolio</span></a>
+  <nav class="pill-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="real-estate-research.html">Research</a>
+    <a href="ux-library.html">UX Library</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch light or dark theme">
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+<main id="main">
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="desk">
+      <svg class="d-doodle1 doodle float" width="54" height="54" viewBox="0 0 48 48" aria-hidden="true" style="--r:-8deg"><path d="M6 23 24 8l18 15M11 19v21h26V19M20 40V28h8v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="d-doodle2 doodle float" width="50" height="50" viewBox="0 0 48 48" aria-hidden="true" style="--r:10deg"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      <svg class="d-doodle3 doodle float" width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h22v14a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8zM32 22h3a4 4 0 0 1 0 8h-3M16 8c0 3 3 3 3 6M22 8c0 3 3 3 3 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+
+      <div class="note d-hello tape">
+        <span class="small" style="color:#5b5347">hi, I&rsquo;m Saba &mdash;</span>
+        <h1>Designing products people understand and trust.</h1>
+        <span class="small" style="color:#5b5347">product designer &middot; research-led</span>
+      </div>
+      <div class="note lilac d-focus pin">
+        <span class="small" style="color:#4b3f6b">currently</span>
+        <h4 style="margin:6px 0">Researching real estate UX</h4>
+        <p class="small" style="margin:0">Discovery for a Dubai brokerage website: browsing listings and viewing property details.</p>
+      </div>
+      <div class="note mint d-tools">
+        <span class="small" style="color:#2f5a3a">how I work</span>
+        <ul class="small" style="margin-top:8px">
+          <li>Understand users before screens</li>
+          <li>Back claims with evidence</li>
+          <li>Triangulate: observe, ask, measure</li>
+          <li>Prototype, test, repeat</li>
+        </ul>
+      </div>
+      <div class="note white d-quote tape">
+        <p class="hand" style="font-size:24px;margin:0;color:#1f1b16">&ldquo;User error&rdquo; is often a design problem.</p>
+        <a class="small" href="ux-library.html#bad-ux" style="color:#4a433a">read the story &rarr;</a>
+      </div>
+      <a class="btn d-cta" href="#work">See my work &darr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:24px">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">selected work</span>
+      <h2>Research and notes</h2>
+    </div>
+    <div class="grid g3">
+      <a class="work-card reveal" href="real-estate-research.html" style="background:var(--sky);--r:-2deg">
+        <div class="shot">
+          <svg viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" fill="#f7f3ea"/>
+            <rect x="20" y="22" width="80" height="62" fill="#f8de7e" transform="rotate(-4 60 53)"/>
+            <rect x="120" y="18" width="80" height="62" fill="#f6b8d1" transform="rotate(3 160 49)"/>
+            <rect x="220" y="24" width="80" height="62" fill="#bfe8c9" transform="rotate(-2 260 55)"/>
+            <rect x="40" y="110" width="110" height="86" rx="8" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/>
+            <path d="M58 168 95 136l37 32M68 160v26h54v-26" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="170" y="110" width="110" height="86" rx="8" fill="#c9b6f2"/>
+            <circle cx="225" cy="146" r="16" fill="none" stroke="#1f1b16" stroke-width="3"/><path d="m236 157 14 14" stroke="#1f1b16" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="meta">2026 &middot; Discovery &middot; Real estate</span>
+        <h3>Real estate industry design research</h3>
+        <p>Five-step UX discovery for Wealth House, a Dubai brokerage website.</p>
+        <span class="open">open &nearr;</span>
+      </a>
+      <a class="work-card reveal" href="ux-library.html" style="background:var(--peach);--r:1.5deg">
+        <div class="shot">
+          <svg viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" fill="#f7f3ea"/>
+            <g transform="translate(110 40)">
+              <polygon points="30,0 60,17 60,52 30,69 0,52 0,17" fill="#b7d8f5"/>
+              <polygon points="95,0 125,17 125,52 95,69 65,52 65,17" fill="#c9b6f2"/>
+              <polygon points="-3,57 27,74 27,109 -3,126 -33,109 -33,74" fill="#bfe8c9"/>
+              <polygon points="62,57 92,74 92,109 62,126 32,109 32,74" fill="#f8de7e"/>
+              <polygon points="127,57 157,74 157,109 127,126 97,109 97,74" fill="#fbc59c"/>
+            </g>
+            <text x="30" y="200" font-family="Caveat, cursive" font-size="24" fill="#1f1b16">useful · usable · credible</text>
+          </svg>
+        </div>
+        <span class="meta">Library &middot; Foundations</span>
+        <h3>UX Library</h3>
+        <p>User experience, user research and learning after launch, illustrated.</p>
+        <span class="open">open &nearr;</span>
+      </a>
+      <a class="work-card reveal" href="https://xecsa.github.io/Wealth-House/" style="background:var(--lime);--r:-1deg">
+        <div class="shot">
+          <svg viewBox="0 0 320 220" aria-hidden="true">
+            <rect width="320" height="220" fill="#1b2a4a"/>
+            <rect x="0" y="0" width="320" height="26" fill="#14203a"/>
+            <circle cx="16" cy="13" r="4" fill="#f2876b"/><circle cx="30" cy="13" r="4" fill="#f8de7e"/><circle cx="44" cy="13" r="4" fill="#bfe8c9"/>
+            <text x="160" y="104" text-anchor="middle" font-family="Fraunces, serif" font-size="26" fill="#f3eee6">Wealth House</text>
+            <text x="160" y="130" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#b7d8f5" letter-spacing="3">BUY · SELL · RENT · MORTGAGE</text>
+            <rect x="40" y="156" width="70" height="40" rx="4" fill="#6c8fd6"/><rect x="125" y="156" width="70" height="40" rx="4" fill="#6c8fd6"/><rect x="210" y="156" width="70" height="40" rx="4" fill="#6c8fd6"/>
+          </svg>
+        </div>
+        <span class="meta">2026 &middot; Website &middot; In progress</span>
+        <h3>Wealth House website</h3>
+        <p>The live site this research is shaping.</p>
+        <span class="open">visit &nearr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+    <span>Saba &middot; Product designer</span>
+    <span>made with sticky notes and coffee</span>
+  </div>
+</footer>
+</body>
+</html>
