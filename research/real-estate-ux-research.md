@@ -74,6 +74,8 @@ US NAR figures are a stand-in until Dubai data is available.
 
 ## Live site analytics (Framer, 30 Aug to 28 Nov 2026) [Verified]
 
+The first draft of the site was built around April 2026, designed in Figma and taken live on Framer.
+
 A "visit" is one visitor on one day. Small numbers: read as direction, not proof.
 
 - 366 daily unique visitors, 740 page views (~2 per visit), 73% of visits see one page only.

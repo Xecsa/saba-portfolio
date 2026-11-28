@@ -113,6 +113,66 @@
   .h { background: var(--c); border-radius: 18px; padding: 16px 16px 18px; box-shadow: var(--shadow); position: relative; }
   .h svg { width: 120px; height: 70px; display: block; margin-bottom: 8px; }
   .h h4 { padding-right: 34px; }
+  /* Data gathering + requirements */
+  .steps-loop { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+  .steps-loop li::marker { color: #2f5fb3; font-weight: 700; }
+  .method-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+  .method-strip a, .method-strip span { border-radius: 999px; padding: 10px 16px; color: #1f1b16; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .method-strip a:hover { transform: translateY(-2px); }
+  .qtypes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .mock { background: rgba(255,255,255,.75); border-radius: 10px; padding: 10px; display: grid; gap: 6px; font-size: 13px; color: #1f1b16; }
+  .mock .q { font-weight: 600; }
+  .mock .line { height: 1px; background: #7a7166; margin-top: 10px; }
+  .mock .scale { display: flex; gap: 6px; }
+  .mock .scale i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1f1b16; display: grid; place-items: center; font-size: 12px; }
+  .mock .scale i.on { background: #1f1b16; color: #fff; }
+  .mock .tiny { font-size: 11px; color: #5b5347; }
+  .consider { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .consider span { border-radius: 12px; padding: 14px; color: #1f1b16; font-weight: 600; font-size: 14px; min-height: 80px; }
+  .bad-q { background: #fffdf8; color: #1f1b16; border: 2px solid #b5651d; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .bad-q p { margin: 0 0 6px; }
+  .bad-q ul { margin: 0; padding-left: 18px; }
+  .itypes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .itypes > div { border-radius: 18px; padding: 16px; color: #1f1b16; }
+  .itypes svg { width: 40px; height: 40px; display: block; margin-bottom: 6px; }
+  .itypes b { font-family: var(--serif); font-size: 20px; display: block; }
+  .itypes p { margin: 4px 0 0; font-size: 14px; }
+  .ci { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 12px; }
+  .ci > div { background: var(--card); border-left: 4px solid #2f5fb3; border-radius: 0 12px 12px 0; padding: 10px 12px; box-shadow: var(--shadow); }
+  .ci b { display: block; }
+  .ci span { font-size: 14px; color: var(--ink-2); }
+  .w7 { display: flex; flex-wrap: wrap; gap: 8px; }
+  .w7 span { background: rgba(255,255,255,.8); color: #1f1b16; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .bias { margin: 0; }
+  .bias dt { font-weight: 700; color: #c2562b; margin-top: 8px; }
+  .bias dd { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+  .tri4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .tri4 > div { border-radius: 18px; padding: 16px; color: #1f1b16; }
+  .tri4 b { display: block; font-family: var(--serif); font-size: 20px; }
+  .tri4 span { font-size: 14px; }
+  .swings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .swings figure { margin: 0; background: var(--card); border-radius: 12px; padding: 8px; box-shadow: var(--shadow); }
+  .swings svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .swings figcaption { font-size: 12px; text-align: center; margin-top: 6px; color: var(--ink-2); }
+  .rtypes { display: grid; gap: 14px; }
+  @media (min-width: 820px) { .rtypes { grid-template-columns: 1fr 1.4fr; } }
+  .rtypes > div { border-radius: 22px; padding: 20px; color: #1f1b16; }
+  .rtypes b { display: block; font-family: var(--serif); font-size: 22px; }
+  .rt-f { background: #f2a46b; }
+  .rt-n { background: #c4c0bb; }
+  .rt-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .rt-sub a { background: #fffdf8; color: #1f1b16; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .ulevels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; border-radius: 999px; overflow: hidden; }
+  .ulevels span { text-align: center; font-size: 12px; font-weight: 600; padding: 6px 2px; color: #1f1b16; }
+  .ulevels span:nth-child(1) { background: #e5f0fb; } .ulevels span:nth-child(2) { background: #c3dcf3; } .ulevels span:nth-child(3) { background: #8fbbe6; } .ulevels span:nth-child(4) { background: #5d97d4; color: #fff; }
+  .goals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .goals span { background: #fffdf8; color: #1f1b16; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+  .goals span.ux { background: #f6b8d1; }
+  .env4 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .env4 > div { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: grid; }
+  .env4 b { background: var(--c); color: #fff; padding: 8px 14px; }
+  .env4 span { padding: 10px 14px 4px; font-size: 14px; }
+  .env4 i { padding: 0 14px 12px; font-family: var(--hand); font-style: normal; font-size: 19px; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -148,6 +208,8 @@
     <a href="#usability">Usability</a>
     <a href="#measuring">Measuring</a>
     <a href="#heuristics">10 heuristics</a>
+    <a href="#data-gathering">Data gathering</a>
+    <a href="#requirements">Requirements</a>
   </nav>
 </div>
 
@@ -169,6 +231,8 @@
       <a href="#research" class="note lilac tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 2</span><h3 style="margin:4px 0 0">User Research</h3></a>
       <a href="#after" class="note mint tape" style="--r:1.5deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 3</span><h3 style="margin:4px 0 0">After implementation</h3></a>
       <a href="#usability" class="note peach tape" style="--r:-2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b3f22">chapter 4 &middot; phase 2</span><h3 style="margin:4px 0 0">Usability</h3></a>
+      <a href="#data-gathering" class="note sky tape" style="--r:2deg;text-decoration:none"><span class="small" style="color:#22425f">chapter 5 &middot; phase 3</span><h3 style="margin:4px 0 0">Data gathering</h3></a>
+      <a href="#requirements" class="note pink tape" style="--r:-1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b2f47">chapter 6 &middot; phase 3</span><h3 style="margin:4px 0 0">Requirements</h3></a>
     </div>
   </div>
 </section>
@@ -952,11 +1016,404 @@
   </div>
 </section>
 
+<!-- =================================================================== -->
+<!-- CHAPTER 5: DATA GATHERING (phase 3) -->
+<!-- =================================================================== -->
+<div class="chapter" id="data-gathering">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--sky)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 5 &middot; Phase 3: user research &amp; requirements gathering</span>
+      <h2>Data gathering</h2>
+      <p>How we collect what we need to know from users and stakeholders: surveys, interviews, contextual inquiry, focus groups, observation and card sorting. Then we triangulate.</p>
+      <span class="big" aria-hidden="true">?</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px" id="gathering-steps">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center">
+      <div class="reveal">
+        <div class="topic-head"><h3 style="margin:0">Requirements gathering steps</h3><span class="k">a loop, not a line</span></div>
+        <ol class="steps-loop">
+          <li><b>Collect</b> data from users and stakeholders</li>
+          <li><b>Interpret and analyse</b> the data collected</li>
+          <li><b>Confirm</b> ideas; more data may be needed</li>
+          <li><b>Create</b> a set of requirements and UX deliverables</li>
+          <li><b>Repeat</b> steps 1 to 2 with complementary methods</li>
+          <li><b>Revise and refine</b> the requirements and deliverables, constantly</li>
+        </ol>
+      </div>
+      <svg class="reveal" viewBox="0 0 400 320" role="img" aria-label="Six numbered steps arranged in a circle with arrows looping back from step 5 to step 1">
+        <defs><marker id="lp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2f5fb3"/></marker></defs>
+        <circle cx="200" cy="160" r="112" fill="none" stroke="#2f5fb3" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#lp)"/>
+        <g font-family="Fraunces, serif" font-size="15" fill="#1f1b16" text-anchor="middle">
+          <circle cx="200" cy="48" r="34" fill="#f8de7e"/><text x="200" y="45">1</text><text x="200" y="62" font-size="11" font-family="Inter, sans-serif">collect</text>
+          <circle cx="297" cy="104" r="34" fill="#b7d8f5"/><text x="297" y="101">2</text><text x="297" y="118" font-size="11" font-family="Inter, sans-serif">analyse</text>
+          <circle cx="297" cy="216" r="34" fill="#f6b8d1"/><text x="297" y="213">3</text><text x="297" y="230" font-size="11" font-family="Inter, sans-serif">confirm</text>
+          <circle cx="200" cy="272" r="34" fill="#bfe8c9"/><text x="200" y="269">4</text><text x="200" y="286" font-size="11" font-family="Inter, sans-serif">deliverables</text>
+          <circle cx="103" cy="216" r="34" fill="#c9b6f2"/><text x="103" y="213">5</text><text x="103" y="230" font-size="11" font-family="Inter, sans-serif">repeat</text>
+          <circle cx="103" cy="104" r="34" fill="#fbc59c"/><text x="103" y="101">6</text><text x="103" y="118" font-size="11" font-family="Inter, sans-serif">refine</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="topic-head reveal" style="margin-top:50px"><h3 style="margin:0">Data gathering methods</h3><span class="k">pick the right tool</span></div>
+    <div class="method-strip reveal">
+      <a href="#surveys" style="background:#f8de7e">Surveys &amp; questionnaires</a>
+      <a href="#interviews" style="background:#b7d8f5">Interviews</a>
+      <a href="#contextual" style="background:#f6b8d1">Contextual inquiry</a>
+      <a href="#focus-groups" style="background:#bfe8c9">Focus groups</a>
+      <a href="#observation" style="background:#c9b6f2">Observation</a>
+      <a href="#card-sorting" style="background:#fbc59c">Card sorting</a>
+      <span style="background:var(--paper-2)">Task analysis <i>(week 4)</i></span>
+    </div>
+    <div class="card reveal" style="margin-top:22px;display:grid;grid-template-columns:minmax(0,120px) 1fr;gap:18px;align-items:center">
+      <svg viewBox="0 0 120 120" role="img" aria-label="A skeleton still sitting at a desk while a clerk asks one more question">
+        <rect x="6" y="80" width="108" height="8" rx="2" fill="#9aa1ad"/>
+        <circle cx="38" cy="38" r="14" fill="#fffdf8" stroke="#1f1b16" stroke-width="2"/><circle cx="33" cy="36" r="3" fill="#1f1b16"/><circle cx="43" cy="36" r="3" fill="#1f1b16"/><path d="M34 46h8" stroke="#1f1b16" stroke-width="2"/>
+        <path d="M38 52v26M30 58h16M30 64h16M30 70h16M38 78l-8 30M38 78l6 30" stroke="#1f1b16" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="78" y="56" width="30" height="24" rx="2" fill="#e3dccf" stroke="#1f1b16" stroke-width="2"/>
+        <circle cx="96" cy="30" r="9" fill="#e9b48f"/><path d="M90 40h14v18H90z" fill="#2f5fb3"/>
+        <path d="M60 16c8-8 20-8 28 0" fill="none" stroke="#1f1b16" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <p class="hand" style="font-size:22px;margin:0">&ldquo;Sorry, shouldn&rsquo;t take much longer&hellip; could you just confirm the maiden name of your mother&rsquo;s uncle&rsquo;s second cousin?&rdquo;</p>
+        <p class="small muted" style="margin:6px 0 0">The lecture&rsquo;s cartoon is a warning: long, irrelevant data gathering exhausts people. Every question needs a reason. Recommended reading: Goetz and LeCompte (1984), <i>Ethnographic and Qualitative Research Design</i>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="surveys">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Surveys</h3><span class="k">a data gathering method</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <p>A method of collecting information from a group of people, <b>in writing</b>, <b>over the telephone</b>, <b>face to face</b> or <b>over the internet</b>. Questionnaires and surveys have people fill in responses themselves rather than answer an interviewer.</p>
+        <div class="table-wrap" style="margin-top:14px">
+          <table style="min-width:0">
+            <thead><tr><th>A survey is useful&hellip;</th><th>For Wealth House</th></tr></thead>
+            <tbody>
+              <tr><td>for collecting demographic data</td><td>country, buy or rent, budget band</td></tr>
+              <tr><td>for assessing needs and satisfaction</td><td>which listing details matter most</td></tr>
+              <tr><td>for getting feedback from users</td><td>after an enquiry or viewing</td></tr>
+              <tr><td>as a quick way to collect lots of data</td><td>30 to 50+ responses via Instagram and WhatsApp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="reveal">
+        <svg viewBox="0 0 300 160" role="img" aria-label="A questionnaire sheet with three checkboxes" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto 12px">
+          <path d="M90 10h90l30 30v110H90z" fill="#fffdf8" stroke="#2f5fb3" stroke-width="6" stroke-linejoin="round"/><path d="M180 10v30h30" fill="none" stroke="#2f5fb3" stroke-width="6"/>
+          <g fill="none" stroke="#2f5fb3" stroke-width="5"><rect x="108" y="54" width="20" height="20"/><rect x="108" y="86" width="20" height="20"/><rect x="108" y="118" width="20" height="20"/></g>
+          <path d="M112 64l6 6 12-14" fill="none" stroke="#3fa35b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M140 96h50M140 128h50M140 64h40" stroke="#2f5fb3" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <ul class="checks">
+          <li><b>Hypothesis needed:</b> know what you are testing</li>
+          <li><b>Questions</b> must be unambiguous, comprehensive and clear</li>
+          <li><b>Not too long:</b> remember the cartoon</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 class="reveal" style="margin:40px 0 14px">Types of questions</h4>
+    <div class="qtypes">
+      <div class="note white reveal" style="--r:-1.5deg"><b style="color:#1f1b16">Open</b><p class="small" style="margin:4px 0 8px;color:#1f1b16">People answer in any way they see fit.</p><div class="mock"><span class="q">What made you stop looking at a property online?</span><span class="line"></span><span class="line"></span></div></div>
+      <div class="note yellow reveal" style="--r:1deg"><b style="color:#1f1b16">Closed</b><p class="small" style="margin:4px 0 8px;color:#1f1b16">People pick from set possibilities.</p><div class="mock"><span class="q">How do you prefer to contact an agent?</span><span>&#9675; Call &nbsp;&#9679; WhatsApp &nbsp;&#9675; Email</span></div></div>
+      <div class="note mint reveal" style="--r:-1deg"><b style="color:#1f1b16">Simple checklist</b><p class="small" style="margin:4px 0 8px;color:#1f1b16">Yes, no or don&rsquo;t know.</p><div class="mock"><span class="q">Have you bought property in Dubai before?</span><span>&#9744; Yes &nbsp;&#9746; No &nbsp;&#9744; Don&rsquo;t know</span></div></div>
+      <div class="note sky reveal" style="--r:1.5deg"><b style="color:#1f1b16">Multi-point rating scale</b><p class="small" style="margin:4px 0 8px;color:#1f1b16">A range of responses on a scale.</p><div class="mock"><span class="q">How important are floor plans?</span><span class="scale"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i></span><span class="tiny">very poor &rarr; very good</span></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:40px;align-items:start">
+      <div class="reveal">
+        <h4 style="margin-top:0">Things to consider</h4>
+        <div class="consider">
+          <span style="background:#f2876b">Questions may be misunderstood by participants</span>
+          <span style="background:#e9a27c">Closed questions give limited depth</span>
+          <span style="background:#d6a08f">Closed questions give quantitative data</span>
+          <span style="background:#c9b3ab">Quantitative analysis means less with a small sample</span>
+          <span style="background:#c4c0bb">You need to understand survey design and statistics</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h4 style="margin-top:0">Things can go wrong! <span class="tag a">spot it</span></h4>
+        <div class="bad-q">
+          <p><b>3. Do you purchase products and services online?</b></p>
+          <ul><li>If yes, how often?</li><li>Less than once a week</li><li>At least once a week</li><li>At least twice a month</li><li>More than 3 times a month</li><li>More than 5 times a month</li><li>No, I do not purchase products and services online</li></ul>
+        </div>
+        <details class="small" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">What&rsquo;s wrong with it?</summary>
+          <p style="margin:8px 0 0">Two questions in one, and the options overlap: &ldquo;at least once a week&rdquo; is also &ldquo;more than 3 times a month&rdquo; and &ldquo;more than 5&rdquo;. &ldquo;If yes, how often?&rdquo; is a sub-question shown as an answer. Fix: ask yes/no first, then one frequency question with ranges that don&rsquo;t overlap (never, less than monthly, 1 to 3 times a month, weekly or more). Example via <a href="http://www.philocrites.com/archives/001500.html">Philocrites</a>.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="interviews">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Interviews</h3><span class="k">a conversation with a purpose</span></div>
+    <div class="grid g2" style="align-items:center">
+      <div class="reveal">
+        <p>Good for exploring issues, but time consuming. Interviews are useful:</p>
+        <ul class="checks">
+          <li>for collecting detailed information about users&rsquo; opinions</li>
+          <li>for getting feedback from users</li>
+          <li>for collecting preliminary information <b>before designing a survey</b></li>
+        </ul>
+      </div>
+      <svg class="reveal" viewBox="0 0 320 160" role="img" aria-label="Two people sit across a small table, talking" style="max-width:340px;justify-self:center">
+        <g fill="#2f5fb3">
+          <circle cx="70" cy="34" r="16"/><path d="M52 56h24c8 0 12 6 12 12v6h34v10H86v40H72V84H56c-8 0-12-6-12-12V66c0-6 4-10 8-10z"/><rect x="36" y="60" width="10" height="64" rx="4"/><rect x="40" y="110" width="40" height="10"/>
+          <circle cx="250" cy="34" r="16"/><path d="M268 56h-24c-8 0-12 6-12 12v6h-34v10h36v40h14V84h16c8 0 12-6 12-12V66c0-6-4-10-8-10z"/><rect x="274" y="60" width="10" height="64" rx="4"/><rect x="240" y="110" width="40" height="10"/>
+          <rect x="130" y="80" width="60" height="10" rx="4"/><rect x="155" y="90" width="10" height="34"/><rect x="138" y="122" width="44" height="8" rx="3"/>
+        </g>
+        <path d="M120 20c10-12 26-12 36 0-10 4-20 4-36 0z" fill="#f8de7e"/><path d="M164 30c10-12 26-12 36 0-10 4-20 4-36 0z" fill="#f6b8d1"/>
+      </svg>
+    </div>
+    <div class="itypes reveal" style="margin-top:30px">
+      <div style="background:#bfe8c9"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="2" fill="none" stroke="#1f1b16" stroke-width="2.5"/><path d="M12 12l2 2 4-4M12 20l2 2 4-4M12 28l2 2 4-4M21 12h7M21 20h7M21 28h7" fill="none" stroke="#1f1b16" stroke-width="2"/></svg><b>Structured</b><p>Tightly scripted, similar to a questionnaire.</p></div>
+      <div style="background:#b7d8f5"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="10" rx="12" ry="5" fill="none" stroke="#1f1b16" stroke-width="2.5"/><path d="M8 10v20c0 3 5 5 12 5s12-2 12-5V10M8 20c0 3 5 5 12 5s12-2 12-5" fill="none" stroke="#1f1b16" stroke-width="2.5"/></svg><b>Unstructured</b><p>No script. Rich data, but time consuming to analyse.</p></div>
+      <div style="background:#c9b6f2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h28v28H6zM12 6v12h8M28 12H18v10M6 26h14v8M26 34V24h8" fill="none" stroke="#1f1b16" stroke-width="2.5"/></svg><b>Semi-structured</b><p>Guided by a script, but interesting issues can be explored in more depth. <i>Our choice for Wealth House.</i></p></div>
+    </div>
+    <div class="grid g2" style="margin-top:30px">
+      <div class="note peach reveal" style="--r:-1deg"><h4 style="margin:0 0 6px;color:#1f1b16">Limitation: tacit knowledge</h4><p class="small" style="margin:0;color:#1f1b16">Experts find compiled knowledge hard to articulate. An agent &ldquo;just knows&rdquo; which listings sell, and can&rsquo;t say why. Watch them, don&rsquo;t only ask.</p></div>
+      <div class="note white reveal" style="--r:1deg"><h4 style="margin:0 0 6px;color:#1f1b16">Limitation: keeping track</h4><p class="small" style="margin:0;color:#1f1b16">Hard work! Easier in pairs (interviewer plus note taker) and with audio or video recording, with consent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="contextual">
+  <div class="wrap grid g2" style="align-items:center">
+    <svg class="reveal" viewBox="0 0 320 220" role="img" aria-label="A magnifying glass over a group of people, observing them in their own setting" style="max-width:340px;justify-self:center">
+      <g fill="#b7d8f5"><circle cx="90" cy="80" r="26"/><path d="M40 170c0-40 100-40 100 0z"/><circle cx="230" cy="80" r="26"/><path d="M180 170c0-40 100-40 100 0z"/></g>
+      <circle cx="160" cy="96" r="58" fill="#fffdf8" stroke="#2f5fb3" stroke-width="12"/>
+      <circle cx="160" cy="82" r="20" fill="#2f5fb3"/><path d="M124 140c0-30 72-30 72 0z" fill="#2f5fb3"/>
+      <path d="M204 140l44 44" stroke="#2f5fb3" stroke-width="18" stroke-linecap="round"/>
+    </svg>
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Contextual inquiry</h3><span class="k">2 to 3 hours, in their world</span></div>
+      <p>Observe users in their natural environment to understand the way they really work. Similar to an unstructured interview. Four main principles:</p>
+      <div class="ci">
+        <div><b>Context</b><span>see the place and what happens there: observation</span></div>
+        <div><b>Partnership</b><span>user and designer collaborate</span></div>
+        <div><b>Interpretation</b><span>observations interpreted by user and designer together</span></div>
+        <div><b>Focus</b><span>the inquiry stays on the design question you care about</span></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">The fourth principle, focus, comes from Beyer and Holtzblatt&rsquo;s original method; the slide shows the first three. For Wealth House: sit with a buyer at home as they search, or with an agent as they answer leads.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="focus-groups">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Focus groups</h3><span class="k">6 to 12 people and a facilitator</span></div>
+    <div class="grid g2" style="align-items:center">
+      <svg class="reveal" viewBox="0 0 320 220" role="img" aria-label="Eight people sit around a round table with a facilitator" style="max-width:340px;justify-self:center">
+        <ellipse cx="160" cy="120" rx="90" ry="50" fill="#e3dccf"/>
+        <g fill="#bfe8c9" stroke="#1f1b16" stroke-width="2">
+          <circle cx="160" cy="44" r="14" fill="#f2876b"/><circle cx="90" cy="60" r="13"/><circle cx="230" cy="60" r="13"/><circle cx="54" cy="110" r="13"/><circle cx="266" cy="110" r="13"/><circle cx="74" cy="164" r="13"/><circle cx="246" cy="164" r="13"/><circle cx="125" cy="186" r="13"/><circle cx="195" cy="186" r="13"/>
+        </g>
+        <text x="160" y="125" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1f1b16">open discussion</text>
+        <text x="160" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="currentColor">facilitator</text>
+      </svg>
+      <div class="reveal">
+        <ul class="diamonds">
+          <li>A group of people gathered together to discuss a particular topic, typically <b>6 to 12 participants</b> and a facilitator.</li>
+          <li>Like open-ended interviews, participants can raise their own issues that they feel are important.</li>
+          <li>Participants don&rsquo;t have to agree or disagree.</li>
+        </ul>
+        <h4 style="margin:18px 0 8px">When are they useful?</h4>
+        <ul class="checks">
+          <li>When you need <b>in-depth information</b> about experiences, attitudes and opinions</li>
+          <li>When you need information <b>at various points in time</b>: planning, needs assessment, evaluating processes and outcomes</li>
+          <li>To find out whether <b>expectations have been met</b> and gather suggestions for improvement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="observation">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Observation</h3><span class="k">watch what people do</span></div>
+    <div class="grid g3">
+      <div class="card reveal"><h4 style="margin-top:0">Direct, in the field</h4><p class="small" style="margin:0">Ethnography: watching people in their own setting.</p></div>
+      <div class="card reveal"><h4 style="margin-top:0">Direct, controlled</h4><p class="small" style="margin:0">In a lab or a set-up room, e.g. a usability test.</p></div>
+      <div class="card reveal"><h4 style="margin-top:0">Indirect</h4><p class="small" style="margin:0">Tracking activity through diaries, journals and interaction logging (app or site analytics). <a href="real-estate-research.html#analytics">Our Framer analytics</a> is indirect observation.</p></div>
+    </div>
+    <p class="reveal" style="margin-top:16px">A qualitative method that gives descriptive information about context, activities, processes and discussions. Useful <b>to get data about the behaviour of individuals and groups</b>, and <b>when people are unwilling or unable to give information</b> through other methods.</p>
+
+    <div class="grid g2" style="margin-top:30px;align-items:start">
+      <div class="note yellow tape reveal" style="--r:-1deg">
+        <h4 style="margin:0 0 8px;color:#1f1b16">Structuring frameworks to guide observation</h4>
+        <div class="w7"><span>Who is present?</span><span>What is their role?</span><span>What is happening?</span><span>When does it occur?</span><span>Where is it happening?</span><span>Why is it happening?</span><span>How is it organised?</span></div>
+      </div>
+      <div class="card reveal">
+        <h4 style="margin-top:0">Subjectivity: effects to avoid</h4>
+        <dl class="bias">
+          <dt>Hawthorne effect</dt><dd>People perform better to please the observer, or simply because they&rsquo;re watched.</dd>
+          <dt>Observer bias</dt><dd>The observer sees and records only what they want to see, e.g. the good parts of the interface.</dd>
+          <dt>Halo effect</dt><dd>Outside factors sway judgement: &ldquo;My son made this, so it must be good.&rdquo;</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="card-sorting">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Card sorting</h3><span class="k">how people group things</span></div>
+      <p>People sort labelled cards into groups that make sense to them. <b>Open</b> sorts let them name the groups; <b>closed</b> sorts use groups you give. It shows how users expect information to be organised, so it shapes navigation and filters.</p>
+      <p class="small muted">For Wealth House: do people group &ldquo;off-plan&rdquo;, &ldquo;villa&rdquo; and &ldquo;Dubai Hills&rdquo; by type, status or area? Not covered in detail in the slides; see <a href="https://www.nngroup.com/articles/card-sorting-definition/">NN/g, Card sorting</a>.</p>
+    </div>
+    <svg class="reveal" viewBox="0 0 320 200" role="img" aria-label="Loose cards being sorted into three labelled piles" style="max-width:340px;justify-self:center">
+      <g font-family="Inter, sans-serif" font-size="11" fill="#1f1b16" text-anchor="middle">
+        <g transform="rotate(-6 60 40)"><rect x="20" y="22" width="80" height="34" rx="4" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="60" y="44">Villa</text></g>
+        <g transform="rotate(5 160 36)"><rect x="120" y="18" width="80" height="34" rx="4" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="160" y="40">Off-plan</text></g>
+        <g transform="rotate(-3 260 42)"><rect x="220" y="24" width="80" height="34" rx="4" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="260" y="46">Dubai Hills</text></g>
+        <rect x="14" y="110" width="90" height="76" rx="8" fill="#f8de7e"/><text x="59" y="130" font-weight="700">Type</text>
+        <rect x="115" y="110" width="90" height="76" rx="8" fill="#b7d8f5"/><text x="160" y="130" font-weight="700">Status</text>
+        <rect x="216" y="110" width="90" height="76" rx="8" fill="#bfe8c9"/><text x="261" y="130" font-weight="700">Area</text>
+        <rect x="24" y="142" width="70" height="20" rx="3" fill="#fffdf8"/><text x="59" y="156">Apartment</text>
+        <rect x="125" y="142" width="70" height="20" rx="3" fill="#fffdf8"/><text x="160" y="156">Ready</text>
+        <rect x="226" y="142" width="70" height="20" rx="3" fill="#fffdf8"/><text x="261" y="156">Marina</text>
+      </g>
+      <path d="M60 60 C60 80 60 90 59 104M160 56 C160 80 160 90 160 104M260 62 C262 80 262 90 261 104" fill="none" stroke="#6a4cd6" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>
+  </div>
+</section>
+
+<section class="topic" id="gathering-triangulation">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Triangulation</h3><span class="k">methods that balance each other</span></div>
+    <p class="reveal" style="max-width:70ch">Use more than one data collection technique, and combine ones that balance each other out: <b>quantitative vs qualitative</b>, <b>individual vs group</b>, <b>face to face vs remote</b>.</p>
+    <div class="tri4 reveal">
+      <div style="background:#c9b6f2"><b>Observation</b><span>to understand the context of task performance</span></div>
+      <div style="background:#b7d8f5"><b>Interviews</b><span>to target specific user groups</span></div>
+      <div style="background:#f8de7e"><b>Questionnaires</b><span>for the wider population</span></div>
+      <div style="background:#bfe8c9"><b>Focus groups</b><span>to build perspectives</span></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:12px">More on triangulation in <a href="#triangulation">chapter 2</a>. Recommended reading: Preece, Rogers and Sharp, <i>Interaction Design: Beyond HCI</i>, chapter 10.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 6: REQUIREMENTS (phase 3) -->
+<!-- =================================================================== -->
+<div class="chapter" id="requirements">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lime)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 6 &middot; Phase 3: user research &amp; requirements gathering</span>
+      <h2>Requirements</h2>
+      <p>Turning what we gathered into a clear description of what the system should do, and the constraints it must work within.</p>
+      <span class="big" aria-hidden="true">&#9776;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Identifying requirements</h3><span class="k">requirements management</span></div>
+    <svg class="reveal" viewBox="0 0 900 200" role="img" aria-label="An arrow flows from data gathering to analysis to interpretation and into UX deliverables: empathy maps, personas, user stories, user journey and requirement specifications" style="width:100%;height:auto">
+      <path d="M10 60H600V20L700 100 600 180V140H10z" fill="#e5f0fb"/>
+      <g font-family="Inter, sans-serif" font-size="15" fill="#1f1b16" text-anchor="middle">
+        <rect x="30" y="66" width="150" height="68" rx="12" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="105" y="105">Data gathering &#10003;</text>
+        <rect x="210" y="66" width="150" height="68" rx="12" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="285" y="105">Analysis</text>
+        <rect x="390" y="66" width="150" height="68" rx="12" fill="#fffdf8" stroke="#1f1b16" stroke-width="1.5"/><text x="465" y="105">Interpretation</text>
+      </g>
+      <rect x="690" y="16" width="200" height="168" rx="18" fill="#fbc59c"/>
+      <g font-family="Inter, sans-serif" font-size="14" fill="#1f1b16"><text x="710" y="44" font-weight="700">UX deliverables</text><text x="710" y="70">&bull; Empathy maps</text><text x="710" y="92">&bull; Personas</text><text x="710" y="114">&bull; User stories</text><text x="710" y="136">&bull; User journey</text><text x="710" y="158" font-weight="700" text-decoration="underline">&bull; Requirement specs</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="topic" id="what-are-requirements">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What are the requirements?</h3><span class="k">what, not how</span></div>
+      <ul class="diamonds">
+        <li><b>What</b> the system should do&hellip; without worrying too much about <i>how</i></li>
+        <li>An attempt to explicitly describe what&rsquo;s needed of a system</li>
+        <li>Usually where it all goes horribly wrong&hellip;</li>
+      </ul>
+    </div>
+    <div class="swings reveal" role="img" aria-label="Four panels of a tree swing: as the customer explained it (a three-seat ladder), as the engineer designed it (the tree cut in half), as the programmer wrote it (the rope wrapped round the trunk), and what the customer really needed (a tyre swing)">
+      <figure><svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" fill="#e5f0fb"/><rect y="92" width="100" height="18" fill="#9fd08a"/><rect x="18" y="20" width="12" height="80" fill="#8a5a2b"/><path d="M24 20H90" stroke="#8a5a2b" stroke-width="8"/><ellipse cx="40" cy="14" rx="38" ry="14" fill="#5aa84a"/><path d="M60 22v58M78 22v58M60 50h18M60 64h18M60 78h18" stroke="#8a5a2b" stroke-width="2.5"/></svg><figcaption>how the customer explained it</figcaption></figure>
+      <figure><svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" fill="#e5f0fb"/><rect y="92" width="100" height="18" fill="#9fd08a"/><rect x="14" y="40" width="10" height="56" fill="#8a5a2b"/><rect x="76" y="40" width="10" height="56" fill="#8a5a2b"/><path d="M14 40Q50 0 86 40" fill="none" stroke="#8a5a2b" stroke-width="8"/><ellipse cx="50" cy="16" rx="40" ry="12" fill="#5aa84a"/><path d="M36 30v40M64 30v40M34 72h32" stroke="#8a5a2b" stroke-width="2.5"/></svg><figcaption>how the engineer designed it</figcaption></figure>
+      <figure><svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" fill="#e5f0fb"/><rect y="92" width="100" height="18" fill="#9fd08a"/><rect x="38" y="20" width="14" height="80" fill="#8a5a2b"/><path d="M45 20H90" stroke="#8a5a2b" stroke-width="8"/><ellipse cx="55" cy="14" rx="40" ry="14" fill="#5aa84a"/><path d="M34 40l22 6M34 50l22 6M34 60l22 6" stroke="#c9a06b" stroke-width="3"/><path d="M30 80h30" stroke="#8a5a2b" stroke-width="4"/></svg><figcaption>how the programmer wrote it</figcaption></figure>
+      <figure><svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" fill="#e5f0fb"/><rect y="92" width="100" height="18" fill="#9fd08a"/><rect x="18" y="20" width="12" height="80" fill="#8a5a2b"/><path d="M24 20H90" stroke="#8a5a2b" stroke-width="8"/><ellipse cx="40" cy="14" rx="38" ry="14" fill="#5aa84a"/><path d="M70 22v44" stroke="#8a5a2b" stroke-width="2.5"/><ellipse cx="70" cy="76" rx="12" ry="10" fill="none" stroke="#2b2722" stroke-width="6"/></svg><figcaption><b>what the customer really needed</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="req-types">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Types of requirements</h3><span class="k">two traditional types</span></div>
+    <div class="rtypes reveal">
+      <div class="rt-f"><b>Functional requirements</b><span>what the system should do</span></div>
+      <div class="rt-n"><b>Non-functional requirements</b><span>the restrictions or constraints placed on the system</span>
+        <div class="rt-sub"><a href="#req-data">Data</a><a href="#req-env">Environmental</a><a href="#req-user">User</a><a href="#req-usability">Usability</a></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:34px;align-items:start" id="req-data">
+      <div class="card reveal">
+        <h4 style="margin-top:0;color:#c2562b">Functional</h4>
+        <p class="small">A clear description of the tasks to be supported, <b>without specifying how</b> it should be designed or presented.</p>
+        <p class="hand" style="margin:8px 0 0">e.g. &ldquo;A visitor can filter listings by area, price range, bedrooms and status.&rdquo;</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="margin-top:0;color:#c2562b">Data</h4>
+        <p class="small">Which types of input and output are required. e.g. a password made of numbers and letters.</p>
+        <p class="hand" style="margin:8px 0 0">e.g. &ldquo;Prices in AED, area in sq ft, phone numbers with any country code.&rdquo;</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px;align-items:start">
+      <div class="note sky tape reveal" id="req-user" style="--r:-1deg">
+        <h4 style="margin:0 0 8px;color:#1f1b16">User requirements</h4>
+        <ul class="small" style="padding-left:18px;margin:0;color:#1f1b16">
+          <li>User abilities and skills</li>
+          <li>Experience with the system: <b>novice, expert, frequent, casual</b></li>
+          <li>Create user profiles of typical groups: <b>personas</b></li>
+        </ul>
+        <div class="ulevels"><span>novice</span><span>casual</span><span>frequent</span><span>expert</span></div>
+        <p class="hand" style="margin:8px 0 0;color:#1f1b16">first-time overseas buyer &rarr; Wealth House agent</p>
+      </div>
+      <div class="note yellow tape reveal" id="req-usability" style="--r:1deg">
+        <h4 style="margin:0 0 8px;color:#1f1b16">Usability requirements</h4>
+        <p class="small" style="margin:0 0 8px;color:#1f1b16">Capture usability goals and user experience goals:</p>
+        <div class="goals"><span>effectiveness</span><span>efficiency</span><span>learnability</span><span>memorability</span><span class="ux">fun</span><span class="ux">enjoyable</span><span class="ux">aesthetically pleasing</span><span class="ux">motivating</span></div>
+        <p class="hand" style="margin:8px 0 0;color:#1f1b16">e.g. 4 of 5 first-time users contact an agent about a suitable home in under 3 minutes.</p>
+      </div>
+    </div>
+
+    <div class="reveal" id="req-env" style="margin-top:34px">
+      <h4 style="margin:0 0 6px">Environmental requirements</h4>
+      <p class="small muted" style="margin:0 0 14px">The circumstances or environment the system will be expected to operate in.</p>
+      <div class="env4">
+        <div style="--c:#f2876b"><b>Physical</b><span>lighting, noise, crowding</span><i>Phone in bright sun between viewings</i></div>
+        <div style="--c:#d6826b"><b>Social</b><span>collaboration and coordination. Will data need to be shared?</span><i>Listings shared with family on WhatsApp</i></div>
+        <div style="--c:#b38a86"><b>Technical</b><span>what technologies, limitations and compatibility issues? Synchronous or asynchronous sharing?</span><i>Framer site and CMS, slow mobile data abroad</i></div>
+        <div style="--c:#9aa1ad"><b>Organisational</b><span>how good is user support, how easy is it to get, what training is available?</span><i>Agents reply on WhatsApp within the hour</i></div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:34px">
+      <b>Summary.</b> Getting requirements right is crucial. There are different kinds: <b>functional, environmental, data, user and usability</b>. Every data gathering session needs clear goals, and triangulation checks the validity of findings. Wealth House examples on this page are mine. <span class="tag r">R</span>
+    </div>
+    <p class="small muted" style="margin-top:14px">Course reference: CST3180 Week 3, Requirements Gathering. Reading: Preece, Rogers and Sharp, <i>Interaction Design: Beyond HCI</i>, ch. 10; Goetz and LeCompte (1984).</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 and 2</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 3</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>
