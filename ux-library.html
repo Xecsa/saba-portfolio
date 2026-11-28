@@ -339,6 +339,57 @@
   .scard .trace span { font-size: 12px; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; }
   .epics4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .epics4 .note { width: auto; }
+  /* Phase 7: scenarios and user journeys */
+  .jwrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--card); -webkit-overflow-scrolling: touch; }
+  .jwrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .jmap { display: grid; grid-template-columns: 104px repeat(var(--n), minmax(112px, 1fr)); min-width: calc(104px + var(--n) * 112px); font-size: 12.5px; line-height: 1.35; }
+  .jmap > div { padding: 8px 9px; border-bottom: 1px solid var(--line); }
+  .jmap .lab { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: rgba(31,27,22,.05); position: sticky; left: 0; z-index: 2; background-color: var(--card); box-shadow: inset -1px 0 0 var(--line); }
+  .jmap .ph { font-weight: 700; color: #1f1b16; text-align: center; border-left: 2px solid var(--card); }
+  .jmap .cell { border-left: 1px dashed var(--line); }
+  .jmap .cell.feel { font-family: var(--hand); font-size: 17px; line-height: 1.05; color: var(--accent); }
+  .jmap .cell.pr { background: rgba(106,76,214,.06); border-left: 2px solid var(--card); }
+  .jmap .cell.pr ul { margin: 0; padding-left: 16px; }
+  .jmap .emo { position: relative; height: 128px; padding: 0; }
+  .jmap .emo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .jmap .emo polyline { fill: none; stroke: #f2876b; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .jmap .emo .mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .jmap .emo .d { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; border: 2px solid var(--card); }
+  .jmap .emo .d.g { background: #1f7a4a; } .jmap .emo .d.a { background: #b5871d; } .jmap .emo .d.r { background: #c0392b; }
+  .emo-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin-top: 8px; }
+  .emo-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+  .smap-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+  .smap-head b { font-family: var(--serif); font-size: 20px; }
+  .smap-head span { font-size: 14px; color: var(--muted, inherit); opacity: .8; }
+  .smap { display: grid; grid-template-columns: repeat(var(--n), minmax(140px, 1fr)); gap: 10px; padding: 14px; min-width: calc(var(--n) * 150px); }
+  .smap .col { display: grid; gap: 10px; align-content: start; }
+  .sn { color: #1f1b16; font-size: 12.5px; line-height: 1.3; padding: 10px; border-radius: 3px 3px 14px 3px; box-shadow: 0 2px 0 rgba(0,0,0,.08); text-align: center; }
+  .sn.s { background: #b7d8f5; } .sn.q { background: #f8de7e; } .sn.c { background: #bfe8c9; } .sn.i { background: #f6b8d1; }
+  .smap-key { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .smap-key .sn { padding: 4px 12px; font-weight: 600; }
+  .zones { display: grid; gap: 10px; }
+  .zone-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+  .zone-row > b { border-radius: 14px; padding: 12px; color: #1f1b16; font-family: var(--serif); font-size: 18px; }
+  .zone-row > b small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3b342b; }
+  .zone-row > div { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .zone-row > div span { background: var(--card); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 13.5px; }
+  .zone-row > div span i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #c0392b; color: #fff; font-weight: 700; font-size: 12px; margin-right: 6px; }
+  @media (max-width: 560px) { .zone-row { grid-template-columns: 1fr; } }
+  .uc { max-width: 700px; width: 100%; height: auto; display: block; margin: 0 auto; }
+  .uc text { font-family: var(--sans); fill: var(--ink); }
+  .uc .ell { fill: #fbc59c; stroke: #1f1b16; stroke-width: 1.5; }
+  .uc .ell + text { fill: #1f1b16; }
+  .uc .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+  .uc .ext { stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+  .uc .box { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .scen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .scen article { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-left: 8px solid var(--c); }
+  .scen h4 { margin: 0; font-family: var(--serif); font-size: 20px; }
+  .scen .who { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .scen p.story { font-size: 15px; margin: 8px 0; }
+  .scen dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 10px; margin: 8px 0 0; font-size: 13.5px; }
+  .scen dt { font-weight: 700; }
+  .scen dd { margin: 0; }
 </style>
 </head>
 <body>
@@ -386,6 +437,8 @@
     <a href="#user-stories">User stories</a>
     <a href="#invest">INVEST</a>
     <a href="#uxi-matrix">UXI matrix</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#user-journeys">User journeys</a>
   </nav>
 </div>
 
@@ -418,6 +471,8 @@
       <a href="#user-stories" class="note mint tape" style="--r:-2deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 13 &middot; phase 6</span><h3 style="margin:4px 0 0">Writing user stories</h3></a>
       <a href="#invest" class="note lilac tape" style="--r:1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 14 &middot; phase 6</span><h3 style="margin:4px 0 0">INVEST</h3></a>
       <a href="#uxi-matrix" class="note peach tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#6b3f22">chapter 15 &middot; phase 6</span><h3 style="margin:4px 0 0">UXI matrix</h3></a>
+      <a href="#scenarios" class="note sky tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#22425f">chapter 16 &middot; phase 7</span><h3 style="margin:4px 0 0">Scenarios</h3></a>
+      <a href="#user-journeys" class="note lime tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#4a5a12">chapter 17 &middot; phase 7</span><h3 style="margin:4px 0 0">User journeys</h3></a>
     </div>
   </div>
 </section>
@@ -2488,11 +2543,334 @@
   </div>
 </section>
 
+
+<!-- =================================================================== -->
+<!-- CHAPTER 16: SCENARIOS (PHASE 7) -->
+<!-- =================================================================== -->
+<div class="chapter" id="scenarios">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--sky)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 16 &middot; Phase 7: scenarios and user journeys</span>
+      <h2>Scenarios</h2>
+      <p>A picture of one persona&rsquo;s experience as they try to reach a goal. We use them to design the interface, and again to write usability test tasks.</p>
+      <span class="big" aria-hidden="true">&#9998;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="scen-what" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What a scenario is</h3><span class="k">a persona with a goal</span></div>
+      <p style="margin-top:0">Scenarios give a picture of a particular user&rsquo;s (or persona&rsquo;s) experience as they try to achieve a certain goal. They describe:</p>
+      <ul class="checklist" style="margin:0">
+        <li>why the user is on the site: their task or goal</li>
+        <li>and/or a question they need answered</li>
+        <li>and possible ways to accomplish it</li>
+      </ul>
+      <div class="callout" style="margin-top:16px">Getting scenarios right is critical, both for <b>designing an interface</b> and for <b>usability testing</b>.</div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">For example</h3>
+      <div class="grid g2" style="gap:12px">
+        <div class="note pink tape" style="width:auto;--r:-2deg"><p style="margin:0">How John uses a website to order flowers for Mother&rsquo;s Day.</p></div>
+        <div class="note mint tape" style="width:auto;--r:1.5deg"><p style="margin:0">How Hanna buys a train ticket on a mobile app for her journey to Manchester.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="scen-consider">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">What to consider when writing one</h3><span class="k">three key questions</span></div>
+    <div class="inv reveal" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+      <div style="background:#f6b8d1"><b>?</b><i>Who is the user?</i><span>Use the personas built to reflect the real, major user groups coming to your site.</span></div>
+      <div style="background:#b7d8f5"><b>?</b><i>Why do they come to the site?</i><span>Note what motivates them to come, and what they expect when they arrive.</span></div>
+      <div style="background:#bfe8c9"><b>?</b><i>What goals do they have?</i><span>Task analysis shows what they want on the site, and so what it must have for them to leave satisfied.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="scen-narrative">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">A narrative scenario</h3><span class="k">Bob, the reliable mechanic</span></div>
+      <p style="margin-top:0">A scenario can be a short story. This one sets up a new intranet on a bigger in-van computer, from the point of view of a long-serving mechanic.</p>
+      <p class="small muted">Notice what the story gives the designer: a reason to come (company news), an emotion (embarrassment, worry), a skill level (asks his grandchildren for help with email) and a social limit (won&rsquo;t ask colleagues).</p>
+    </div>
+    <div class="note white tape reveal" style="width:auto;--r:1deg">
+      <span class="small" style="color:#5b5347">scenario</span>
+      <p style="margin:8px 0 0;color:#1f1b16">Bob has seen many changes at the company and has tried his best to keep up. The computer fitted in his van years ago felt daunting, and now he hears it&rsquo;s being replaced by a faster one with a bigger screen.</p>
+      <p style="margin:8px 0 0;color:#1f1b16">He&rsquo;s been told he&rsquo;ll be able to use the intranet on it. Customers often know the latest company news before he does when he turns up at a job, which is embarrassing. He wonders if the intranet will fix that.</p>
+      <p style="margin:8px 0 0;color:#1f1b16">He also wonders if he&rsquo;ll cope. He&rsquo;s happy to ask his grandchildren for help emailing his brother overseas, but asking the guys at work is another story.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="scen-mapping">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Scenario mapping</h3><span class="k">steps, questions, comments, ideas</span></div>
+    <div class="grid g2 reveal" style="margin-bottom:18px;align-items:start">
+      <p style="margin:0">Scenario mapping is very similar to <a href="#task-analysis">task analysis</a>. It maps out every step a user takes to complete a task or reach a goal. Under each step, the team adds the questions it raises, comments on what the design needs, and ideas.</p>
+      <p style="margin:0">It&rsquo;s also very useful for creating <a href="#user-journeys">user journeys</a>, which come next.</p>
+    </div>
+    <div class="reveal"><div class="smap-head"><b>Paul, the online student</b><span>Ordering flowers for his mum&rsquo;s birthday</span></div>
+<div class="jwrap" role="region" aria-label="Scenario map for Paul ordering flowers" tabindex="0"><div class="smap" style="--n:5">
+<div class="col">
+<div class="sn s">Paul goes to the flower shop&rsquo;s website</div>
+<div class="sn q">Will Paul know the web address, or use a search engine?</div>
+</div>
+<div class="col">
+<div class="sn s">Paul picks the birthday flowers option in the menu</div>
+<div class="sn c">Show seasonal and most popular flowers on the home page</div>
+<div class="sn c">Show delivery info on the home page, e.g. next day delivery and costs</div>
+<div class="sn i">A flower finder, like a gift finder but for flowers</div>
+</div>
+<div class="col">
+<div class="sn s">Paul filters by price. He can&rsquo;t afford more than &pound;25</div>
+<div class="sn q">How many flowers will Paul see? Will they fit on one page?</div>
+<div class="sn c">Show flowers by popularity first (best sellers)</div>
+</div>
+<div class="col">
+<div class="sn s">Paul picks a bouquet of freesias he thinks his mum will like</div>
+<div class="sn c">Show an image, price, title and short description for each</div>
+<div class="sn i">A quick guide to flowers he&rsquo;s unsure of, e.g. lisianthus</div>
+</div>
+<div class="col">
+<div class="sn s">Paul reads about the freesias, and checks they can arrive before the birthday</div>
+<div class="sn q">What else will Paul need to know? E.g. how long they last</div>
+<div class="sn c">Show delivery costs and available delivery slots</div>
+<div class="sn i">Show alternatives in case these aren&rsquo;t right for his mum</div>
+</div>
+</div></div>
+<div class="smap-key"><span class="sn s">Step</span><span class="sn q">Question</span><span class="sn c">Comment</span><span class="sn i">Idea</span></div></div>
+    <p class="small muted reveal" style="margin-top:8px">Redrawn after the scenario map from UX for the Masses (uxforthemasses.com). On a phone, scroll the map sideways.</p>
+  </div>
+</section>
+
+<section class="topic" id="scen-usecases">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Scenarios vs use cases</h3><span class="k">not the same thing</span></div>
+      <div class="card" style="margin-bottom:12px"><h4 style="margin:0">Use case</h4><p class="small" style="margin:6px 0 0">An <b>actor</b> and the flow that actor takes through a given function or path. Usually drawn as a UML diagram inside a system boundary.</p></div>
+      <div class="card"><h4 style="margin:0">Scenario</h4><p class="small" style="margin:6px 0 0">A <b>situation</b> in which one or more users (personas) take a given path to achieve a goal. It carries motivation, context and feelings, which a use case leaves out.</p></div>
+    </div>
+    <figure class="card reveal" style="margin:0">
+      <svg class="uc" viewBox="0 0 700 330" role="img" aria-label="Use case diagram: waiter, client, chef and cashier linked to ordering, cooking, serving, eating and paying for food, with ordering and paying for wine as extensions">
+<defs><marker id="uca-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+<rect class="box" x="150" y="20" width="400" height="300" rx="10"/>
+<text x="350.0" y="38" text-anchor="middle" font-size="12" font-weight="600">Restaurant system</text>
+<line class="ln" x1="74" y1="80" x2="188" y2="75"/>
+<line class="ln" x1="74" y1="80" x2="188" y2="150"/>
+<line class="ln" x1="74" y1="230" x2="188" y2="75"/>
+<line class="ln" x1="74" y1="230" x2="192" y2="220"/>
+<line class="ln" x1="74" y1="230" x2="184" y2="285"/>
+<line class="ln" x1="626" y1="110" x2="518" y2="150"/>
+<line class="ln" x1="626" y1="110" x2="312" y2="75"/>
+<line class="ln" x1="626" y1="270" x2="316" y2="285"/>
+<line class="ext" x1="398.0" y1="75.0" x2="312.0" y2="75.0" marker-end="url(#uca-r)" style="color:var(--ink)"/>
+<text x="361.0" y="71.0" font-size="10.5">&laquo;extend&raquo;</text>
+<line class="ext" x1="394.0" y1="285.0" x2="316.0" y2="285.0" marker-end="url(#uca-r)" style="color:var(--ink)"/>
+<text x="361.0" y="281.0" font-size="10.5">&laquo;extend&raquo;</text>
+<ellipse class="ell" cx="250" cy="75" rx="62" ry="22"/>
+<text x="250" y="79" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Order food</tspan></text>
+<ellipse class="ell" cx="460" cy="75" rx="62" ry="22"/>
+<text x="460" y="79" text-anchor="middle" font-size="12" font-weight="600"><tspan x="460" dy="0">Order wine</tspan></text>
+<ellipse class="ell" cx="250" cy="150" rx="62" ry="22"/>
+<text x="250" y="154" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Serve food</tspan></text>
+<ellipse class="ell" cx="460" cy="150" rx="58" ry="22"/>
+<text x="460" y="154" text-anchor="middle" font-size="12" font-weight="600"><tspan x="460" dy="0">Cook food</tspan></text>
+<ellipse class="ell" cx="250" cy="220" rx="58" ry="22"/>
+<text x="250" y="224" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Eat food</tspan></text>
+<ellipse class="ell" cx="250" cy="285" rx="66" ry="22"/>
+<text x="250" y="289" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Pay for food</tspan></text>
+<ellipse class="ell" cx="460" cy="285" rx="66" ry="22"/>
+<text x="460" y="289" text-anchor="middle" font-size="12" font-weight="600"><tspan x="460" dy="0">Pay for wine</tspan></text>
+<g class="ln" transform="translate(60 58)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="60" y="112" text-anchor="middle" font-size="12" font-weight="600">Waiter</text>
+<g class="ln" transform="translate(60 208)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="60" y="262" text-anchor="middle" font-size="12" font-weight="600">Client</text>
+<g class="ln" transform="translate(640 88)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="640" y="142" text-anchor="middle" font-size="12" font-weight="600">Chef</text>
+<g class="ln" transform="translate(640 248)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="640" y="302" text-anchor="middle" font-size="12" font-weight="600">Cashier</text>
+</svg>
+      <figcaption class="small muted" style="margin-top:8px">A use case diagram, redrawn after a restaurant example. Dashed arrows are optional extensions: wine is only served and paid for if it was ordered.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 17: USER JOURNEYS (PHASE 7) -->
+<!-- =================================================================== -->
+<div class="chapter" id="user-journeys">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lime)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 17 &middot; Phase 7: scenarios and user journeys</span>
+      <h2>User journeys</h2>
+      <p>A scenario drawn out step by step, with what the person does, thinks and feels at each point, and where the product can do better.</p>
+      <span class="big" aria-hidden="true">&#8605;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="uj-what" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What a user journey is</h3><span class="k">4 to 12 steps</span></div>
+      <p style="margin-top:0">A user journey is a series of steps, typically 4 to 12, that represents a scenario: the way a user might interact with the product. It can show two things:</p>
+      <div class="grid g2" style="gap:12px">
+        <div class="note peach" style="width:auto;--r:-1deg"><h4 style="margin:0">Current</h4><p class="small" style="margin:6px 0 0">How users interact with the existing service, website or product today.</p></div>
+        <div class="note mint" style="width:auto;--r:1deg"><h4 style="margin:0">Future</h4><p class="small" style="margin:6px 0 0">How users could interact with the product being developed.</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Where it sits in the process</h3>
+      <div class="hier tight">
+        <div style="background:#f6b8d1"><b>Personas</b><span>who</span></div>
+        <div style="background:#b7d8f5"><b>Scenarios</b><span>situation and goal</span></div>
+        <div style="background:#dff27a"><b>Journeys</b><span>step by step</span></div>
+        <div style="background:#c9b6f2"><b>IA and wireframes</b><span>design</span></div>
+      </div>
+      <p class="small" style="margin-top:12px">Journeys are made early, in the user research phase, after personas and scenarios. They visualise user stories and scenarios, and feed later design work such as information architecture and wireframing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="uj-map">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">The journey map</h3><span class="k">story + picture</span></div>
+      <p style="margin-top:0">A journey map is a visualisation of the process a person goes through to accomplish a goal. It combines two powerful instruments, <b>storytelling</b> and <b>visualisation</b>, to help Scrum teams understand and address user needs.</p>
+      <p class="small muted">Maps take many forms depending on context and business goals, but certain elements are generally included, and a few guidelines help them succeed.</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Key components</h3>
+      <div class="capture" style="grid-template-columns:1fr">
+        <div><b>Scenario and expectations</b>The situation the map covers, tied to the actor&rsquo;s goal or need and their specific expectations.</div>
+        <div><b>Persona</b>Knowing who you&rsquo;re designing for is vital. A proper map includes the persona.</div>
+        <div><b>Timeline</b>How each step gets the persona to the next one.</div>
+        <div><b>Devices</b>What device or equipment are they using? Are they a novice?</div>
+        <div><b>Emotions</b>Their emotional state at each step. Engaged? Bored?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="uj-anatomy">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Anatomy of a journey map</h3><span class="k">three zones</span></div>
+    <div class="zones reveal">
+      <div class="zone-row"><b style="background:#c9b6f2"><small>Zone A</small>The lens</b><div><span><i>1</i>A persona: the &ldquo;who&rdquo;</span><span><i>2</i>The scenario and its goals and expectations: the &ldquo;what&rdquo;</span></div></div>
+      <div class="zone-row"><b style="background:#b7d8f5"><small>Zone B</small>The experience</b><div><span><i>3</i>Chunkable phases of the journey</span><span><i>4</i>Actions at each step</span><span><i>5</i>Thoughts, with quotes or videos from research</span><span><i>6</i>The emotional experience, drawn as a line</span></div></div>
+      <div class="zone-row"><b style="background:#bfe8c9"><small>Zone C</small>The insights</b><div><span><i>7</i>Opportunities to focus on next</span><span><i>8</i>Internal ownership: who acts on each</span></div></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">After the journey map template by Nielsen Norman Group (nngroup.com). The output should fit the business goal the map supports: insights and pain points, opportunities, and owners.</p>
+  </div>
+</section>
+
+<section class="topic" id="uj-linda">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Example: Linda&rsquo;s journey</h3><span class="k">looking for a government grant</span></div>
+    <p class="reveal" style="margin-top:0">Linda&rsquo;s friend tells her to look for grants. Her mood rises and falls as she moves between government websites, and ends in disappointment when she has to wait for an email. The low points show where the service should change.</p>
+    <div class="reveal"><div class="jwrap" role="region" aria-label="Linda&rsquo;s journey map" tabindex="0"><div class="jmap" style="--n:10">
+<div class="lab">Phase</div>
+<div class="ph" style="grid-column:span 1;background:#c9b6f2">Identifies a need</div>
+<div class="ph" style="grid-column:span 3;background:#fbc59c">Looks for information</div>
+<div class="ph" style="grid-column:span 3;background:#b7d8f5">Finds information</div>
+<div class="ph" style="grid-column:span 3;background:#f8de7e">Seeks help</div>
+<div class="lab">Actions</div>
+<div class="cell">A friend tells her to look for grants</div>
+<div class="cell">Googles &ldquo;government grants&rdquo;</div>
+<div class="cell">Opens the grants site and searches</div>
+<div class="cell">Doesn&rsquo;t understand the results; goes back to the home page</div>
+<div class="cell">Follows a link to the government portal</div>
+<div class="cell">Reads about benefits and learns she isn&rsquo;t eligible</div>
+<div class="cell">Clicks through to the benefits site</div>
+<div class="cell">Starts the benefit finder, but it takes too long; looks for a real person</div>
+<div class="cell">Fills in a web form asking for help</div>
+<div class="cell">Checks her email later for a reply</div>
+<div class="lab">Emotion</div>
+<div class="emo" style="grid-column:span 10"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="50" x2="1000" y2="50" class="mid"/><polyline points="50,40 150,30 250,80 350,20 450,60 550,20 650,40 750,54 850,80 950,80"/></svg><span class="d a" style="left:5.000%;top:40%" title="Thankful">&ndash;</span><span class="d g" style="left:15.000%;top:30%" title="Nervous, hopeful">&#9786;</span><span class="d r" style="left:25.000%;top:80%" title="Confused">&#9785;</span><span class="d g" style="left:35.000%;top:20%" title="Seems easy">&#9786;</span><span class="d r" style="left:45.000%;top:60%" title="Hopes it&rsquo;s right">&#9785;</span><span class="d g" style="left:55.000%;top:20%" title="Encouraged">&#9786;</span><span class="d a" style="left:65.000%;top:40%" title="Optimistic">&ndash;</span><span class="d a" style="left:75.000%;top:54%" title="Overwhelmed">&ndash;</span><span class="d r" style="left:85.000%;top:80%" title="Hopeless">&#9785;</span><span class="d r" style="left:95.000%;top:80%" title="Disappointed">&#9785;</span></div>
+<div class="lab">Feeling</div>
+<div class="cell feel">Thankful</div>
+<div class="cell feel">Nervous, hopeful</div>
+<div class="cell feel">Confused</div>
+<div class="cell feel">Seems easy</div>
+<div class="cell feel">Hopes it&rsquo;s right</div>
+<div class="cell feel">Encouraged</div>
+<div class="cell feel">Optimistic</div>
+<div class="cell feel">Overwhelmed</div>
+<div class="cell feel">Hopeless</div>
+<div class="cell feel">Disappointed</div>
+<div class="lab">Opportunities</div>
+<div class="cell pr" style="grid-column:span 1"></div>
+<div class="cell pr" style="grid-column:span 3">Simpler search; fewer separate sites</div>
+<div class="cell pr" style="grid-column:span 3">Explain eligibility early; link the finder</div>
+<div class="cell pr" style="grid-column:span 3">A simpler contact page; better form questions</div>
+</div></div></div>
+    <div class="emo-key reveal"><span><i style="background:#1f7a4a"></i>positive</span><span><i style="background:#b5871d"></i>neutral</span><span><i style="background:#c0392b"></i>negative</span><span>Scroll sideways on a phone.</span></div>
+    <p class="small muted reveal" style="margin-top:6px">Simplified from the USA.gov case study, &ldquo;Journey mapping the customer experience&rdquo; (digital.gov, 2015).</p>
+  </div>
+</section>
+
+<section class="topic" id="uj-shop">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Example: online shopping</h3><span class="k">feelings and expectations</span></div>
+    <p class="reveal" style="margin-top:0">A customer buys a Christmas gift for a friend. This map adds a row for what the customer expected at each step, which turns every dip straight into a requirement.</p>
+    <div class="reveal"><div class="jwrap" role="region" aria-label="Online shopping customer journey map" tabindex="0"><div class="jmap" style="--n:10">
+<div class="lab">Phase</div>
+<div class="ph" style="grid-column:span 1;background:#bfe8c9">Motivation</div>
+<div class="ph" style="grid-column:span 3;background:#b7d8f5">Searches for websites</div>
+<div class="ph" style="grid-column:span 1;background:#c9b6f2">Browses</div>
+<div class="ph" style="grid-column:span 2;background:#fbc59c">Evaluates</div>
+<div class="ph" style="grid-column:span 2;background:#f8de7e">Pays</div>
+<div class="ph" style="grid-column:span 1;background:#f6b8d1">Receives</div>
+<div class="lab">Actions</div>
+<div class="cell">Wants a Christmas gift for a friend</div>
+<div class="cell">Searches product keywords</div>
+<div class="cell">Clicks the first ad</div>
+<div class="cell">Goes back to the first real result</div>
+<div class="cell">Checks deals and sales</div>
+<div class="cell">Opens a product page</div>
+<div class="cell">Opens more products to compare</div>
+<div class="cell">Pays for the chosen product</div>
+<div class="cell">Contacts online service for help</div>
+<div class="cell">Product delivered</div>
+<div class="lab">Expectations</div>
+<div class="cell">Easy to find discount news</div>
+<div class="cell">A friendlier search engine</div>
+<div class="cell">Hide unnecessary ads</div>
+<div class="cell">Clear, innovative design</div>
+<div class="cell">More holiday discounts</div>
+<div class="cell">Higher-quality products</div>
+<div class="cell">Faster supply chain</div>
+<div class="cell">More payment choices</div>
+<div class="cell">Faster website</div>
+<div class="cell">Free delivery next time</div>
+<div class="lab">Emotion</div>
+<div class="emo" style="grid-column:span 10"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="50" x2="1000" y2="50" class="mid"/><polyline points="50,10 150,50 250,90 350,50 450,10 550,90 650,50 750,90 850,50 950,10"/></svg><span class="d g" style="left:5.000%;top:10%" title="Excited">&#9786;</span><span class="d a" style="left:15.000%;top:50%" title="Many options, confusing">&ndash;</span><span class="d r" style="left:25.000%;top:90%" title="Annoyed by the ad">&#9785;</span><span class="d a" style="left:35.000%;top:50%" title="Happy, informative">&ndash;</span><span class="d g" style="left:45.000%;top:10%" title="Lots of discounts">&#9786;</span><span class="d r" style="left:55.000%;top:90%" title="Frustrated by reviews">&#9785;</span><span class="d a" style="left:65.000%;top:50%" title="Some items out of stock">&ndash;</span><span class="d r" style="left:75.000%;top:90%" title="Only PayPal">&#9785;</span><span class="d a" style="left:85.000%;top:50%" title="Slow help">&ndash;</span><span class="d g" style="left:95.000%;top:10%" title="Gift arrived on time">&#9786;</span></div>
+<div class="lab">Feeling</div>
+<div class="cell feel">Excited</div>
+<div class="cell feel">Many options, confusing</div>
+<div class="cell feel">Annoyed by the ad</div>
+<div class="cell feel">Happy, informative</div>
+<div class="cell feel">Lots of discounts</div>
+<div class="cell feel">Frustrated by reviews</div>
+<div class="cell feel">Some items out of stock</div>
+<div class="cell feel">Only PayPal</div>
+<div class="cell feel">Slow help</div>
+<div class="cell feel">Gift arrived on time</div>
+</div></div></div>
+    <p class="small muted reveal" style="margin-top:6px">Redrawn after a generic online shopping customer journey map template.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 6</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 7</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>

@@ -198,3 +198,23 @@ Full acceptance criteria, assumptions and dependencies are written for US-04, US
 **UXI matrix:** stories per persona: David 8, family 10, Khalid 4, Sara 9. David stays primary (count is not priority); the family's own stories are all unverified and must be tested first. No persona is verified and nobody has been tested yet.
 
 **Sprint 1 proposal:** US-01, 04, 05, 07, 12, 13.
+
+## Phase 7: Scenarios and user journeys (draft v0.1)
+
+Method: UX Library chapters 16 (Scenarios) and 17 (User journeys). Steps come from the task analysis and analytics; thoughts and emotions are hypotheses [Assumption] until interviews and tests supply quotes.
+
+**Scenarios (one per persona, each doubles as a usability test task)**
+- David: 11 pm in Texas, an Instagram post about a Dubai Marina 1-bed. Wants proof it's real, the cost in dollars, and an agent who replies. Task: "Find out if this flat is still available and ask the agent for a video viewing." (US-13, 04, 05, 06, 07)
+- Priya and Arun: share an Arabian Ranches villa and a JVC townhouse over WhatsApp; compare schools and commute. Task: "Share two homes with your partner and decide which is closer to a good school." (US-10, 03, 11, 08)
+- Khalid: Palm Jumeirah villas between meetings; wants three, not thirty, and a private call back. Task: "Narrow the villas to three and request a call back this evening." (US-02, 05, 09)
+- Sara: available 1-bed in Business Bay, up to four cheques, viewing today. Task: "Find an available one-bed in Business Bay under your budget and book a viewing for 6 pm." (US-01, 02, 12, 08). Number of cheques is a candidate new data field.
+
+**Scenario map (David):** five steps with questions, evidence comments and ideas; every idea maps to an existing phase 6 story.
+
+**Use case:** actors Visitor, Agent, Marketing. Use cases: search listings, view property (extended by verify permit, share listing), contact agent (extended by book viewing), update listing. Agents and marketing are users not yet interviewed.
+
+**Current journey (David):** Discover → Search → Judge → Contact, 8 steps. Lows at landing on the home page instead of the flat (Instagram 71% single-page visits [Verified]), the separate gallery page [Observed], price only in AED, and the enquiry form opening an email app (0 sends in 90 days [Verified]); he leaves for Bayut.
+
+**Future journey (David):** with US-13, 04, 05, 06, 07, 08 the line stays high until he waits overnight for a reply. New backlog item: a service target for agent reply times to overseas enquiries, owned by leadership, checked in the staff session.
+
+**Next:** run the scenarios as test tasks; replace hypothesised emotions with real quotes; draw journeys for Sara and the family; take the journeys into information architecture and wireframes.

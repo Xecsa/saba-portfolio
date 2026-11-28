@@ -236,6 +236,57 @@
   .capture div { background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
   .capture b { display: block; }
   .capture q { display: block; margin-top: 6px; font-family: var(--hand); font-size: 18px; color: var(--accent); line-height: 1.15; quotes: "\201C" "\201D"; }
+  /* Phase 7: scenarios and user journeys */
+  .jwrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--card); -webkit-overflow-scrolling: touch; }
+  .jwrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .jmap { display: grid; grid-template-columns: 104px repeat(var(--n), minmax(112px, 1fr)); min-width: calc(104px + var(--n) * 112px); font-size: 12.5px; line-height: 1.35; }
+  .jmap > div { padding: 8px 9px; border-bottom: 1px solid var(--line); }
+  .jmap .lab { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; background: rgba(31,27,22,.05); position: sticky; left: 0; z-index: 2; background-color: var(--card); box-shadow: inset -1px 0 0 var(--line); }
+  .jmap .ph { font-weight: 700; color: #1f1b16; text-align: center; border-left: 2px solid var(--card); }
+  .jmap .cell { border-left: 1px dashed var(--line); }
+  .jmap .cell.feel { font-family: var(--hand); font-size: 17px; line-height: 1.05; color: var(--accent); }
+  .jmap .cell.pr { background: rgba(106,76,214,.06); border-left: 2px solid var(--card); }
+  .jmap .cell.pr ul { margin: 0; padding-left: 16px; }
+  .jmap .emo { position: relative; height: 128px; padding: 0; }
+  .jmap .emo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .jmap .emo polyline { fill: none; stroke: #f2876b; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .jmap .emo .mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .jmap .emo .d { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; border: 2px solid var(--card); }
+  .jmap .emo .d.g { background: #1f7a4a; } .jmap .emo .d.a { background: #b5871d; } .jmap .emo .d.r { background: #c0392b; }
+  .emo-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; margin-top: 8px; }
+  .emo-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+  .smap-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+  .smap-head b { font-family: var(--serif); font-size: 20px; }
+  .smap-head span { font-size: 14px; color: var(--muted, inherit); opacity: .8; }
+  .smap { display: grid; grid-template-columns: repeat(var(--n), minmax(140px, 1fr)); gap: 10px; padding: 14px; min-width: calc(var(--n) * 150px); }
+  .smap .col { display: grid; gap: 10px; align-content: start; }
+  .sn { color: #1f1b16; font-size: 12.5px; line-height: 1.3; padding: 10px; border-radius: 3px 3px 14px 3px; box-shadow: 0 2px 0 rgba(0,0,0,.08); text-align: center; }
+  .sn.s { background: #b7d8f5; } .sn.q { background: #f8de7e; } .sn.c { background: #bfe8c9; } .sn.i { background: #f6b8d1; }
+  .smap-key { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .smap-key .sn { padding: 4px 12px; font-weight: 600; }
+  .zones { display: grid; gap: 10px; }
+  .zone-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+  .zone-row > b { border-radius: 14px; padding: 12px; color: #1f1b16; font-family: var(--serif); font-size: 18px; }
+  .zone-row > b small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3b342b; }
+  .zone-row > div { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .zone-row > div span { background: var(--card); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 13.5px; }
+  .zone-row > div span i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #c0392b; color: #fff; font-weight: 700; font-size: 12px; margin-right: 6px; }
+  @media (max-width: 560px) { .zone-row { grid-template-columns: 1fr; } }
+  .uc { max-width: 700px; width: 100%; height: auto; display: block; margin: 0 auto; }
+  .uc text { font-family: var(--sans); fill: var(--ink); }
+  .uc .ell { fill: #fbc59c; stroke: #1f1b16; stroke-width: 1.5; }
+  .uc .ell + text { fill: #1f1b16; }
+  .uc .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+  .uc .ext { stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+  .uc .box { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .scen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .scen article { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-left: 8px solid var(--c); }
+  .scen h4 { margin: 0; font-family: var(--serif); font-size: 20px; }
+  .scen .who { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .scen p.story { font-size: 15px; margin: 8px 0; }
+  .scen dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 10px; margin: 8px 0 0; font-size: 13.5px; }
+  .scen dt { font-weight: 700; }
+  .scen dd { margin: 0; }
 </style>
 </head>
 <body>
@@ -286,6 +337,7 @@
     <a href="#p3-requirements">Requirements</a>
     <a href="#phase5">Personas</a>
     <a href="#phase6">User stories</a>
+    <a href="#phase7">Journeys</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -296,7 +348,7 @@
 <section class="hero" style="padding-top:28px">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Case study · Discovery to user stories · Nov 2026</div>
+      <div class="eyebrow">Case study · Discovery to user journeys · Nov 2026</div>
       <h1>Real estate industry <span class="hl">design research</span></h1>
       <p class="lede">Before designing a single screen for <b>Wealth House</b>, a real estate brokerage in Dubai, I studied who uses a brokerage website, what they are trying to get done and what gets in their way. The site has one main job: help people <b>browse property listings</b> and <b>view property details</b>.</p>
       <div class="legend" style="margin:18px 0 22px">
@@ -1720,6 +1772,279 @@
   </div>
 </section>
 
+<!-- ================= PHASE 7 ================= -->
+<section id="phase7" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--lime)">
+      <span class="eyebrow">Phase 7 &middot; Scenarios and user journeys</span>
+      <h2>Scenarios and journeys</h2>
+      <p>The four personas put into real situations, David&rsquo;s scenario mapped step by step, and his journey drawn twice: on today&rsquo;s site, and on the site the backlog would build.</p>
+      <div class="status-strip"><span>Status: draft v0.1</span><span>Emotions are hypotheses</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">7</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#scenarios">Scenarios</a> and <a href="ux-library.html#user-journeys">User journeys</a> in my UX Library. The steps come from the task analysis and the analytics; the thoughts and emotions are my hypotheses <span class="tag a">A</span> until the interviews and usability tests supply real quotes.</p>
+  </div>
+</section>
+
+<section id="p7-scenarios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">scenarios</span>
+      <h2>One scenario per persona</h2>
+      <p class="lede">Each answers the three questions: who the user is, why they come to the site, and what goals they have. Each one also becomes a task for the usability test.</p>
+    </div>
+    <div class="scen">
+      <article class="reveal" style="--c:#f6b8d1">
+        <span class="who">David, remote investor &middot; primary</span>
+        <h4>A Marina flat, checked from Texas</h4>
+        <p class="story">It&rsquo;s 11 pm in Texas. David sees a Wealth House Instagram post about a one-bed in Dubai Marina with a good rental yield. Before he spends a weekend on it, he wants to know it&rsquo;s real, what it will cost him in dollars, and whether an agent will actually reply.</p>
+        <dl><dt>Why</dt><dd>A post caught his eye; he&rsquo;s building a portfolio.</dd><dt>Expects</dt><dd>The post opens that flat. Proof it&rsquo;s a genuine, current listing. A reply by morning.</dd><dt>Goals</dt><dd>Verify, cost it, shortlist, deal with one agent.</dd><dt>Stories</dt><dd>US-13, 04, 05, 06, 07</dd><dt>Test task</dt><dd>&ldquo;Find out if this flat is still available and ask the agent for a video viewing.&rdquo;</dd></dl>
+      </article>
+      <article class="reveal" style="--c:#bfe8c9">
+        <span class="who">Priya and Arun, relocating family</span>
+        <h4>Choosing between two communities</h4>
+        <p class="story">Arun sends Priya a three-bed villa in Arabian Ranches over WhatsApp from his new office. That evening, Priya opens it on the laptop to check the schools nearby and how long Arun&rsquo;s commute would be, then sends back a townhouse in JVC to compare.</p>
+        <dl><dt>Why</dt><dd>They need somewhere to rent before term starts.</dd><dt>Expects</dt><dd>The shared link shows the photo and price. Schools and commute on a map.</dd><dt>Goals</dt><dd>Pick the right community; agree together; move in on time.</dd><dt>Stories</dt><dd>US-10, 03, 11, 08</dd><dt>Test task</dt><dd>&ldquo;Share two homes with your partner and decide which is closer to a good school.&rdquo;</dd></dl>
+      </article>
+      <article class="reveal" style="--c:#f8de7e">
+        <span class="who">Khalid, discreet buyer</span>
+        <h4>Three villas between meetings</h4>
+        <p class="story">Between two meetings, Khalid looks at Palm Jumeirah villas on his phone. He wants to see a handful that are right, not dozens, and to ask for a private call later without filling in a long form or being chased by pop-ups.</p>
+        <dl><dt>Why</dt><dd>A referral mentioned Wealth House.</dd><dt>Expects</dt><dd>Quality photos, no clutter, a discreet way to reach one agent.</dd><dt>Goals</dt><dd>See only homes worth his time; keep it private.</dd><dt>Stories</dt><dd>US-02, 05, 09</dd><dt>Test task</dt><dd>&ldquo;Narrow the villas to three and request a call back this evening.&rdquo;</dd></dl>
+      </article>
+      <article class="reveal" style="--c:#b7d8f5">
+        <span class="who">Sara, urgent tenant</span>
+        <h4>A flat before Monday</h4>
+        <p class="story">Sara starts in Business Bay in two weeks. On her lunch break she searches for a one-bed under her budget, with up to four cheques, that&rsquo;s available now. She wants to see it after work today.</p>
+        <dl><dt>Why</dt><dd>Her job starts soon; she has no time to waste.</dd><dt>Expects</dt><dd>Only available homes. A viewing slot today.</dd><dt>Goals</dt><dd>Find something available now; view it the same day.</dd><dt>Stories</dt><dd>US-01, 02, 12, 08</dd><dt>Test task</dt><dd>&ldquo;Find an available one-bed in Business Bay under your budget and book a viewing for 6 pm.&rdquo;</dd></dl>
+      </article>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">Sara&rsquo;s &ldquo;up to four cheques&rdquo; isn&rsquo;t a filter or listing field yet. It goes back to the requirements as a candidate data field for rentals.</p>
+  </div>
+</section>
+
+<section id="p7-map">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">scenario map</span>
+      <h2>David&rsquo;s scenario, mapped</h2>
+      <p class="lede">Each step of the primary scenario, with the questions it raises, comments from the evidence, and ideas. Every idea already has a user story from phase 6, which is a good check that the backlog covers the scenario.</p>
+    </div>
+    <div class="reveal"><div class="smap-head"><b>David, the remote investor</b><span>Checking a Dubai flat from Texas, late at night</span></div>
+<div class="jwrap" role="region" aria-label="Scenario map for David" tabindex="0"><div class="smap" style="--n:5">
+<div class="col">
+<div class="sn s">David taps a Wealth House Instagram post about a 1-bed in Dubai Marina</div>
+<div class="sn q">Does the link open that flat, or the home page?</div>
+<div class="sn c">Today: 71% of Instagram visits leave after one page</div>
+<div class="sn i">Every post links to its exact property (US-13)</div>
+</div>
+<div class="col">
+<div class="sn s">He checks whether the listing is real and current</div>
+<div class="sn q">What proves a Dubai listing is genuine to someone abroad?</div>
+<div class="sn c">Show the DLD permit QR and &ldquo;Updated on&rdquo; date by the price (US-04)</div>
+</div>
+<div class="col">
+<div class="sn s">He looks at every photo, the floor plan and the video</div>
+<div class="sn c">Today the gallery opens on a separate page</div>
+<div class="sn i">Swipeable gallery and floor plan on the property page (US-05)</div>
+</div>
+<div class="col">
+<div class="sn s">He works out the full cost and likely rent in dollars</div>
+<div class="sn q">Which fees does he expect: service charge, DLD 4%, agency?</div>
+<div class="sn i">Price in his currency with the fees listed (US-06)</div>
+</div>
+<div class="col">
+<div class="sn s">He messages the agent to ask for a video viewing</div>
+<div class="sn q">Will anyone reply across a 10-hour time difference?</div>
+<div class="sn c">Today the form opens an email app: 0 sends in 90 days</div>
+<div class="sn i">One-tap WhatsApp with the reference filled in, and expected reply time (US-07)</div>
+</div>
+</div></div>
+<div class="smap-key"><span class="sn s">Step</span><span class="sn q">Question</span><span class="sn c">Comment</span><span class="sn i">Idea</span></div></div>
+    <p class="small muted reveal" style="margin-top:8px">On a phone, scroll the map sideways.</p>
+  </div>
+</section>
+
+<section id="p7-usecase">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="num">use case</span>
+        <h2>The same site, as use cases</h2>
+        <p class="lede">For the developers, the scenarios reduce to actors and functions. It shows something the scenarios hide: agents and the marketing team are users too, and nobody has interviewed them yet.</p>
+      </div>
+    </div>
+    <figure class="card reveal" style="margin:0">
+      <svg class="uc" viewBox="0 0 700 360" role="img" aria-label="Use case diagram for Wealth House: a visitor searches listings, views a property and contacts an agent; verifying the permit and sharing extend viewing a property; booking a viewing extends contacting the agent; agents and marketing update listings">
+<defs><marker id="uca-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+<rect class="box" x="150" y="20" width="400" height="330" rx="10"/>
+<text x="350.0" y="38" text-anchor="middle" font-size="12" font-weight="600">Wealth House website</text>
+<line class="ln" x1="74" y1="150" x2="184" y2="70"/>
+<line class="ln" x1="74" y1="150" x2="188" y2="150"/>
+<line class="ln" x1="74" y1="150" x2="186" y2="240"/>
+<line class="ln" x1="626" y1="150" x2="314" y2="240"/>
+<line class="ln" x1="626" y1="150" x2="314" y2="315"/>
+<line class="ln" x1="626" y1="300" x2="314" y2="315"/>
+<line class="ext" x1="416.9" y1="107.3" x2="300.3" y2="137.1" marker-end="url(#uca-w)" style="color:var(--ink)"/>
+<text x="364.6" y="118.2" font-size="10.5">&laquo;extend&raquo;</text>
+<line class="ext" x1="409.5" y1="168.6" x2="308.9" y2="156.9" marker-end="url(#uca-w)" style="color:var(--ink)"/>
+<text x="365.2" y="158.7" font-size="10.5">&laquo;extend&raquo;</text>
+<line class="ext" x1="406.1" y1="250.9" x2="312.7" y2="244.4" marker-end="url(#uca-w)" style="color:var(--ink)"/>
+<text x="365.4" y="243.6" font-size="10.5">&laquo;extend&raquo;</text>
+<ellipse class="ell" cx="250" cy="70" rx="66" ry="22"/>
+<text x="250" y="74" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Search listings</tspan></text>
+<ellipse class="ell" cx="250" cy="150" rx="62" ry="22"/>
+<text x="250" y="154" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">View property</tspan></text>
+<ellipse class="ell" cx="465" cy="95" rx="58" ry="22"/>
+<text x="465" y="99" text-anchor="middle" font-size="12" font-weight="600"><tspan x="465" dy="0">Verify permit</tspan></text>
+<ellipse class="ell" cx="465" cy="175" rx="58" ry="22"/>
+<text x="465" y="179" text-anchor="middle" font-size="12" font-weight="600"><tspan x="465" dy="0">Share listing</tspan></text>
+<ellipse class="ell" cx="250" cy="240" rx="64" ry="22"/>
+<text x="250" y="244" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Contact agent</tspan></text>
+<ellipse class="ell" cx="465" cy="255" rx="60" ry="22"/>
+<text x="465" y="259" text-anchor="middle" font-size="12" font-weight="600"><tspan x="465" dy="0">Book viewing</tspan></text>
+<ellipse class="ell" cx="250" cy="315" rx="64" ry="22"/>
+<text x="250" y="319" text-anchor="middle" font-size="12" font-weight="600"><tspan x="250" dy="0">Update listing</tspan></text>
+<g class="ln" transform="translate(60 128)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="60" y="182" text-anchor="middle" font-size="12" font-weight="600">Visitor</text>
+<g class="ln" transform="translate(640 128)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="640" y="182" text-anchor="middle" font-size="12" font-weight="600">Agent</text>
+<g class="ln" transform="translate(640 278)"><circle cx="0" cy="0" r="7"/><path d="M0 7v18M-11 13h22M0 25l-9 14M0 25l9 14"/></g>
+<text x="640" y="332" text-anchor="middle" font-size="12" font-weight="600">Marketing</text>
+</svg>
+      <figcaption class="small muted" style="margin-top:8px">Verifying the permit and sharing are optional extensions of viewing a property. Booking a viewing extends contacting the agent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="p7-current">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">journey &middot; current</span>
+      <h2>David&rsquo;s journey today</h2>
+      <p class="lede">The live site, as David would meet it. Every dip lines up with something the analytics already show, and he leaves for a portal at the moment he&rsquo;s ready to talk to an agent.</p>
+    </div>
+    <div class="grid g3 reveal" style="margin-bottom:14px">
+      <div class="card"><span class="small muted">Persona</span><p style="margin:4px 0 0"><b>David, 44</b>, remote investor in Texas. Experienced investor, new to Dubai.</p></div>
+      <div class="card"><span class="small muted">Scenario</span><p style="margin:4px 0 0">Check a Dubai Marina flat from an Instagram post, late at night.</p></div>
+      <div class="card"><span class="small muted">Goals and expectations</span><p style="margin:4px 0 0">Know it&rsquo;s real, know the full cost, reach one agent who replies.</p></div>
+    </div>
+    <div class="reveal"><div class="jwrap" role="region" aria-label="David&rsquo;s current journey" tabindex="0"><div class="jmap" style="--n:8">
+<div class="lab">Phase</div>
+<div class="ph" style="grid-column:span 2;background:#c9b6f2">Discover</div>
+<div class="ph" style="grid-column:span 2;background:#b7d8f5">Search</div>
+<div class="ph" style="grid-column:span 2;background:#fbc59c">Judge</div>
+<div class="ph" style="grid-column:span 2;background:#bfe8c9">Contact</div>
+<div class="lab">Actions</div>
+<div class="cell">Sees an Instagram post about a Marina 1-bed, at 11 pm in Texas</div>
+<div class="cell">Taps the link and lands on the home page, not the flat</div>
+<div class="cell">Searches Dubai Marina, 1 bed, to buy</div>
+<div class="cell">Scans results; no permit or date shown</div>
+<div class="cell">Opens the flat; photos open on a separate gallery page</div>
+<div class="cell">Price only in AED; works out dollars and fees himself</div>
+<div class="cell">Taps Enquire; it opens his email app</div>
+<div class="cell">Closes it; finds the flat on Bayut and messages three agents</div>
+<div class="lab">Thoughts</div>
+<div class="cell">&ldquo;Good yield, if it&rsquo;s real.&rdquo;</div>
+<div class="cell">&ldquo;Where&rsquo;s the flat I just saw?&rdquo;</div>
+<div class="cell">&ldquo;OK, the search is familiar.&rdquo;</div>
+<div class="cell">&ldquo;Is this still available?&rdquo;</div>
+<div class="cell">&ldquo;I&rsquo;ve lost my place.&rdquo;</div>
+<div class="cell">&ldquo;What will this really cost me?&rdquo;</div>
+<div class="cell">&ldquo;I&rsquo;m not emailing at midnight.&rdquo;</div>
+<div class="cell">&ldquo;Someone else will answer.&rdquo;</div>
+<div class="lab">Device</div>
+<div class="cell">Phone</div>
+<div class="cell">Phone</div>
+<div class="cell">Phone</div>
+<div class="cell">Phone</div>
+<div class="cell">Phone</div>
+<div class="cell">Phone and calculator</div>
+<div class="cell">Phone</div>
+<div class="cell">Laptop, Bayut</div>
+<div class="lab">Emotion</div>
+<div class="emo" style="grid-column:span 8"><svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="50" x2="800" y2="50" class="mid"/><polyline points="50,30 150,70 250,46 350,58 450,70 550,70 650,90 750,84"/></svg><span class="d g" style="left:6.250%;top:30%">&#9786;</span><span class="d r" style="left:18.750%;top:70%">&#9785;</span><span class="d a" style="left:31.250%;top:46%">&ndash;</span><span class="d r" style="left:43.750%;top:58%">&#9785;</span><span class="d r" style="left:56.250%;top:70%">&#9785;</span><span class="d r" style="left:68.750%;top:70%">&#9785;</span><span class="d r" style="left:81.250%;top:90%">&#9785;</span><span class="d r" style="left:93.750%;top:84%">&#9785;</span></div>
+<div class="lab">Evidence</div>
+<div class="cell pr" style="grid-column:span 2"><span class="tag v">V</span> Instagram 71% single-page visits</div>
+<div class="cell pr" style="grid-column:span 2"><span class="tag a">A</span> no permit or date in results today</div>
+<div class="cell pr" style="grid-column:span 2"><span class="tag o">O</span> separate gallery page, 43 views</div>
+<div class="cell pr" style="grid-column:span 2"><span class="tag v">V</span> 0 form sends, 5 call or WhatsApp taps in 90 days</div>
+<div class="lab">Opportunities</div>
+<div class="cell pr" style="grid-column:span 2">Post links open the exact property (US-13)</div>
+<div class="cell pr" style="grid-column:span 2">Permit QR and &ldquo;Updated on&rdquo; in results and on the page (US-04)</div>
+<div class="cell pr" style="grid-column:span 2">Gallery on the page (US-05); price in his currency with fees (US-06)</div>
+<div class="cell pr" style="grid-column:span 2">One-tap WhatsApp to the named agent (US-07)</div>
+<div class="lab">Owner</div>
+<div class="cell pr" style="grid-column:span 2">Marketing team</div>
+<div class="cell pr" style="grid-column:span 2">Agents (CMS data) and design</div>
+<div class="cell pr" style="grid-column:span 2">Design and development</div>
+<div class="cell pr" style="grid-column:span 2">Agents (reply times) and development</div>
+</div></div></div>
+    <div class="emo-key reveal"><span><i style="background:#1f7a4a"></i>positive</span><span><i style="background:#b5871d"></i>neutral</span><span><i style="background:#c0392b"></i>negative</span><span>Scroll sideways on a phone.</span></div>
+  </div>
+</section>
+
+<section id="p7-future">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">journey &middot; future</span>
+      <h2>David&rsquo;s journey with the backlog built</h2>
+      <p class="lede">The same scenario with the phase 6 stories in place. The line stays high until step 7. Waiting overnight for Dubai to wake up is the one dip left. The page can set expectations by showing the reply time (part of US-07), but only the agents can shorten the wait.</p>
+    </div>
+    <div class="reveal"><div class="jwrap" role="region" aria-label="David&rsquo;s future journey" tabindex="0"><div class="jmap" style="--n:8">
+<div class="lab">Phase</div>
+<div class="ph" style="grid-column:span 1;background:#c9b6f2">Discover</div>
+<div class="ph" style="grid-column:span 2;background:#f6b8d1">Trust</div>
+<div class="ph" style="grid-column:span 2;background:#fbc59c">Judge</div>
+<div class="ph" style="grid-column:span 3;background:#bfe8c9">Contact</div>
+<div class="lab">Actions</div>
+<div class="cell">Taps the Instagram post; the flat itself opens</div>
+<div class="cell">Sees the permit QR and &ldquo;Updated 2 days ago&rdquo;</div>
+<div class="cell">Scans the QR; the DLD record matches</div>
+<div class="cell">Swipes photos, floor plan and video on the page</div>
+<div class="cell">Sees the price in dollars, with service charge and fees</div>
+<div class="cell">Taps WhatsApp; the message already names the listing</div>
+<div class="cell">Waits overnight for Dubai to wake up</div>
+<div class="cell">Agent replies with a video viewing slot; he books it</div>
+<div class="lab">Thoughts</div>
+<div class="cell">&ldquo;That&rsquo;s the one.&rdquo;</div>
+<div class="cell">&ldquo;Recent. Good sign.&rdquo;</div>
+<div class="cell">&ldquo;It&rsquo;s real.&rdquo;</div>
+<div class="cell">&ldquo;I can picture it.&rdquo;</div>
+<div class="cell">&ldquo;Now I can run the numbers.&rdquo;</div>
+<div class="cell">&ldquo;Easy.&rdquo;</div>
+<div class="cell">&ldquo;Will they reply?&rdquo;</div>
+<div class="cell">&ldquo;One agent, sorted.&rdquo;</div>
+<div class="lab">Story</div>
+<div class="cell">US-13</div>
+<div class="cell">US-04</div>
+<div class="cell">US-04</div>
+<div class="cell">US-05</div>
+<div class="cell">US-06</div>
+<div class="cell">US-07</div>
+<div class="cell">US-07 (reply time)</div>
+<div class="cell">US-08</div>
+<div class="lab">Emotion</div>
+<div class="emo" style="grid-column:span 8"><svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="50" x2="800" y2="50" class="mid"/><polyline points="50,30 150,30 250,10 350,26 450,30 550,26 650,54 750,10"/></svg><span class="d g" style="left:6.250%;top:30%">&#9786;</span><span class="d g" style="left:18.750%;top:30%">&#9786;</span><span class="d g" style="left:31.250%;top:10%">&#9786;</span><span class="d g" style="left:43.750%;top:26%">&#9786;</span><span class="d g" style="left:56.250%;top:30%">&#9786;</span><span class="d g" style="left:68.750%;top:26%">&#9786;</span><span class="d a" style="left:81.250%;top:54%">&ndash;</span><span class="d g" style="left:93.750%;top:10%">&#9786;</span></div>
+<div class="lab">Opportunities</div>
+<div class="cell pr" style="grid-column:span 1">Measure: Instagram single-page share below 60%</div>
+<div class="cell pr" style="grid-column:span 2">Test: 4 of 5 rate &ldquo;I trust this listing&rdquo; 4 or more</div>
+<div class="cell pr" style="grid-column:span 2">Test: currency matters in survey Q5 and interviews</div>
+<div class="cell pr" style="grid-column:span 3">Show expected reply time; agents agree a reply target for overseas leads</div>
+<div class="lab">Owner</div>
+<div class="cell pr" style="grid-column:span 1">Marketing</div>
+<div class="cell pr" style="grid-column:span 2">Agents and design</div>
+<div class="cell pr" style="grid-column:span 2">Design and development</div>
+<div class="cell pr" style="grid-column:span 3">Agents and Wealth House leadership</div>
+</div></div></div>
+    <div class="grid g2" style="margin-top:22px;align-items:start">
+      <div class="callout reveal"><b>What the two maps show.</b> Today David&rsquo;s mood drops at the wrong landing page, the separate gallery, the price in AED, and the email form. Sprint 1 fixes three of those; the currency story (US-06) follows its spike. The one dip left in the future journey is about the service, not the screen: how fast agents reply to overseas leads.</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>New for the backlog.</b> A service target for how fast agents reply to overseas enquiries, owned by Wealth House leadership, with the reply time on the property page kept to match it. Check both in the staff session.</div>
+    </div>
+    <p class="small reveal" style="margin-top:18px"><b>Next:</b> use the four scenarios as the usability test tasks. Replace the hypothesised thoughts and emotions with real quotes from the interviews and tests, then draw journeys for Sara and the family. Take the journeys into information architecture and wireframes.</p>
+  </div>
+</section>
+
 <!-- ================= NEXT ================= -->
 <section id="next">
   <div class="wrap">
@@ -1734,7 +2059,7 @@
           <li>Confirm who the users are with Wealth House leadership and agents</li>
           <li>Run the <a href="#p3-methods">phase 3 plan</a>: survey, 6 to 9 interviews, contextual inquiry, a staff session and a card sort</li>
           <li>Review 3 months of enquiries by channel</li>
-          <li>Turn findings into validated personas, an empathy map and a journey map</li>
+          <li>Turn findings into validated personas, an empathy map, and journey maps with real quotes</li>
           <li>Estimate the user stories with a developer and plan sprint 1</li>
           <li>Prototype the listing card and details page, then test with 5 users</li>
         </ol>
