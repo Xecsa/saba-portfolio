@@ -173,6 +173,54 @@
   .env4 b { background: var(--c); color: #fff; padding: 8px 14px; }
   .env4 span { padding: 10px 14px 4px; font-size: 14px; }
   .env4 i { padding: 0 14px 12px; font-family: var(--hand); font-style: normal; font-size: 19px; color: var(--accent); }
+  .focus3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .focus3 .card svg { width: 100%; height: 110px; display: block; margin-bottom: 8px; }
+  .focus3 .eg { font-family: var(--hand); font-size: 19px; color: var(--accent); margin: 8px 0 0; line-height: 1.2; }
+  .hta-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .hta-steps li { border-radius: 14px; padding: 12px 16px; color: #1f1b16; font-weight: 600; font-size: 15px; }
+  .hta-steps li span { display: block; font-weight: 400; font-size: 13px; color: #3b342b; }
+  .hta-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.75; background: #1f1b16; color: #f3eee6; border-radius: 18px; padding: 18px 20px; margin: 0; overflow-x: auto; }
+  .hta-text .l1 { padding-left: 2.2em; display: block; }
+  .hta-text .l2 { padding-left: 4.4em; display: block; color: #c9c0b2; }
+  .hta-text b { color: #f8de7e; font-weight: 600; }
+  .plan-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .plan-chips span { border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: #1f1b16; }
+  .tree-wrap { overflow-x: auto; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px; }
+  .tree-wrap svg { min-width: 680px; width: 100%; height: auto; display: block; }
+  .plans { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .plans li { background: var(--card); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .plans b { color: var(--accent); }
+  .wh-hta { display: grid; gap: 10px; }
+  .wh-hta .t0 { background: #1f1b16; color: #f3eee6; border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+  .wh-hta .row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .wh-hta .t1 { border-radius: 14px; padding: 12px 14px; color: #1f1b16; font-size: 13px; }
+  .wh-hta .t1 b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .wh-hta .t1 ol { margin: 0; padding-left: 18px; }
+  .wh-hta .t1 .pl { display: block; margin-top: 6px; font-family: var(--hand); font-size: 17px; line-height: 1.15; }
+  .g3cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .g3cols .card h4 { margin-top: 0; }
+  .g3cols ul { padding-left: 18px; margin: 0; font-size: 14px; }
+  .g3cols li { margin-bottom: 4px; }
+  .overlap td.c, .overlap th.c { text-align: center; }
+  .ov { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); color: var(--ink); }
+  .kit { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); counter-reset: k; }
+  .kit a { counter-increment: k; display: block; text-decoration: none; color: #1f1b16; border-radius: 18px; padding: 16px 16px 16px 16px; position: relative; box-shadow: var(--shadow); transition: transform .2s ease; }
+  .kit a:hover { transform: translateY(-4px); }
+  .kit a::before { content: "step " counter(k); display: block; font-family: var(--hand); font-size: 20px; color: #4a433a; }
+  .kit b { display: block; font-family: var(--serif); font-size: 18px; margin: 2px 0 6px; }
+  .kit span { display: block; font-size: 13px; color: #3b342b; }
+  .kit .dl { margin-top: 10px; font-weight: 700; font-size: 12px; letter-spacing: .04em; }
+  .derive { display: grid; gap: 12px; grid-template-columns: 1fr auto 1fr auto 1.2fr; align-items: center; }
+  .derive .box { border-radius: 18px; padding: 16px; color: #1f1b16; text-align: center; font-weight: 600; }
+  .derive .box span { display: block; font-weight: 400; font-size: 13px; color: #3b342b; margin-top: 4px; }
+  .derive .op { font-family: var(--hand); font-size: 34px; color: var(--accent); text-align: center; }
+  @media (max-width: 720px) { .derive { grid-template-columns: 1fr; } .derive .op { transform: rotate(90deg); } }
+  .reqcards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+  .rq { background: var(--card); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); border-top: 6px solid var(--c, #6a4cd6); }
+  .rq .id { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .rq p { margin: 6px 0 0; font-size: 14px; }
+  .rq .lbl { font-weight: 700; }
+  .rq .tr { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); }
 </style>
 </head>
 <body>
@@ -210,6 +258,10 @@
     <a href="#heuristics">10 heuristics</a>
     <a href="#data-gathering">Data gathering</a>
     <a href="#requirements">Requirements</a>
+    <a href="#task-analysis">Task analysis</a>
+    <a href="#guidelines">Guidelines</a>
+    <a href="#testing-kit">Testing kit</a>
+    <a href="#req-spec">Specification</a>
   </nav>
 </div>
 
@@ -233,6 +285,9 @@
       <a href="#usability" class="note peach tape" style="--r:-2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b3f22">chapter 4 &middot; phase 2</span><h3 style="margin:4px 0 0">Usability</h3></a>
       <a href="#data-gathering" class="note sky tape" style="--r:2deg;text-decoration:none"><span class="small" style="color:#22425f">chapter 5 &middot; phase 3</span><h3 style="margin:4px 0 0">Data gathering</h3></a>
       <a href="#requirements" class="note pink tape" style="--r:-1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b2f47">chapter 6 &middot; phase 3</span><h3 style="margin:4px 0 0">Requirements</h3></a>
+      <a href="#task-analysis" class="note lilac tape" style="--r:-2deg;text-decoration:none"><span class="small" style="color:#4b3f6b">chapter 7 &middot; phase 4</span><h3 style="margin:4px 0 0">Task analysis</h3></a>
+      <a href="#guidelines" class="note peach tape" style="--r:1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b3f22">chapter 8 &middot; phase 4</span><h3 style="margin:4px 0 0">Guidelines revisited</h3></a>
+      <a href="#req-spec" class="note mint tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 9 &middot; phase 4</span><h3 style="margin:4px 0 0">Requirement specification</h3></a>
     </div>
   </div>
 </section>
@@ -1409,11 +1464,290 @@
   </div>
 </section>
 
+
+<!-- =================================================================== -->
+<!-- CHAPTER 7: TASK ANALYSIS (PHASE 4) -->
+<!-- =================================================================== -->
+<div class="chapter" id="task-analysis">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lilac)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 7 &middot; Phase 4: task analysis &amp; requirements specification</span>
+      <h2>Task analysis</h2>
+      <p>A source for the requirements specification: break what people are trying to do into goals, tasks and actions, so we know exactly what the design has to support.</p>
+      <span class="big" aria-hidden="true">0.1</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="what-is-ta" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">What is task analysis?</h3><span class="k">method and notation</span></div>
+    <p class="reveal" style="max-width:70ch">A means of <b>analysing and describing the jobs people do</b>. It is both a method, a way of studying the work, and a notation, a way of writing it down. It focuses on three things:</p>
+    <div class="focus3">
+      <div class="card reveal">
+        <svg viewBox="0 0 220 110" aria-hidden="true">
+          <path d="M30 92h150" stroke="#cfc6b8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="44" cy="46" r="10" fill="none" stroke="#1f1b16" stroke-width="3"/><path d="M44 56v20m0 0-10 16m10-16 10 16M30 64h28" fill="none" stroke="#1f1b16" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 70h70" stroke="#6a4cd6" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/><path d="m134 63 9 7-9 7" fill="none" stroke="#6a4cd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M170 92V24" stroke="#1f1b16" stroke-width="3" stroke-linecap="round"/><path d="M170 24h34l-8 10 8 10h-34z" fill="#f8de7e" stroke="#1f1b16" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <h4 style="margin:0">People&rsquo;s goals and the actions they carry out</h4>
+        <p class="small" style="margin:6px 0 0">What they want to achieve, and each step they take to get there.</p>
+        <p class="eg">Goal: rent a 2-bed near work. Actions: filter, open, compare, message.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 220 110" aria-hidden="true">
+          <circle cx="110" cy="56" r="34" fill="#c9b6f2"/><path d="M92 52c0-12 8-18 18-18s18 6 18 18c0 8-6 12-8 16v6h-20v-6c-2-4-8-8-8-16z" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5" stroke-linejoin="round"/><path d="M102 80h16" stroke="#1f1b16" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="34" y="34" font-family="Caveat, cursive" font-size="18" fill="#1f1b16">AED</text><text x="160" y="34" font-family="Caveat, cursive" font-size="18" fill="#1f1b16">sq ft</text><text x="26" y="96" font-family="Caveat, cursive" font-size="18" fill="#1f1b16">off-plan</text><text x="150" y="96" font-family="Caveat, cursive" font-size="18" fill="#1f1b16">cheques</text>
+        </svg>
+        <h4 style="margin:0">The things people know</h4>
+        <p class="small" style="margin:6px 0 0">Knowledge they bring, or need, to do the task.</p>
+        <p class="eg">What &ldquo;off-plan&rdquo;, &ldquo;service charge&rdquo; and &ldquo;4 cheques&rdquo; mean.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 220 110" aria-hidden="true">
+          <rect x="22" y="18" width="62" height="78" rx="10" fill="#fffdf8" stroke="#1f1b16" stroke-width="2.5"/><rect x="30" y="28" width="46" height="30" rx="4" fill="#b7d8f5"/><rect x="30" y="64" width="34" height="6" rx="3" fill="#1f1b16"/><rect x="30" y="76" width="24" height="6" rx="3" fill="#cfc6b8"/>
+          <rect x="98" y="34" width="54" height="40" rx="6" fill="#bfe8c9" stroke="#1f1b16" stroke-width="2.5"/><path d="M110 64l10-12 8 8 6-6 8 10" fill="none" stroke="#1f1b16" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="164" y="28" width="38" height="60" rx="8" fill="#f8de7e" stroke="#1f1b16" stroke-width="2.5"/><rect x="171" y="36" width="24" height="10" rx="3" fill="#fffdf8"/><path d="M174 58h18M174 66h18M174 74h12" stroke="#1f1b16" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h4 style="margin:0">The things they act on</h4>
+        <p class="small" style="margin:6px 0 0">The objects and tools involved in the task.</p>
+        <p class="eg">Listing cards, photo gallery, floor plan, map, WhatsApp button.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="hta">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Hierarchical Task Analysis (HTA)</h3><span class="k">one of the most common forms</span></div>
+      <p style="margin-top:0">HTA involves:</p>
+      <ol class="hta-steps">
+        <li style="background:#f8de7e">Identifying goals the user wants to achieve<span>the top of the tree, numbered 0</span></li>
+        <li style="background:#b7d8f5;margin-left:14px">Decomposing goals into tasks<span>1, 2, 3&hellip;</span></li>
+        <li style="background:#c9b6f2;margin-left:28px">Further decomposing into subtasks<span>1.1, 1.2, 4.1&hellip;</span></li>
+        <li style="background:#bfe8c9;margin-left:42px">Repeat; stop at the level of actions<span>when the next step is a single press, look or tap</span></li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Example: withdrawing cash from an ATM</h3>
+      <p class="small muted" style="margin-top:0">Withdrawing cash needs tasks from the user. What are those tasks? Written as text, an HTA is an indented, numbered list:</p>
+<pre class="hta-text" aria-label="HTA in text form for withdrawing cash"><b>0 Withdraw cash</b>
+<span class="l1">1 Check machine will work</span><span class="l2">1.1 Look at status indicator</span><span class="l2">1.2 Look for card logo</span><span class="l1">2 Insert card</span><span class="l1">3 Enter PIN number</span><span class="l1">4 Initiate withdrawal transaction</span><span class="l2">4.1 Select withdraw cash</span><span class="l2">4.2 Enter amount</span><span class="l1">5 Complete transaction</span><span class="l2">5.1 Take card</span><span class="l2">5.2 Take cash</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="hta-plans">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Adding plans</h3><span class="k">the order, the ifs and the repeats</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <p style="margin-top:0">The hierarchy, as a diagram or as text, shows <b>which subtasks are part of a task</b>. It does <b>not</b> say how the subtasks are carried out. Plans describe that:</p>
+        <div class="plan-chips"><span style="background:#f8de7e">order of subtasks</span><span style="background:#b7d8f5">conditional or optional subtasks</span><span style="background:#f6b8d1">repetition</span><span style="background:#bfe8c9">waiting, any order, etc.</span></div>
+        <p class="small" style="margin:14px 0 0">You need a plan for each task you break down.</p>
+      </div>
+      <ul class="plans reveal">
+        <li><b>Plan 0:</b> do 1; if possible do 2; repeat 3 until PIN correctly entered; do 4; do 5.</li>
+        <li><b>Plan 1:</b> do 1.1, 1.2 in any order.</li>
+        <li><b>Plan 4:</b> do 4.1; do 4.2.</li>
+        <li><b>Plan 5:</b> wait until card available; do 5.1; wait until cash available; do 5.2.</li>
+      </ul>
+    </div>
+    <div class="tree-wrap reveal" style="margin-top:22px">
+      <svg viewBox="0 0 1000 270" role="img" aria-label="HTA tree for withdrawing cash: 0 Withdraw cash, with tasks 1 to 5 and subtasks 1.1, 1.2, 4.1, 4.2, 5.1 and 5.2">
+        <g fill="none" stroke="#7a7166" stroke-width="2">
+          <path d="M500 58v24M140 82h732M140 82v26M300 82v26M460 82v26M622 82v26M872 82v26"/>
+          <path d="M140 156v24M75 180h130M75 180v26M205 180v26"/>
+          <path d="M622 156v24M560 180h125M560 180v26M685 180v26"/>
+          <path d="M872 156v24M810 180h125M810 180v26M935 180v26"/>
+        </g>
+        <g font-family="Inter, sans-serif" font-size="13" fill="#1f1b16" text-anchor="middle">
+          <rect x="430" y="10" width="140" height="48" rx="10" fill="#1f1b16"/><text x="500" y="39" fill="#f3eee6" font-weight="700">0 Withdraw cash</text>
+          <rect x="75" y="108" width="130" height="48" rx="10" fill="#f8de7e"/><text x="140" y="128">1 Check machine</text><text x="140" y="145">will work</text>
+          <rect x="235" y="108" width="130" height="48" rx="10" fill="#f8de7e"/><text x="300" y="137">2 Insert card</text>
+          <rect x="395" y="108" width="130" height="48" rx="10" fill="#f8de7e"/><text x="460" y="128">3 Enter PIN</text><text x="460" y="145">number</text>
+          <rect x="557" y="108" width="130" height="48" rx="10" fill="#f8de7e"/><text x="622" y="128">4 Initiate</text><text x="622" y="145">withdrawal</text>
+          <rect x="807" y="108" width="130" height="48" rx="10" fill="#f8de7e"/><text x="872" y="128">5 Complete</text><text x="872" y="145">transaction</text>
+          <rect x="17" y="206" width="116" height="48" rx="10" fill="#b7d8f5"/><text x="75" y="226">1.1 Look at</text><text x="75" y="243">status indicator</text>
+          <rect x="147" y="206" width="116" height="48" rx="10" fill="#b7d8f5"/><text x="205" y="226">1.2 Look for</text><text x="205" y="243">card logo</text>
+          <rect x="502" y="206" width="116" height="48" rx="10" fill="#c9b6f2"/><text x="560" y="226">4.1 Select</text><text x="560" y="243">withdraw cash</text>
+          <rect x="627" y="206" width="116" height="48" rx="10" fill="#c9b6f2"/><text x="685" y="235">4.2 Enter amount</text>
+          <rect x="752" y="206" width="116" height="48" rx="10" fill="#bfe8c9"/><text x="810" y="235">5.1 Take card</text>
+          <rect x="877" y="206" width="116" height="48" rx="10" fill="#bfe8c9"/><text x="935" y="235">5.2 Take cash</text>
+        </g>
+      </svg>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">Redrawn from the lecture diagram. On a phone, scroll the tree sideways.</p>
+  </div>
+</section>
+
+<section class="topic" id="hta-wealth-house">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Applied: an HTA for Wealth House</h3><span class="k">find a home, then ask about it</span></div>
+    <div class="wh-hta reveal">
+      <div class="t0">0 Find a suitable home and contact the agent<span class="small" style="display:block;font-weight:400;opacity:.85;margin-top:4px">Plan 0: do 1; do 2; repeat 3 for each candidate until one fits; do 4. If nothing fits, go back to 1.</span></div>
+      <div class="row">
+        <div class="t1" style="background:#f8de7e"><b>1 Start a search</b><ol style="list-style:none;padding:0"><li>1.1 Choose buy or rent</li><li>1.2 Pick an area</li><li>1.3 Set budget and bedrooms</li></ol><span class="pl">Plan 1: do 1.1; then 1.2 and 1.3 in any order.</span></div>
+        <div class="t1" style="background:#b7d8f5"><b>2 Scan results</b><ol style="list-style:none;padding:0"><li>2.1 Filter or sort</li><li>2.2 Check the map</li><li>2.3 Save candidates</li></ol><span class="pl">Plan 2: repeat 2.1 until results look right; 2.2 if location matters; 2.3 optional.</span></div>
+        <div class="t1" style="background:#c9b6f2"><b>3 Judge a property</b><ol style="list-style:none;padding:0"><li>3.1 View photos and floor plan</li><li>3.2 Check price, size, service charge</li><li>3.3 Check permit QR and updated date</li><li>3.4 Check location and commute</li></ol><span class="pl">Plan 3: any order; if a check fails, go back to 2.</span></div>
+        <div class="t1" style="background:#bfe8c9"><b>4 Contact the agent</b><ol style="list-style:none;padding:0"><li>4.1 Choose WhatsApp, call or enquiry</li><li>4.2 Share the listing reference</li><li>4.3 Book a viewing</li></ol><span class="pl">Plan 4: do 4.1; do 4.2; if wanted, do 4.3.</span></div>
+      </div>
+    </div>
+    <p class="small reveal" style="margin-top:12px">Today the live site breaks this flow at step 3 (the gallery opens on a separate page) and step 4 (the form opens an email app). See the <a href="real-estate-research.html#analytics">analytics</a>. A draft built from desk research <span class="tag a">A</span>, to be checked in the phase 3 interviews.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 8: USABILITY GUIDELINES REVISITED (PHASE 4) -->
+<!-- =================================================================== -->
+<div class="chapter" id="guidelines">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--peach)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 8 &middot; Phase 4: task analysis &amp; requirements specification</span>
+      <h2>Usability guidelines, revisited</h2>
+      <p>Principles and heuristics for usability testing and design guidelines. They first appeared in <a href="#usability" style="color:inherit">chapter 4</a>; here they come back as a source of requirements.</p>
+      <span class="big" aria-hidden="true">&#10003;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="known-guidelines" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Well-known usability guidelines and heuristics</h3><span class="k">there is overlap between these lists!</span></div>
+    <div class="g3cols">
+      <div class="card reveal" style="border-top:6px solid #f2876b">
+        <h4>Shneiderman&rsquo;s 8 golden rules</h4>
+        <ul><li>Strive for consistency</li><li>Enable frequent users to use shortcuts</li><li>Offer informative feedback</li><li>Design dialogs to yield closure</li><li>Offer error prevention and simple error handling</li><li>Permit easy reversal of actions</li><li>Support internal locus of control</li><li>Reduce short-term memory load</li></ul>
+      </div>
+      <div class="card reveal" style="border-top:6px solid #6a4cd6">
+        <h4>Alan Dix&rsquo;s 6 principles</h4>
+        <ul><li>Learnability</li><li>Flexibility</li><li>Predictability</li><li>Consistency</li><li>Recoverability</li><li>Responsiveness</li></ul>
+      </div>
+      <div class="card reveal" style="border-top:6px solid #3a9a5b">
+        <h4>Norman&rsquo;s principles</h4>
+        <ul><li>Consistency</li><li>Affordances</li><li>Feedback</li><li>Visibility</li><li>Constraints</li><li>Mappings</li></ul>
+      </div>
+    </div>
+    <p class="small reveal" style="margin:14px 0 0">And <a href="#heuristics">Nielsen&rsquo;s 10 heuristics</a>, covered in chapter 4 with a Wealth House example for each.</p>
+
+    <h4 class="reveal" style="margin:30px 0 10px">Where the lists overlap</h4>
+    <div class="table-wrap reveal">
+      <table class="overlap" style="min-width:760px">
+        <thead><tr><th>Idea</th><th>Nielsen</th><th>Shneiderman</th><th>Dix</th><th>Norman</th></tr></thead>
+        <tbody>
+          <tr><td><b>Be consistent</b></td><td>Consistency and standards</td><td>Strive for consistency</td><td>Consistency</td><td>Consistency</td></tr>
+          <tr><td><b>Show what&rsquo;s happening</b></td><td>Visibility of system status</td><td>Informative feedback; dialogs that yield closure</td><td>Responsiveness</td><td>Feedback</td></tr>
+          <tr><td><b>Don&rsquo;t rely on memory</b></td><td>Recognition rather than recall</td><td>Reduce short-term memory load</td><td>Predictability</td><td>Visibility</td></tr>
+          <tr><td><b>Prevent and fix errors</b></td><td>Error prevention; help users recover</td><td>Error prevention and simple handling</td><td>Recoverability</td><td>Constraints</td></tr>
+          <tr><td><b>Keep users in control</b></td><td>User control and freedom</td><td>Easy reversal; internal locus of control</td><td>Recoverability</td><td><span class="ov">&ndash;</span></td></tr>
+          <tr><td><b>Fit novices and experts</b></td><td>Flexibility and efficiency of use</td><td>Shortcuts for frequent users</td><td>Flexibility</td><td><span class="ov">&ndash;</span></td></tr>
+          <tr><td><b>Fit the real world</b></td><td>Match between system and real world</td><td><span class="ov">&ndash;</span></td><td>Learnability</td><td>Mappings; affordances</td></tr>
+          <tr><td><b>Keep it simple, help when needed</b></td><td>Aesthetic and minimalist design; help and documentation</td><td><span class="ov">&ndash;</span></td><td><span class="ov">&ndash;</span></td><td><span class="ov">&ndash;</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">The grouping is my own reading of the lists <span class="tag r">R</span>. Consistency, feedback and error handling appear in every list, so they make good first checks in any test.</p>
+  </div>
+</section>
+
+<section class="topic" id="testing-kit">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Usability testing kit</h3><span class="k">ethics paperwork, before anyone sits down</span></div>
+    <p class="reveal" style="max-width:72ch;margin-top:0">Testing with people means collecting their data, so ethics comes first. These are the Middlesex University Dubai templates, rewritten for a Wealth House usability study. Names and contact details are left as placeholders to fill in. Use them in this order:</p>
+    <div class="kit reveal">
+      <a href="research/usability-testing-kit/Research-Ethics-Screening-Form.docx" style="background:var(--yellow)" download><b>Ethics screening form</b><span>Self-check: does the study need ethical review? Testing with people always does.</span><span class="dl">DOWNLOAD .DOCX</span></a>
+      <a href="research/usability-testing-kit/Application-for-Ethical-Approval-Wealth-House-DRAFT.docx" style="background:var(--sky)" download><b>Application for ethical approval</b><span>Draft filled in with the study&rsquo;s aims, questions, methods and data plan. Check every Yes/No box before submitting.</span><span class="dl">DOWNLOAD .DOCX</span></a>
+      <a href="research/usability-testing-kit/Participant-Information-Sheet-Wealth-House.docx" style="background:var(--lilac)" download><b>Participant information sheet</b><span>What the study is, what participants will do, and how their data is handled.</span><span class="dl">DOWNLOAD .DOCX</span></a>
+      <a href="research/usability-testing-kit/Consent-Form-Wealth-House.docx" style="background:var(--mint)" download><b>Consent form</b><span>Signed before the session, with a separate box for screen and voice recording.</span><span class="dl">DOWNLOAD .DOCX</span></a>
+      <a href="research/usability-testing-kit/Debriefing-Sheet-Wealth-House.docx" style="background:var(--pink)" download><b>Debriefing sheet</b><span>Given after the session: what we were testing, how to withdraw, who to contact.</span><span class="dl">DOWNLOAD .DOCX</span></a>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">No data is collected until the study is approved. The session itself follows the <a href="real-estate-research.html#p3-instruments">phase 3 guide</a> and the <a href="#measuring">measures in chapter 4</a>.</p>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 9: REQUIREMENT SPECIFICATION (PHASE 4) -->
+<!-- =================================================================== -->
+<div class="chapter" id="req-spec">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--mint)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 9 &middot; Phase 4: task analysis &amp; requirements specification</span>
+      <h2>Requirement specification</h2>
+      <p>Deriving requirements from the HTA and the usability guidelines. Each requirement has a description and a justification that says where it came from.</p>
+      <span class="big" aria-hidden="true">FR</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="deriving" style="padding-top:24px">
+  <div class="wrap">
+    <div class="derive reveal" role="img" aria-label="HTA plus usability guidelines produce the requirement specification">
+      <div class="box" style="background:var(--lilac)">HTA<span>what people do, step by step</span></div>
+      <div class="op">+</div>
+      <div class="box" style="background:var(--peach)">Usability guidelines<span>how it should feel to do it</span></div>
+      <div class="op">=</div>
+      <div class="box" style="background:var(--mint)">Requirement specification<span>description + justification for each requirement</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="spec-functional">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Functional requirements</h3><span class="k">the ATM example</span></div>
+    <div class="reqcards">
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 1</span><p><span class="lbl">Description:</span> The user should be able to withdraw cash.</p><p><span class="lbl">Justification:</span> This is the main function of an ATM.</p><span class="tr">from HTA task 0</span></div>
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 2</span><p><span class="lbl">Description:</span> The ATM should indicate if it is fully working.</p><p><span class="lbl">Justification:</span> The user should know if the ATM is working or not.</p><span class="tr">from HTA 1.1</span></div>
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 3</span><p><span class="lbl">Description:</span> The ATM should indicate if all bank cards are accepted for cash withdrawal.</p><p><span class="lbl">Justification:</span> The user should know if their card is accepted by the ATM.</p><span class="tr">from HTA 1.2</span></div>
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 5</span><p><span class="lbl">Description:</span> The ATM should ask the user to enter their PIN number.</p><p><span class="lbl">Justification:</span> The ATM needs it to correctly identify the owner.</p><span class="tr">from HTA 3</span></div>
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 7</span><p><span class="lbl">Description:</span> The ATM should tell the user to take their cash.</p><p><span class="lbl">Justification:</span> The user should know the cash is ready to collect.</p><span class="tr">from HTA 5.2 &middot; feedback</span></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">The slide shows a selection (1, 2, 3, 5 and 7). The &ldquo;from HTA&rdquo; tags are mine, to show the trace.</p>
+  </div>
+</section>
+
+<section class="topic" id="spec-nonfunctional">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Non-functional requirements</h3><span class="k">data, user and environment</span></div>
+    <h4 class="reveal" style="margin:0 0 10px">Data requirements</h4>
+    <div class="reqcards">
+      <div class="rq reveal" style="--c:#6a8fd6"><span class="id">Data requirement 1</span><p><span class="lbl">Description:</span> The ATM should display information on the screen showing whether the machine works.</p><p><span class="lbl">Justification:</span> Required by functional requirement 2.</p></div>
+      <div class="rq reveal" style="--c:#6a8fd6"><span class="id">Data requirement 2</span><p><span class="lbl">Description:</span> The ATM should display information for the PIN entry.</p><p><span class="lbl">Justification:</span> Required by functional requirement 5.</p></div>
+      <div class="rq reveal" style="--c:#6a8fd6"><span class="id">Data requirement 3</span><p><span class="lbl">Description:</span> The user should be able to input their PIN number.</p><p><span class="lbl">Justification:</span> Required by functional requirement 5.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="rq reveal" style="--c:#3a9a5b"><span class="id">User requirement</span><p><span class="lbl">Description:</span> The system should be a &ldquo;walk up and use&rdquo; system, needing very little explicit training.</p><p><span class="lbl">Justification:</span> The intended users are a very broad sample of the population, who would not expect to be trained to use an ATM.</p></div>
+      <div class="rq reveal" style="--c:#b5651d"><span class="id">Environment requirement</span><p><span class="lbl">Description:</span> An outdoor ATM should work at any time of day and in any weather.</p><p><span class="lbl">Justification:</span> The main aim of an outdoor ATM is to provide service whenever it&rsquo;s needed.</p></div>
+    </div>
+    <p class="callout small reveal" style="margin-top:18px"><b>Notice the chain:</b> data requirements are justified by functional requirements, and functional requirements by the HTA. Every requirement can be traced back to something a person needs to do.</p>
+  </div>
+</section>
+
+<section class="topic" id="spec-wealth-house">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Applied: specifying Wealth House</h3><span class="k">same format, from the HTA above</span></div>
+    <div class="reqcards">
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 1</span><p><span class="lbl">Description:</span> The visitor should be able to contact the listing agent from the property page by WhatsApp, call or enquiry.</p><p><span class="lbl">Justification:</span> Contacting the agent is the goal of the whole task (HTA 0, task 4). Today, 0 forms were sent in 90 days.</p><span class="tr">HTA 4.1 &middot; closure</span></div>
+      <div class="rq reveal" style="--c:#f2876b"><span class="id">Functional requirement 2</span><p><span class="lbl">Description:</span> The property page should show the permit QR code and the date the listing was last updated.</p><p><span class="lbl">Justification:</span> Visitors check whether a listing is real before contacting anyone (HTA 3.3).</p><span class="tr">HTA 3.3 &middot; visibility</span></div>
+      <div class="rq reveal" style="--c:#6a8fd6"><span class="id">Data requirement 1</span><p><span class="lbl">Description:</span> Every enquiry should carry the listing reference automatically.</p><p><span class="lbl">Justification:</span> Required by functional requirement 1. Visitors shouldn&rsquo;t have to copy a reference (recognition rather than recall).</p><span class="tr">HTA 4.2 &middot; memory load</span></div>
+      <div class="rq reveal" style="--c:#3a9a5b"><span class="id">User requirement</span><p><span class="lbl">Description:</span> Walk up and use: search and enquire without an account or any instructions.</p><p><span class="lbl">Justification:</span> Visitors range from first-time buyers to experienced investors, and many arrive from Instagram or Facebook on a phone.</p></div>
+      <div class="rq reveal" style="--c:#b5651d"><span class="id">Environment requirement</span><p><span class="lbl">Description:</span> Pages should be readable on a phone outdoors and load fast on mobile data from abroad.</p><p><span class="lbl">Justification:</span> 56% of visits are on mobile, and 47% of visitors are outside the UAE.</p></div>
+    </div>
+    <p class="small reveal" style="margin-top:12px">The full list, with priorities and fit criteria, is <a href="real-estate-research.html#p3-requirements">Requirements v0.1</a> on the research page.</p>
+
+    <div class="callout reveal" style="margin-top:28px">
+      <b>Summary.</b> Task analysis describes the jobs people do as goals, tasks, subtasks and actions, with plans for order, choices and repeats. Usability guidelines say how doing those jobs should feel. Together they give a requirement specification in which every item has a description and a justification.
+    </div>
+    <p class="small muted" style="margin-top:14px">Course reference: CST3180 Week 4, Task Analysis &amp; Requirements Gathering. HTA notation after Annett and Duncan (1967). Ethics templates: Middlesex University Dubai.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 3</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 4</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>
