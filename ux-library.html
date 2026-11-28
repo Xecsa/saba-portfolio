@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saba's UX Library</title>
-<meta name="description" content="An illustrated library of UX fundamentals: what user experience is, a bad UX example, factors influencing UX, understanding use, user research methods and how to learn from users after launch.">
+<meta name="description" content="An illustrated library of UX fundamentals: what user experience is, a bad UX example, factors influencing UX, understanding use, user research methods, learning from users after launch, and usability.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -106,6 +106,7 @@
     <a href="#research">User Research</a>
     <a href="#triangulation">Triangulation</a>
     <a href="#after">After implementation</a>
+    <a href="#usability">Usability</a>
   </nav>
 </div>
 
@@ -125,7 +126,8 @@
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
       <a href="#ux" class="note yellow tape" style="--r:-3deg;text-decoration:none"><span class="small" style="color:#5b5347">chapter 1</span><h3 style="margin:4px 0 0">User Experience</h3></a>
       <a href="#research" class="note lilac tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 2</span><h3 style="margin:4px 0 0">User Research</h3></a>
-      <a href="#after" class="note mint tape" style="--r:1.5deg;text-decoration:none;grid-column:1/-1;justify-self:center;width:min(260px,100%)"><span class="small" style="color:#2f5a3a">chapter 3</span><h3 style="margin:4px 0 0">After implementation</h3></a>
+      <a href="#after" class="note mint tape" style="--r:1.5deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 3</span><h3 style="margin:4px 0 0">After implementation</h3></a>
+      <a href="#usability" class="note peach tape" style="--r:-2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b3f22">chapter 4 &middot; phase 2</span><h3 style="margin:4px 0 0">Usability</h3></a>
     </div>
   </div>
 </section>
@@ -500,6 +502,129 @@
 
     <div class="callout reveal" style="margin-top:30px">
       <b>Put them together.</b> Analytics shows <i>where</i> a problem is. Behaviour analytics and eye tracking show <i>what</i> happens there. Video and interviews explain <i>why</i>. That's triangulation again, after launch.
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 4: USABILITY (phase 2 of design research) -->
+<!-- =================================================================== -->
+<div class="chapter" id="usability">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--peach)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 4 &middot; Phase 2 of design research</span>
+      <h2>Usability</h2>
+      <p>Phase 1 asked what people need. Phase 2 asks whether they can actually use what we build, easily and pleasantly.</p>
+      <span class="big" aria-hidden="true">&#10003;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" style="padding-top:24px">
+  <div class="wrap ux-def">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">User experience and usability</h3><span class="k">the heart of UX</span></div>
+      <p class="quote"><b>Usability</b> is at the heart of the user experience. Because of poor usability, users can abandon sites, and it can also be costly for businesses.</p>
+      <p style="margin-top:16px">User experience covers a number of different dimensions. Whilst the look and feel are important, perhaps the most important of these dimensions is usability.</p>
+      <p class="hand" style="margin-top:12px">pretty gets a first look. usable gets people to stay.</p>
+    </div>
+
+    <svg class="reveal" viewBox="0 0 520 440" role="img" aria-label="Illustration: a hand holds a phone over half an orange. Inside the phone frame the orange looks whole and clear, a picture of usability heuristics making an experience easy to take in">
+      <rect x="20" y="20" width="480" height="400" rx="26" fill="#f6e7b0"/>
+      <text x="56" y="78" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#1f1b16">usability heuristics</text>
+      <path d="M56 92 Q200 84 340 90" stroke="#f2876b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- orange -->
+      <circle cx="300" cy="270" r="112" fill="#f4a43a"/>
+      <circle cx="300" cy="270" r="98" fill="#f7b45a"/>
+      <g stroke="#fde3b5" stroke-width="3">
+        <path d="M300 270 300 176M300 270 366 204M300 270 394 270M300 270 366 336M300 270 300 364M300 270 234 336M300 270 206 270M300 270 234 204"/>
+      </g>
+      <circle cx="300" cy="270" r="8" fill="#fde3b5"/>
+      <!-- phone frame -->
+      <g transform="rotate(-14 300 270)">
+        <rect x="170" y="190" width="290" height="160" rx="22" fill="none" stroke="#1f1b16" stroke-width="7"/>
+        <rect x="160" y="236" width="16" height="70" rx="6" fill="#1f1b16"/>
+      </g>
+      <!-- hand -->
+      <path d="M60 420 C70 340 110 300 150 270 C168 256 186 262 182 282 C178 300 160 316 160 338 C200 330 214 352 206 372 C196 396 170 400 150 420 Z" fill="#e9b48f"/>
+      <path d="M150 270 C162 240 184 236 192 250" fill="none" stroke="#e9b48f" stroke-width="20" stroke-linecap="round"/>
+      <path d="M206 372 C230 380 250 372 254 356" fill="none" stroke="#e9b48f" stroke-width="18" stroke-linecap="round"/>
+      <g font-family="Caveat, cursive" font-size="24" fill="#1f1b16">
+        <text x="360" y="150">easy</text><text x="404" y="182">pleasant</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="topic" id="usability-def">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Definition of usability</h3><span class="k">Jakob Nielsen</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <p>Dr Jakob Nielsen, co-founder of the Nielsen Norman Group and often called &ldquo;the king of usability&rdquo; and &ldquo;the guru of Web page usability&rdquo;, gives a useful summary of two key terms in user experience:</p>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:18px">
+          <div class="note yellow tape" style="--r:-3deg">
+            <span class="small" style="color:#5b5347">utility</span>
+            <h3 style="margin:6px 0">Useful</h3>
+            <p class="small" style="margin:0">whether it provides the <b>features you need</b></p>
+          </div>
+          <div class="note pink pin" style="--r:2.5deg">
+            <span class="small" style="color:#6b2f47">usability</span>
+            <h3 style="margin:6px 0">Usable</h3>
+            <p class="small" style="margin:0">how <b>easy and pleasant</b> these features are to use</p>
+          </div>
+        </div>
+        <svg viewBox="0 0 460 90" role="img" aria-label="Useful plus usable equals a product people value" style="width:100%;height:auto;margin-top:22px">
+          <g font-family="Fraunces, serif" font-size="24" fill="currentColor" text-anchor="middle">
+            <rect x="4" y="18" width="110" height="54" rx="12" fill="#f8de7e"/><text x="59" y="53" fill="#1f1b16">Useful</text>
+            <text x="138" y="54">+</text>
+            <rect x="162" y="18" width="110" height="54" rx="12" fill="#f6b8d1"/><text x="217" y="53" fill="#1f1b16">Usable</text>
+            <text x="296" y="54">=</text>
+            <rect x="320" y="18" width="136" height="54" rx="12" fill="#bfe8c9"/><text x="388" y="53" fill="#1f1b16">Valued</text>
+          </g>
+        </svg>
+      </div>
+
+      <figure class="reveal" style="margin:0">
+        <div class="card" style="background:#14161c;color:#eef0f5;border-radius:24px;padding:30px 26px;position:relative">
+          <span aria-hidden="true" style="position:absolute;top:-6px;left:18px;font-family:var(--serif);font-size:110px;line-height:1;color:#f2c14e;opacity:.6">&ldquo;</span>
+          <blockquote style="margin:30px 0 0;font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:#fff">Even the best designers produce successful products only if their designs solve the right problems. A wonderful interface to the wrong features will fail.</blockquote>
+          <figcaption class="hand" style="margin-top:16px;color:#f2c14e;font-size:24px">&mdash; Jakob Nielsen</figcaption>
+        </div>
+        <p class="small muted" style="margin-top:12px">Sources: <a href="https://www.interaction-design.org">interaction-design.org</a> &middot; <a href="https://www.nngroup.com/articles/usability-101-introduction-to-usability/">NN/g, Usability 101</a></p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="topic">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">Useful &times; usable</h3><span class="k">you need both</span></div>
+    <div class="grid g2" style="align-items:center">
+      <svg class="reveal" viewBox="0 0 440 400" role="img" aria-label="Two by two grid. Useful on the vertical axis, usable on the horizontal. Useful but hard to use: frustrating. Easy but not useful: pointless. Neither: fails. Both: valued, the goal.">
+        <g font-family="Inter, sans-serif" font-size="13" fill="#1f1b16">
+          <rect x="60" y="20" width="180" height="170" rx="14" fill="#fbc59c"/><text x="150" y="98" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Frustrating</text><text x="150" y="122" text-anchor="middle">right features, hard to use</text>
+          <rect x="250" y="20" width="180" height="170" rx="14" fill="#bfe8c9"/><text x="340" y="98" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Valued &#9733;</text><text x="340" y="122" text-anchor="middle">right features, easy to use</text>
+          <rect x="60" y="200" width="180" height="170" rx="14" fill="#e3dccf"/><text x="150" y="278" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Fails</text><text x="150" y="302" text-anchor="middle">wrong features, hard to use</text>
+          <rect x="250" y="200" width="180" height="170" rx="14" fill="#c9b6f2"/><text x="340" y="278" text-anchor="middle" font-family="Fraunces, serif" font-size="20">Pointless</text><text x="340" y="302" text-anchor="middle">a wonderful interface</text><text x="340" y="320" text-anchor="middle">to the wrong features</text>
+        </g>
+        <g fill="currentColor" font-family="Caveat, cursive" font-size="22">
+          <text x="30" y="200" text-anchor="middle" transform="rotate(-90 30 200)">more useful &rarr;</text>
+          <text x="245" y="396" text-anchor="middle">more usable &rarr;</text>
+        </g>
+      </svg>
+      <div class="reveal">
+        <p>Nielsen&rsquo;s quote is the whole chapter in two lines. Phase 1 research makes sure we build the <b>right features</b>. Phase 2 makes sure those features are <b>easy and pleasant</b> to use. Skip either one and the product lands in the wrong box.</p>
+        <p class="small muted">NN/g breaks usability into five quality parts:</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:6px">
+          <div class="note white" style="--r:-2deg"><b>Learnability</b><p class="small" style="margin:4px 0 0">Can first-timers do the basics?</p></div>
+          <div class="note yellow" style="--r:1.5deg"><b>Efficiency</b><p class="small" style="margin:4px 0 0">Once learned, how fast?</p></div>
+          <div class="note mint" style="--r:-1deg"><b>Memorability</b><p class="small" style="margin:4px 0 0">Easy to pick back up after a break?</p></div>
+          <div class="note lilac" style="--r:2deg"><b>Errors</b><p class="small" style="margin:4px 0 0">How many, how bad, how easy to recover?</p></div>
+          <div class="note" style="--r:-2deg;background:var(--sky)"><b>Satisfaction</b><p class="small" style="margin:4px 0 0">Is it pleasant to use?</p></div>
+        </div>
+        <div class="callout" style="margin-top:22px"><b>On Wealth House:</b> phase 1 found the features buyers need (price, photos, location, a fast way to reach an agent). Phase 2 tests whether someone can find a 2-bed in Dubai Marina under their budget and message the agent without getting stuck.</div>
+      </div>
     </div>
   </div>
 </section>

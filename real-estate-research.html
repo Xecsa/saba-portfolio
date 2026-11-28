@@ -64,6 +64,39 @@
   .wire .blk .n { position: absolute; right: 10px; top: 8px; font-family: var(--hand); font-size: 20px; color: var(--accent); }
   .wire .img { height: 120px; background: repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 10px, var(--paper) 10px, var(--paper) 20px); display: grid; place-items: center; color: var(--ink-3); }
   .tri { max-width: 440px; margin: 0 auto; }
+  .journey { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .journey .chip { background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
+  .journey .to { color: var(--accent); font-family: var(--hand); font-size: 24px; }
+  .three-q { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .steps-list { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .steps-list li { counter-increment: s; background: var(--card); border-radius: 16px; padding: 14px 16px 14px 54px; position: relative; box-shadow: var(--shadow); font-size: 15px; }
+  .steps-list li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .steps-list b { display: block; }
+  .prio { display: grid; gap: 10px; }
+  .prio-row { display: grid; grid-template-columns: 110px 1fr 80px; gap: 12px; align-items: center; font-size: 15px; }
+  .prio-bar { height: 14px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+  .prio-bar span { display: block; height: 100%; border-radius: 999px; }
+  .kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .kpi { background: var(--card); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .kpi .n { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .kpi .l { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .hbars { display: grid; gap: 10px; }
+  .hbar { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 12px; align-items: center; font-size: 14px; }
+  .hbar .track { position: relative; height: 26px; background: var(--paper-2); border-radius: 8px; }
+  .hbar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: #6a4cd6; }
+  .hbar .val { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: 13px; color: #1f1b16; white-space: nowrap; }
+  .hbar .fill.lt { background: #b7d8f5; }
+  .tasks { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .tasks .note h4 { margin: 4px 0 8px; color: #1f1b16; }
+  .tasks dt { font-weight: 700; font-size: 13px; color: #1f1b16; }
+  .tasks dd { margin: 0 0 8px; font-size: 14px; color: #3b342b; }
+  .ia { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .ia .node { border-radius: 16px; padding: 14px; color: #1f1b16; position: relative; }
+  .ia .node b { display: block; font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+  .ia .node.opt { border: 2px dashed #7a7166; background: transparent; color: var(--ink); }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { padding: 6px 0 6px 30px; position: relative; }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 5px; }
 </style>
 </head>
 <body>
@@ -107,6 +140,7 @@
     <a href="#step3">3 · Use</a>
     <a href="#step4">4 · Sources</a>
     <a href="#step5">5 · Look for</a>
+    <a href="#analytics">Analytics</a>
     <a href="#triangulate">Triangulate</a>
     <a href="#implications">Implications</a>
     <a href="#next">Next</a>
@@ -192,6 +226,26 @@
         <div class="folder"><h3>What to look for</h3><p>Users, tasks, information, objects, place, roles, problems.</p></div>
       </a>
     </div>
+
+    <div class="grid g2 reveal" style="margin-top:40px;align-items:start">
+      <div class="callout">
+        <span class="small" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase">Problem statement <span class="tag a">Assumption</span></span>
+        <p style="margin:8px 0 0;font-family:var(--serif);font-size:20px;line-height:1.4">Potential buyers and renters need an efficient and trustworthy way to discover and evaluate available properties. Incomplete property information, difficult search and doubts about listings may make it harder to find a suitable home and confidently contact an agent.</p>
+        <p class="small muted" style="margin:10px 0 0">An initial hypothesis, not yet a finding from interviews.</p>
+      </div>
+      <div>
+        <p class="hand" style="font-size:24px;margin:0 0 10px;color:var(--accent)">the site must help people answer three questions</p>
+        <div class="three-q">
+          <div class="note yellow" style="--r:-2deg"><b>Is this property suitable for me?</b></div>
+          <div class="note sky" style="--r:1.5deg"><b>Do I have enough accurate information to decide?</b></div>
+          <div class="note pink" style="--r:-1deg"><b>What do I do next if I&rsquo;m interested?</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:30px">
+      <p class="small muted" style="margin:0 0 10px">Primary user journey. Scope is the customer-facing site, not agent dashboards or back office.</p>
+      <div class="journey"><span class="chip">Discover</span><span class="to">&rarr;</span><span class="chip">Filter</span><span class="to">&rarr;</span><span class="chip">Explore</span><span class="to">&rarr;</span><span class="chip">Details</span><span class="to">&rarr;</span><span class="chip">Enquire</span></div>
+    </div>
   </div>
 </section>
 
@@ -273,6 +327,41 @@
       </div>
       <p class="small muted" style="margin:16px 0 0">US figures come from NAR's 2024 Profile of Home Buyers and Sellers and are a stand-in until we have Dubai data. Treat them as direction, not as fact about Wealth House users.</p>
     </div>
+
+    <h3 class="reveal" style="margin:44px 0 16px">Three user groups to confirm <span class="tag a">Assumption</span></h3>
+    <div class="grid g3">
+      <div class="note sky tape reveal" style="--r:-1.5deg">
+        <span class="small" style="color:#244b73">group A</span><h4 style="margin:4px 0 8px;color:#1f1b16">Renters</h4>
+        <p class="small" style="margin:0 0 6px"><b>Need:</b> rent, bedrooms, furnishing, location, amenities, availability, rental terms (cheques, move-in date).</p>
+        <p class="small" style="margin:0"><b>Likely pain:</b> listings that are no longer available, unclear total cost, too few photos.</p>
+      </div>
+      <div class="note yellow tape reveal" style="--r:1deg">
+        <span class="small" style="color:#5b5347">group B</span><h4 style="margin:4px 0 8px;color:#1f1b16">Buyers</h4>
+        <p class="small" style="margin:0 0 6px"><b>Need:</b> price, size, layout, location, condition, purchase costs (DLD fee, agency fee).</p>
+        <p class="small" style="margin:0"><b>Likely pain:</b> comparing homes and judging whether a price is good value.</p>
+      </div>
+      <div class="note mint tape reveal" style="--r:-1deg">
+        <span class="small" style="color:#2f5a3a">group C</span><h4 style="margin:4px 0 8px;color:#1f1b16">Investors</h4>
+        <p class="small" style="margin:0 0 6px"><b>Need:</b> price, location, market context, specs, service charges, yield and payment plans.</p>
+        <p class="small" style="margin:0"><b>Likely pain:</b> missing financial information, hard to compare opportunities.</p>
+      </div>
+    </div>
+    <p class="small muted reveal" style="margin-top:12px">The four personas in step 4 sit inside these groups. All are provisional until interviews confirm them.</p>
+
+    <h3 class="reveal" style="margin:40px 0 16px">User goals and business goals, side by side</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>The user wants to&hellip;</th><th>Wealth House wants to&hellip;</th></tr></thead>
+        <tbody>
+          <tr><td>Discover relevant listings</td><td>Make its available properties visible</td></tr>
+          <tr><td>Judge whether a property suits them</td><td>Encourage meaningful engagement with listings</td></tr>
+          <tr><td>Trust the advertised information</td><td>Build a credible brand</td></tr>
+          <tr><td>Contact an agent easily</td><td>Generate qualified enquiries</td></tr>
+          <tr><td>Avoid wasting time</td><td>Cut irrelevant enquiries and raise lead quality</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout small reveal" style="margin-top:16px"><b>Insight:</b> these goals point the same way. Complete property details may <i>reduce</i> time-wasting enquiries while <i>increasing</i> enquiries from people who are genuinely interested. <span class="tag a">Assumption</span></p>
   </div>
 </section>
 
@@ -302,12 +391,39 @@
             <tr><td><b>Useful</b></td><td>Every listing answers the buyer's first questions: price, size, beds, location, status.</td><td><span class="tag o">O</span> Cards show name and a number like "63,296,000" with no currency or size.</td><td><span class="tag r">R</span> Card shows AED price, beds, baths, sq ft, area and Ready or Off-plan.</td></tr>
             <tr><td><b>Usable</b></td><td>Search, filter, sort and go back without losing your place.</td><td><span class="tag o">O</span> Home page has carousels but no search or filters. Enquiries open the visitor's email app.</td><td><span class="tag r">R</span> Search bar in the hero, filters that remember choices, an enquiry form that sends in place.</td></tr>
             <tr><td><b>Desirable</b></td><td>Calm, premium look that matches the price point and makes homes look their best.</td><td><span class="tag o">O</span> Strong brand: navy, serif type, full-bleed video.</td><td><span class="tag r">R</span> Keep the brand. Lead with large, quality photos. 41% of US buyers call photos "very useful" <span class="tag v">V</span>.</td></tr>
-            <tr><td><b>Findable</b></td><td>Listings found on site (search, nav, map) and off site (Google, shared links).</td><td><span class="tag o">O</span> Nav is Buy, Sell, Rent, Mortgage. No listing pages to share or index yet.</td><td><span class="tag r">R</span> One page per property with its own URL and preview, plus area pages for search engines.</td></tr>
+            <tr><td><b>Findable</b></td><td>Listings found on site (search, nav, map) and off site (Google, shared links).</td><td><span class="tag o">O</span> Nav is Buy, Sell, Rent, Mortgage. Each property has its own page, but only 10% of visits reach one <span class="tag v">V</span>.</td><td><span class="tag r">R</span> One page per property with its own URL and preview, plus area pages for search engines.</td></tr>
             <tr><td><b>Accessible</b></td><td>Works for screen readers, keyboard, low vision, older users and slow networks.</td><td><span class="tag o">O</span> Autoplay video hero and image-only carousels.</td><td><span class="tag r">R</span> WCAG 2.2 AA baseline, alt text on photos, pause control, captions on videos, light pages.</td></tr>
             <tr><td><b>Credible</b></td><td>The home is real, the price is current and the broker is licensed.</td><td><span class="tag o">O</span> Strong 5-star reviews that name agents.</td><td><span class="tag r">R</span> Show the DLD permit QR on each listing <span class="tag v">V</span>, a "last updated" date, agent licence and photo.</td></tr>
             <tr><td><b>Valuable</b></td><td>The visitor gets closer to a home. The business gets a qualified lead.</td><td>Not measured yet.</td><td><span class="tag r">R</span> Track listing views to enquiries, and time to first reply.</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:44px;align-items:start">
+      <div class="card reveal">
+        <h3>First-iteration priorities</h3>
+        <p class="small muted" style="margin-top:0">An illustrative design-priority ranking, not measured scores. All factors still matter. <span class="tag r">Recommendation</span></p>
+        <div class="prio" role="list">
+          <div class="prio-row" role="listitem"><b>Useful</b><div class="prio-bar"><span style="width:100%;background:#2f5fb3"></span></div><span class="small">Essential</span></div>
+          <div class="prio-row" role="listitem"><b>Usable</b><div class="prio-bar"><span style="width:100%;background:#2f5fb3"></span></div><span class="small">Essential</span></div>
+          <div class="prio-row" role="listitem"><b>Credible</b><div class="prio-bar"><span style="width:100%;background:#2f5fb3"></span></div><span class="small">Essential</span></div>
+          <div class="prio-row" role="listitem"><b>Findable</b><div class="prio-bar"><span style="width:72%;background:#7fa4e0"></span></div><span class="small">High</span></div>
+          <div class="prio-row" role="listitem"><b>Accessible</b><div class="prio-bar"><span style="width:72%;background:#7fa4e0"></span></div><span class="small">High</span></div>
+          <div class="prio-row" role="listitem"><b>Desirable</b><div class="prio-bar"><span style="width:72%;background:#7fa4e0"></span></div><span class="small">High</span></div>
+        </div>
+        <p class="small" style="margin:14px 0 0">A beautiful property page won&rsquo;t deliver a good experience if the price is misleading, the home is gone, or people can&rsquo;t find what they need.</p>
+      </div>
+      <div class="card reveal">
+        <h3>One research question per factor</h3>
+        <ul style="padding-left:18px;margin:0;font-size:15px">
+          <li><b>Useful:</b> what information do people need before shortlisting a property?</li>
+          <li><b>Usable:</b> can people find a suitable property with no instructions or help?</li>
+          <li><b>Desirable:</b> which visuals make a listing appealing without hiding the key facts?</li>
+          <li><b>Findable:</b> can people find a particular property or type of property quickly?</li>
+          <li><b>Accessible:</b> can people use listings, filters and the enquiry form without a mouse? Benchmark: <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> AA.</li>
+          <li><b>Credible:</b> what evidence do people need before they trust a listing enough to contact an agent?</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -409,6 +525,50 @@
       </div>
     </div>
 
+    <h3 class="reveal" style="margin:10px 0 6px">How people might search for a property</h3>
+    <p class="small muted reveal" style="margin:0 0 16px">An illustrative journey to validate through observation. <span class="tag a">Assumption</span></p>
+    <ol class="steps-list reveal" style="margin-bottom:40px">
+      <li><b>Recognise a need</b>Decide to buy or rent; set a budget, area and must-haves.</li>
+      <li><b>Discover</b>Visit a brokerage site, Google or a portal and start browsing.</li>
+      <li><b>Refine</b>Filter by type, price, bedrooms, size and location.</li>
+      <li><b>Review results</b>Scan cards, photos and prices for promising options.</li>
+      <li><b>Evaluate details</b>Gallery, floor plan, amenities, location, description.</li>
+      <li><b>Compare and decide</b>Save, share or compare before picking one or more.</li>
+      <li><b>Contact</b>Ask about availability, request info or book a viewing.</li>
+    </ol>
+
+    <div class="grid g2" style="align-items:start;margin-bottom:44px">
+      <div class="table-wrap reveal">
+        <table style="min-width:420px">
+          <thead><tr><th>Research area</th><th>What we need to understand</th></tr></thead>
+          <tbody>
+            <tr><td>Activities</td><td>Do people browse loosely or start with fixed requirements?</td></tr>
+            <tr><td>Decision-making</td><td>Which details rule a property out straight away?</td></tr>
+            <tr><td>Digital skills</td><td>Are filters, maps and specs familiar?</td></tr>
+            <tr><td>Devices</td><td>Phone, laptop or both? <span class="tag v">V</span> 56% of site visitors are on mobile (see analytics)</td></tr>
+            <tr><td>Physical setting</td><td>At home, commuting, at work, with family?</td></tr>
+            <tr><td>Social context</td><td>Deciding alone, with a partner, with family?</td></tr>
+            <tr><td>Behaviour</td><td>How many properties do they open before enquiring?</td></tr>
+            <tr><td>Confidence</td><td>What convinces them a listing is genuine?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note white tape reveal" style="--r:1deg">
+        <h3 style="color:#1f1b16">Eight discovery questions</h3>
+        <ol class="small" style="padding-left:18px;margin:0;color:#1f1b16">
+          <li>How do people begin searching for a property?</li>
+          <li>Which criteria matter most when narrowing choices?</li>
+          <li>Which details do they check before contacting an agent?</li>
+          <li>What makes them reject a listing?</li>
+          <li>How do they compare properties across websites?</li>
+          <li>What makes a listing look genuine, or suspicious?</li>
+          <li>What problems have they had with property websites?</li>
+          <li>When do they feel ready to contact an agent?</li>
+        </ol>
+        <p class="hand" style="margin:10px 0 0;color:#6a4cd6">explain what people do <i>and</i> why</p>
+      </div>
+    </div>
+
     <div class="grid g2" style="align-items:center">
       <div class="reveal">
         <h3>Understanding feeds a loop</h3>
@@ -448,11 +608,13 @@
           <table style="min-width:480px">
             <thead><tr><th>Method</th><th>With whom</th><th>What we learn</th></tr></thead>
             <tbody>
-              <tr><td>Contextual interviews</td><td>5 to 8 recent buyers and tenants in Dubai</td><td>How they really searched, what made them trust or drop a listing</td></tr>
-              <tr><td>Agent shadowing</td><td>2 to 3 Wealth House agents for a day</td><td>The questions clients ask first, how leads arrive, what slows replies</td></tr>
-              <tr><td>Competitive usability test</td><td>5 people searching on two big portals</td><td>Where filters, maps and galleries help or fail</td></tr>
+              <tr><td>Semi-structured interviews</td><td>6 to 9 buyers and renters, plus investors</td><td>How they really searched, what made them trust or drop a listing</td></tr>
+              <tr><td>Contextual observation</td><td>4 to 6 people searching as they normally would</td><td>Real search, comparison habits and workarounds</td></tr>
+              <tr><td>Agent and staff interviews / shadowing</td><td>2 to 3 Wealth House staff</td><td>The questions clients ask first, how leads arrive, what slows replies</td></tr>
+              <tr><td>Questionnaire</td><td>30 to 50+ respondents, English and Arabic</td><td>Wider patterns in preferences and priorities</td></tr>
+              <tr><td>Competitor task evaluation</td><td>5 to 6 people on Bayut and Property Finder</td><td>Where filters, maps and galleries help or fail</td></tr>
               <tr><td>Enquiry log review</td><td>Last 3 months of calls, WhatsApp and emails</td><td>Which details people ask for that listings don't show</td></tr>
-              <tr><td>Analytics baseline</td><td>Current site visitors</td><td>Devices, countries, entry pages, drop-off</td></tr>
+              <tr><td>Analytics baseline <span class="tag v">done</span></td><td>366 site visitors, 90 days</td><td>Devices, countries, entry pages, drop-off. <a href="#analytics">See results</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -467,6 +629,10 @@
           <li><b>Gestalt proximity:</b> group price, beds, baths and size into one line of facts.</li>
           <li><b>Web credibility:</b> real photos, named people, up-to-date info and visible licensing raise trust.</li>
           <li><b>Visibility of system status:</b> show result counts as filters change, and say when a listing is reserved or rented.</li>
+          <li><b>Consistency:</b> same terms, units (AED, sq ft) and controls on every listing.</li>
+          <li><b>Progressive disclosure:</b> essential search first, advanced options when needed.</li>
+          <li><b>Error prevention:</b> stop impossible price ranges and explain when filters return nothing.</li>
+          <li><b>Filters people understand:</b> NN/g recommends filter categories that are understandable, relevant and predictable (<a href="https://www.nngroup.com/articles/filter-categories-values/">NN/g</a>).</li>
         </ul>
       </div>
     </div>
@@ -542,6 +708,57 @@
         <div><p class="hand" style="font-size:40px;margin:0;color:var(--accent)">images</p><p class="small">In the same study, "quality images of the homes" and good neighbourhood information were among the strongest drivers of the score. <span class="tag v">V</span> MeasuringU 2022</p></div>
       </div>
     </div>
+
+    <h3 class="reveal" style="margin:44px 0 8px">Competitor benchmark: Bayut and Property Finder</h3>
+    <p class="small muted reveal" style="margin:0 0 16px">Publicly documented features of the two biggest UAE portals. Benchmarks, not evidence about Wealth House customers. <span class="tag v">V</span> from each platform&rsquo;s own pages.</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Feature</th><th>Bayut</th><th>Property Finder</th><th>Wealth House should&hellip;</th></tr></thead>
+        <tbody>
+          <tr><td>Buy / rent switch</td><td>Yes</td><td>Yes</td><td><b>Essential</b></td></tr>
+          <tr><td>Location search</td><td>Yes</td><td>Yes</td><td><b>Essential</b></td></tr>
+          <tr><td>Price and bedroom filters</td><td>Yes</td><td>Yes</td><td><b>Essential</b></td></tr>
+          <tr><td>Detailed photos</td><td>Yes</td><td>Yes</td><td><b>Essential</b></td></tr>
+          <tr><td>Agent contact</td><td>Yes</td><td>Yes</td><td><b>Essential</b></td></tr>
+          <tr><td>Map view</td><td>Yes</td><td>Yes</td><td>Recommended</td></tr>
+          <tr><td>Floor plans</td><td>Supported</td><td>Per listing</td><td>Recommended when supplied</td></tr>
+          <tr><td>Save properties</td><td>Yes</td><td>Yes</td><td>Consider</td></tr>
+          <tr><td>Listing verification badge</td><td><a href="https://www.bayut.com/mybayut/trucheck-bayut-uae">TruCheck&trade;</a></td><td><a href="https://www.propertyfinder.ae/blog/propertyfinder-ae-sets-industry-benchmarks-with-the-release-of-verified-listings">Verified</a></td><td>Only if independently backed (e.g. the DLD permit QR)</td></tr>
+          <tr><td>Search alerts</td><td>Yes</td><td>Yes</td><td>Later</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout small reveal" style="margin-top:16px"><b>Takeaway:</b> buyers in Dubai arrive already trained by these portals. Matching their basic patterns (filters, map, gallery, verified status) lowers learning cost; copying everything doesn&rsquo;t. Phase 2 finds out which of these our users really value. <span class="tag r">R</span></p>
+
+    <div class="grid g2" style="margin-top:44px;align-items:start">
+      <div class="note yellow tape reveal" style="--r:-1deg">
+        <h3 style="color:#1f1b16">Interview questions</h3>
+        <p class="small" style="margin:0 0 8px;color:#5b5347">Ask about real past searches, not imagined ideal features.</p>
+        <ul class="small" style="padding-left:18px;margin:0;color:#1f1b16">
+          <li>Tell me about the last time you searched for a property online.</li>
+          <li>Which website did you use, and why?</li>
+          <li>How did you decide which properties to look at?</li>
+          <li>What information did you check first?</li>
+          <li>What made you open one property instead of another?</li>
+          <li>Have you ever found property information missing or misleading?</li>
+          <li>How did you keep track of properties you were considering?</li>
+          <li>What would make you confident enough to contact an agent?</li>
+          <li>Which part of that search was most frustrating?</li>
+          <li>How did you decide when to stop browsing and take the next step?</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Observation tasks</h3>
+        <p class="small muted" style="margin-top:0">Run on existing property sites. Don&rsquo;t tell people which buttons or filters to use.</p>
+        <div class="tasks">
+          <div class="note sky" style="--r:-1deg"><h4>1 &middot; Find a suitable property</h4><dl><dt>Read out</dt><dd>&ldquo;You&rsquo;re looking for a two-bedroom apartment to rent within a budget you choose. Find one that fits.&rdquo;</dd><dt>Watch for</dt><dd>search strategy, filter choices, time, hesitation, relevance of results</dd></dl></div>
+          <div class="note mint" style="--r:1deg"><h4>2 &middot; Evaluate a property</h4><dl><dt>Read out</dt><dd>&ldquo;Open one you like. Decide if it&rsquo;s worth a viewing.&rdquo;</dd><dt>Watch for</dt><dd>what they look at first, what they look for and can&rsquo;t find</dd></dl></div>
+          <div class="note lilac" style="--r:1deg"><h4>3 &middot; Compare two</h4><dl><dt>Read out</dt><dd>&ldquo;Pick between these two for your family.&rdquo;</dd><dt>Watch for</dt><dd>tabs, screenshots, notes, back-and-forth</dd></dl></div>
+          <div class="note peach" style="--r:-1deg"><h4>4 &middot; Find a way to enquire</h4><dl><dt>Read out</dt><dd>&ldquo;Ask the agent if it&rsquo;s still available.&rdquo;</dd><dt>Watch for</dt><dd>channel chosen, what info they expect to give</dd></dl></div>
+        </div>
+        <p class="small" style="margin:12px 0 0">Record completion, errors, hesitation and comments. Follow up neutrally: &ldquo;What were you expecting to happen?&rdquo; Tasks 2 to 4 are my drafts. <span class="tag a">A</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -614,11 +831,25 @@
       <div class="pp">
         <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Prices show without currency or size, so cards can't be compared <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">One fact line on every card: AED price, beds, baths, sq ft, area, status</div></div>
         <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">No way to search or filter, only carousels <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">Hero search (Buy/Rent, area, budget) leading to a filterable results page with a map</div></div>
-        <div class="pp-row"><div class="sticky w" style="width:auto;--r:-2deg">Listings have no detail page to open or share <span class="tag o">O</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:2deg">A property details page with its own URL and a WhatsApp-friendly preview</div></div>
+        <div class="pp-row"><div class="sticky w" style="width:auto;--r:-2deg">Photos open on a separate gallery page, away from price and contact <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:2deg">Gallery inside the details page, with a WhatsApp-friendly share preview</div></div>
         <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">Contact form opens the visitor's email app, so many will give up <span class="tag o">O</span> <span class="tag a">A</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">Send enquiries in place, with the listing attached, plus WhatsApp and call buttons</div></div>
         <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Fake or stale listings are an industry-wide trust problem <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">Permit QR code, "updated on" date and a named, licensed agent on every listing</div></div>
         <div class="pp-row"><div class="sticky w" style="width:auto;--r:2deg">Buyers from abroad don't know the areas <span class="tag a">A</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-2deg">Short area guides and a map with commute times, schools and beaches</div></div>
       </div>
+    </div>
+
+    <h3 class="reveal" style="margin:40px 0 16px">Five hypotheses to test <span class="tag a">Assumption</span></h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Hypothesis</th><th>Design opportunity</th><th>How to validate</th></tr></thead>
+        <tbody>
+          <tr><td><b>1.</b> People struggle to find relevant properties</td><td>Useful filters; active criteria shown as chips</td><td>Observe search tasks; count failed searches and repeated filter changes</td></tr>
+          <tr><td><b>2.</b> Listings lack the information people need</td><td>A complete, consistent fact block on every listing</td><td>Note what people look for and can&rsquo;t find; review enquiry questions</td></tr>
+          <tr><td><b>3.</b> People doubt listings are accurate</td><td>Permit QR, &ldquo;updated on&rdquo; date, named licensed agent</td><td>Ask what makes a listing look genuine; watch where trust drops</td></tr>
+          <tr><td><b>4.</b> Comparing options is hard</td><td>Save, share and a simple side-by-side</td><td>Comparison task; watch for tabs, screenshots and notes</td></tr>
+          <tr><td><b>5.</b> The next step is unclear</td><td>One clear contact bar on every details page, with the listing attached</td><td>Enquiry task; analytics on detail-to-contact clicks</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="card reveal" style="margin-top:30px">
@@ -647,6 +878,75 @@
   </div>
 </section>
 
+<!-- ================= ANALYTICS ================= -->
+<section id="analytics">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">live data</span>
+      <h2>What the live site tells us</h2>
+      <p class="lede">The Wealth House website already runs on Framer, so I reviewed its built-in analytics for the last 90 days (30 Aug to 28 Nov 2026). This is what people <i>do</i> on the site today. Interviews will tell us <i>why</i>.</p>
+    </div>
+
+    <div class="kpis reveal">
+      <div class="kpi"><div class="n">366</div><div class="l">daily unique visitors over 90 days <span class="tag v">V</span></div></div>
+      <div class="kpi"><div class="n">740</div><div class="l">page views, about 2 per visit <span class="tag v">V</span></div></div>
+      <div class="kpi"><div class="n">73%</div><div class="l">of visits see only one page <span class="tag v">V</span></div></div>
+      <div class="kpi"><div class="n">56%</div><div class="l">of visitors are on mobile <span class="tag v">V</span></div></div>
+      <div class="kpi"><div class="n">0</div><div class="l">form submissions tracked <span class="tag v">V</span></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:34px;align-items:start">
+      <div class="card reveal">
+        <h3>How far visitors get</h3>
+        <p class="small muted" style="margin-top:0">Share of 373 visits that reached each page type. 91% of visits start on the home page.</p>
+        <div class="hbars">
+          <div class="hbar"><span>Home page</span><div class="track"><div class="fill" style="width:91%;background:#c9b6f2"></div><span class="val">91%</span></div></div>
+          <div class="hbar"><span>Contact page</span><div class="track"><div class="fill" style="width:12%;background:#c9b6f2"></div><span class="val">12% &middot; 45</span></div></div>
+          <div class="hbar"><span>Any property page</span><div class="track"><div class="fill" style="width:10%;background:#c9b6f2"></div><span class="val">10% &middot; 36</span></div></div>
+          <div class="hbar"><span>Buy or Rent listings</span><div class="track"><div class="fill" style="width:9%;background:#c9b6f2"></div><span class="val">9% &middot; 34</span></div></div>
+          <div class="hbar"><span>Photo gallery page</span><div class="track"><div class="fill" style="width:3.5%;background:#c9b6f2"></div><span class="val">3.5% &middot; 13</span></div></div>
+          <div class="hbar"><span>Tapped Call or WhatsApp</span><div class="track"><div class="fill" style="width:1.3%;background:#c9b6f2"></div><span class="val">1.3% &middot; 5</span></div></div>
+          <div class="hbar"><span>Viewed a property <i>and</i> the contact page</span><div class="track"><div class="fill" style="width:.3%;background:#c9b6f2"></div><span class="val">1 visit</span></div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Where visits come from</h3>
+        <p class="small muted" style="margin-top:0">Visits by source, and how many of them left after one page.</p>
+        <div class="table-wrap" style="box-shadow:none">
+          <table style="min-width:0">
+            <thead><tr><th>Source</th><th>Visits</th><th>Left after 1 page</th></tr></thead>
+            <tbody>
+              <tr><td>Direct or unknown</td><td>169</td><td>78%</td></tr>
+              <tr><td>Google</td><td>84</td><td><b>54%</b> (best)</td></tr>
+              <tr><td>Instagram</td><td>76</td><td>71%</td></tr>
+              <tr><td>Facebook</td><td>33</td><td><b>97%</b> (worst)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:22px">Who and on what</h3>
+        <ul class="small" style="padding-left:18px;margin:0">
+          <li><b>Countries:</b> UAE 53%, USA 18%, India 7%, Pakistan 2%, then Germany, Egypt, China, UK</li>
+          <li><b>Language:</b> 89% of browsers set to English</li>
+          <li><b>Mobile vs desktop:</b> 76% vs 68% leave after one page; median visit 34s vs 54s</li>
+          <li><b>Listings:</b> 29 properties viewed 97 times; top was The Parkway 6-bed villa. Galleries open as a separate page (43 views)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin:40px 0 16px">What it means</h3>
+    <div class="pp board reveal">
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Only 1 in 10 visits ever reaches a property page <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">Put search and real listings on the home page, where 91% of visits land <span class="tag r">R</span></div></div>
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">More visits reach Contact (45) than any property page (36), yet only 1 did both <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">People want to talk, but enquiries arrive with no listing attached. Put contact on every property page <span class="tag r">R</span></div></div>
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:-2deg">No form submissions and 5 call/WhatsApp taps in 90 days <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:2deg">Suggests the email-link contact form loses leads <span class="tag a">A</span>. Send in place and add WhatsApp <span class="tag r">R</span></div></div>
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:1deg">Social visitors bounce: Facebook 97%, Instagram 71% <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-1deg">Link posts to the exact property, not the home page <span class="tag a">A</span> <span class="tag r">R</span></div></div>
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:-1deg">Mobile is the majority and leaves faster <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:1deg">Design mobile first; keep the gallery on the details page, not a separate one <span class="tag r">R</span></div></div>
+      <div class="pp-row"><div class="sticky w" style="width:auto;--r:2deg">Nearly half the visitors are outside the UAE <span class="tag v">V</span></div><div class="arrow">&rarr;</div><div class="sticky m" style="width:auto;--r:-2deg">Supports the remote investor persona: currency, area guides, async contact <span class="tag r">R</span></div></div>
+    </div>
+
+    <p class="small muted reveal" style="margin-top:16px"><b>About this data.</b> Source: Framer Analytics for the Wealth House site, read-only, 30 Aug to 28 Nov 2026. A &ldquo;visit&rdquo; here is one visitor on one day. Numbers are small, so read them as direction, not proof. Source, country and device breakdowns are estimates. Buttons have no tracking IDs and no conversion funnel is set up yet, so next we should name the key buttons (Call, WhatsApp, Enquire) and add a listing-to-enquiry funnel.</p>
+  </div>
+</section>
+
 <!-- ================= TRIANGULATION ================= -->
 <section id="triangulate">
   <div class="wrap grid g2" style="align-items:center">
@@ -658,7 +958,7 @@
         <li><b>Observation</b> of people searching for a home, to see the tasks in detail</li>
         <li><b>Interviews</b> to learn why they do it and what matters to them</li>
         <li><b>Questionnaire</b> (short, in English and Arabic) to check whether it holds for the wider audience</li>
-        <li><b>Analytics</b> on the live site, as a fourth angle once it launches</li>
+        <li><b>Analytics</b> on the live site, as a fourth angle. <a href="#analytics">First review done</a></li>
       </ul>
       <p class="callout small">Example: "WhatsApp is the preferred way to contact an agent" <span class="tag a">A</span>. Check it against enquiry logs (what people do), interviews (why) and the questionnaire (how many).</p>
     </div>
@@ -709,6 +1009,36 @@
         <div class="blk"><span class="n">7</span><b>Similar homes</b>keep browsing without going back</div>
       </div>
     </div>
+
+    <h3 class="reveal" style="margin:44px 0 6px">Search-first information architecture</h3>
+    <p class="small muted reveal" style="margin:0 0 16px">Property details is the core of the experience. <span class="tag r">Recommendation</span></p>
+    <div class="ia reveal">
+      <div class="node" style="background:var(--yellow)"><b>Home</b><span class="small">Search by area, buy/rent, type and budget</span></div>
+      <div class="node" style="background:var(--sky)"><b>Results</b><span class="small">Browse, filter, sort, map</span></div>
+      <div class="node" style="background:var(--lilac)"><b>Property details</b><span class="small">Gallery, price, specs, floor plan, amenities, map, agent</span></div>
+      <div class="node opt"><b>Save or share</b><span class="small">Optional, for comparing and deciding together</span></div>
+      <div class="node" style="background:var(--mint)"><b>Contact agent</b><span class="small">Enquire, call, WhatsApp or book a viewing</span></div>
+    </div>
+
+    <h3 class="reveal" style="margin:40px 0 16px">What the details page must answer</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Block</th><th>Information</th></tr></thead>
+        <tbody>
+          <tr><td>Identification</td><td>Title, reference ID, property type</td></tr>
+          <tr><td>Price</td><td>Sale or rental price, currency (AED), payment period</td></tr>
+          <tr><td>Location</td><td>Community, neighbourhood, map</td></tr>
+          <tr><td>Specifications</td><td>Bedrooms, bathrooms, area (sq ft), furnishing</td></tr>
+          <tr><td>Media</td><td>Genuine photos, floor plan, video if available, all on the same page</td></tr>
+          <tr><td>Features</td><td>Parking, balconies, amenities, facilities</td></tr>
+          <tr><td>Availability</td><td>Status and the date it was last updated</td></tr>
+          <tr><td>Description</td><td>Clear, factual, short</td></tr>
+          <tr><td>Agent</td><td>Name, photo, licence, brokerage, contact options</td></tr>
+          <tr><td>Action</td><td>Enquire, call, WhatsApp, book a viewing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">To refine after interviews and after confirming which listing data Wealth House can reliably provide.</p>
   </div>
 </section>
 
@@ -724,7 +1054,7 @@
         <h3>Next steps</h3>
         <ol style="padding-left:20px;margin:0">
           <li>Confirm who the users are with Wealth House leadership and agents</li>
-          <li>Run 5 to 8 interviews and 2 agent shadowing days</li>
+          <li>Run 6 to 9 interviews, 4 to 6 observations and 2 to 3 staff interviews</li>
           <li>Review 3 months of enquiries by channel</li>
           <li>Turn findings into validated personas, an empathy map and a journey map</li>
           <li>Prototype the listing card and details page, then test with 5 users</li>
@@ -742,6 +1072,39 @@
       </div>
     </div>
 
+    <div class="grid g2" style="margin-top:34px;align-items:start">
+      <div class="table-wrap">
+        <table style="min-width:420px">
+          <thead><tr><th>Research deliverable</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Research plan</td><td>Objectives, users, methods, questions</td></tr>
+            <tr><td>Competitor analysis</td><td>Strengths and gaps in existing portals</td></tr>
+            <tr><td>Interview and observation findings</td><td>Evidence about needs and real behaviour</td></tr>
+            <tr><td>Affinity map</td><td>Group observations into themes</td></tr>
+            <tr><td>Personas</td><td>Validated user types and goals</td></tr>
+            <tr><td>Needs and pain points</td><td>The problems the design must solve</td></tr>
+            <tr><td>Journey map</td><td>Actions, decisions and friction from search to enquiry</td></tr>
+            <tr><td>Requirements and user stories</td><td>Research turned into functional needs</td></tr>
+            <tr><td>Information architecture</td><td>Structure and navigation</td></tr>
+            <tr><td>Prototype and test plan</td><td>Check the solution meets users&rsquo; needs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note white tape" style="--r:-1deg;color:#1f1b16">
+        <h3 style="color:#1f1b16">Discovery checklist</h3>
+        <ul class="checklist small">
+          <li>Confirm scope and primary audience</li>
+          <li>Run a structured competitor UX audit</li>
+          <li>Recruit property seekers across the three groups</li>
+          <li>Interview and observe property-search tasks</li>
+          <li>Analyse findings and find recurring themes</li>
+          <li>Create evidence-based personas and journey maps</li>
+          <li>Define requirements and start wireframing</li>
+        </ul>
+        <p class="hand" style="margin:10px 0 0;color:#6a4cd6">centre everything on discovery + the details page</p>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:34px">
       <h3>Sources</h3>
       <ul class="sources" style="padding-left:18px">
@@ -752,6 +1115,13 @@
         <li>usability.gov. <a href="https://www.usability.gov/what-and-why/user-experience.html">User Experience Basics</a> (definition and factors).</li>
         <li>CST3180 User Experience Design, Week 1: Introduction to User Experience (lecture slides).</li>
         <li>Wealth House home page, observed November 2026.</li>
+        <li>Wealth House website, Framer Analytics, 30 Aug to 28 Nov 2026 (read-only review).</li>
+        <li>Nielsen Norman Group. <a href="https://www.nngroup.com/articles/triangulation-better-research-results-using-multiple-ux-methods/">Triangulation: get better research results by using multiple UX methods</a>.</li>
+        <li>Nielsen Norman Group. <a href="https://www.nngroup.com/articles/filter-categories-values/">Filter categories vs. filter values</a>.</li>
+        <li>W3C. <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>.</li>
+        <li>Bayut. <a href="https://www.bayut.com/mybayut/trucheck-bayut-uae">All about Checked and TruCheck&trade; on Bayut</a>.</li>
+        <li>Property Finder. <a href="https://www.propertyfinder.ae/blog/propertyfinder-ae-sets-industry-benchmarks-with-the-release-of-verified-listings">Verified listings</a>.</li>
+        <li>CST3180, Week 1 research report on the brokerage website (Saba, discovery phase).</li>
       </ul>
     </div>
   </div>

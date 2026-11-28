@@ -72,6 +72,32 @@ US NAR figures are a stand-in until Dubai data is available.
 - **Organisation and roles:** leadership, listing agents, marketing/admin; external RERA/DLD, developers, portals, banks.
 - **Problems → opportunities:** no currency/size → fact line; no search → hero search + results with map; no detail pages → shareable details page; mailto form → in-place enquiry + WhatsApp/Call; stale listings → permit QR + updated date + named agent; unfamiliar areas → area guides and map.
 
+## Live site analytics (Framer, 30 Aug to 28 Nov 2026) [Verified]
+
+A "visit" is one visitor on one day. Small numbers: read as direction, not proof.
+
+- 366 daily unique visitors, 740 page views (~2 per visit), 73% of visits see one page only.
+- 56% of visitors on mobile. Mobile: 76% single-page visits, median 34s. Desktop: 68%, 54s.
+- 91% of visits start on Home. Only 10% reach any property page, 9% the Buy/Rent listings, 12% the Contact page. Only 1 visit saw both a property and Contact.
+- 0 form submissions, 5 Call/WhatsApp taps in 90 days.
+- Sources: direct 169 visits (78% bounce), Google 84 (54%), Instagram 76 (71%), Facebook 33 (97%).
+- Countries: UAE 53%, USA 18%, India 7%. 89% English browsers.
+- 29 properties viewed 97 times; galleries open on a separate page (43 views).
+
+Implications [Recommendation]: search and real listings on Home; contact on every property page with the listing attached; send enquiries in place plus WhatsApp; link social posts to the exact property; mobile first; gallery inside details page; add tracking IDs and a listing-to-enquiry funnel.
+
+## Merged from the CST3180 discovery report
+
+- Problem statement [Assumption]: buyers and renters need an efficient, trustworthy way to discover and evaluate properties; incomplete info, hard search and doubts about listings stop them contacting an agent.
+- Three questions: Is it suitable for me? Do I have enough accurate info? What do I do next?
+- Journey: Discover > Filter > Explore > Details > Enquire.
+- User groups [Assumption]: renters, buyers, investors.
+- Priorities: Useful, Usable, Credible essential; Findable, Accessible, Desirable high.
+- Competitors: Bayut (TruCheck) and Property Finder (Verified): filters, map, photos, floor plans, save, alerts, agent contact.
+- Methods: 6-9 interviews, 4-6 contextual observations, 30-50+ questionnaire, 5-6 competitor task evaluations, 2-3 staff interviews.
+- Five hypotheses: hard to find relevant properties; missing info; doubts about accuracy; hard to compare; unclear next step.
+- IA: Home > Results > Property details > (Save/share) > Contact agent.
+
 ## Triangulation plan
 
 Observation (what people do) + interviews (why) + short bilingual questionnaire (how many), plus live analytics after launch. Example: test "WhatsApp is the preferred contact channel" against enquiry logs, interviews and the questionnaire.
@@ -94,3 +120,9 @@ Which buyer group brings most revenue? Where does listing data live? Which langu
 - MeasuringU (2022). UX and NPS Benchmarks of Real Estate Websites. https://measuringu.com/real-estate-benchmark-2022/
 - usability.gov. User Experience Basics. https://www.usability.gov/what-and-why/user-experience.html
 - CST3180 User Experience Design, Week 1 lecture slides.
+- Framer Analytics, Wealth House website, 30 Aug to 28 Nov 2026.
+- NN/g, Triangulation: https://www.nngroup.com/articles/triangulation-better-research-results-using-multiple-ux-methods/
+- NN/g, Filter categories vs. values: https://www.nngroup.com/articles/filter-categories-values/
+- W3C, WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- Bayut TruCheck: https://www.bayut.com/mybayut/trucheck-bayut-uae
+- Property Finder verified listings: https://www.propertyfinder.ae/blog/propertyfinder-ae-sets-industry-benchmarks-with-the-release-of-verified-listings
