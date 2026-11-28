@@ -164,6 +164,78 @@
   .checks4 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
   .checks4 div { border-radius: 16px; padding: 14px; color: #1f1b16; font-weight: 600; }
   .checks4 span { display: block; font-weight: 400; font-size: 13px; color: #3b342b; margin-top: 4px; }
+  /* Phase 6: themes, epics, user stories, INVEST, UXI matrix */
+  .hier { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .hier > div { flex: 1 1 150px; border-radius: 16px; padding: 14px; color: #1f1b16; position: relative; }
+  .hier > div b { display: block; font-family: var(--serif); font-size: 20px; }
+  .hier > div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .hier > div:not(:last-child)::after { content: "\2192"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); font-weight: 700; color: var(--ink); z-index: 1; }
+  @media (max-width: 640px) { .hier { flex-direction: column; } .hier > div:not(:last-child)::after { content: "\2193"; right: 50%; top: auto; bottom: -10px; transform: translate(50%, 50%); } }
+  .hier.tight > div { flex-basis: 90px; padding: 12px 10px; }
+  .hier.tight > div b { font-size: 17px; }
+  .tree6 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .tree6 .th { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .tree6 .th > b { font-family: var(--serif); font-size: 19px; display: block; margin-bottom: 8px; }
+  .tree6 .ep { background: rgba(255,255,255,.7); border-radius: 12px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+  .tree6 .ep > i { font-style: normal; font-weight: 700; display: block; }
+  .tree6 .ep span { display: inline-block; background: #fffdf8; border: 1.5px dashed #1f1b16; border-radius: 8px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12.5px; }
+  .tree-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin: 10px 0 0; }
+  .tree-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+  .sflow { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); counter-reset: sf; }
+  .sflow li { counter-increment: sf; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .sflow li::before { content: counter(sf); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c, #f8de7e); color: #1f1b16; font-weight: 700; margin-bottom: 6px; }
+  .sflow b { display: block; }
+  .tpl { font-family: var(--serif); font-size: clamp(19px, 2.6vw, 26px); line-height: 1.5; margin: 0; }
+  .tpl .w { border-radius: 8px; padding: 1px 8px; color: #1f1b16; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .tpl .w1 { background: #f6b8d1; } .tpl .w2 { background: #b7d8f5; } .tpl .w3 { background: #bfe8c9; }
+  .tpl-key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 13px; }
+  .tpl-key span { border-radius: 999px; padding: 3px 12px; color: #1f1b16; font-weight: 600; }
+  .fmt { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fmt > div { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .fmt > div b { display: block; font-size: 16px; }
+  .fmt > div span { font-size: 13.5px; color: #3b342b; }
+  .fmt .opt { grid-column: 1 / -1; border: 2px dashed var(--ink); background: transparent; color: var(--ink); }
+  .fmt .opt span { color: inherit; opacity: .8; }
+  @media (max-width: 560px) { .fmt { grid-template-columns: 1fr; } }
+  .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .qs li { background: var(--card); border-radius: 12px; padding: 10px 14px 10px 40px; box-shadow: var(--shadow); font-size: 14px; position: relative; }
+  .qs li::before { content: "?"; position: absolute; left: 12px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: #fbc59c; color: #1f1b16; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .inv { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .inv div { border-radius: 16px; padding: 12px 14px; color: #1f1b16; }
+  .inv div b { font-family: var(--serif); font-size: 40px; line-height: 1; display: block; }
+  .inv div i { font-style: normal; font-weight: 700; display: block; margin-top: 4px; }
+  .inv div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .sprint { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .sprint > span { border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+  .sprint .arr { border: 0; font-family: var(--hand); font-size: 22px; color: var(--accent); }
+  table.uxi { min-width: 860px; font-size: 13px; }
+  table.uxi th, table.uxi td { text-align: center; padding: 6px 8px; }
+  table.uxi th:first-child, table.uxi td:first-child { text-align: left; }
+  table.uxi .grp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  table.uxi tr.theme td { background: rgba(106,76,214,.12); font-weight: 700; text-align: left; }
+  table.uxi td:last-child { white-space: nowrap; }
+  table.uxi tr.sum td:first-child { white-space: nowrap; }
+  table.uxi tr.sum td { background: rgba(31,27,22,.06); font-weight: 600; }
+  table.uxi td.y { font-weight: 700; color: #1f7a4a; }
+  :root[data-theme="dark"] table.uxi td.y { color: #7fd8a5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) table.uxi td.y { color: #7fd8a5; } }
+  .uxi-steps { display: flex; flex-wrap: wrap; gap: 8px; counter-reset: ux; margin: 12px 0 0; padding: 0; list-style: none; }
+  .uxi-steps li { counter-increment: ux; background: #f8de7e; color: #1f1b16; border-radius: 999px; padding: 5px 14px 5px 6px; font-weight: 600; font-size: 14px; }
+  .uxi-steps li::before { content: counter(ux); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1f1b16; color: #f8de7e; font-size: 12px; margin-right: 8px; }
+  .scards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .scard { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 8px solid var(--c, #f8de7e); }
+  .scard .top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .scard blockquote { margin: 10px 0; font-family: var(--serif); font-size: 18px; line-height: 1.4; }
+  .scard h5 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .scard ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .scard .trace { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .scard .trace span { font-size: 12px; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .epics4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .epics4 .note { width: auto; }
+  .capture { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .capture div { background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .capture b { display: block; }
+  .capture q { display: block; margin-top: 6px; font-family: var(--hand); font-size: 18px; color: var(--accent); line-height: 1.15; quotes: "\201C" "\201D"; }
 </style>
 </head>
 <body>
@@ -213,6 +285,7 @@
     <a href="#phase3">Phase 3</a>
     <a href="#p3-requirements">Requirements</a>
     <a href="#phase5">Personas</a>
+    <a href="#phase6">User stories</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -223,7 +296,7 @@
 <section class="hero" style="padding-top:28px">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Case study · Discovery to requirements · Nov 2026</div>
+      <div class="eyebrow">Case study · Discovery to user stories · Nov 2026</div>
       <h1>Real estate industry <span class="hl">design research</span></h1>
       <p class="lede">Before designing a single screen for <b>Wealth House</b>, a real estate brokerage in Dubai, I studied who uses a brokerage website, what they are trying to get done and what gets in their way. The site has one main job: help people <b>browse property listings</b> and <b>view property details</b>.</p>
       <div class="legend" style="margin:18px 0 22px">
@@ -1455,6 +1528,198 @@
   </div>
 </section>
 
+<!-- ================= PHASE 6 ================= -->
+<section id="phase6" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--yellow)">
+      <span class="eyebrow">Phase 6 &middot; Themes, epics and user stories</span>
+      <h2>From personas to a backlog</h2>
+      <p>Each persona&rsquo;s goals drilled down into epics, then into user stories with acceptance criteria. Every story traces back to a step in the task analysis and a requirement, and the whole backlog sits in a UXI matrix.</p>
+      <div class="status-strip"><span>Status: backlog v0.1</span><span>Built on proto-personas</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">6</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#themes-epics">Themes, epics and user stories</a>, <a href="ux-library.html#user-stories">Writing user stories</a>, <a href="ux-library.html#invest">INVEST</a> and <a href="ux-library.html#uxi-matrix">the UXI matrix</a> in my UX Library. The personas are still proto-personas, so every story is a hypothesis <span class="tag a">A</span> until the interviews confirm it. Stories backed by the analytics are marked <span class="tag v">V</span>.</p>
+  </div>
+</section>
+
+<section id="p6-themes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">themes</span>
+      <h2>Five themes, ten epics, thirteen stories</h2>
+      <p class="lede">The themes follow the task analysis: find a home, judge it, reach the agent. Two more cover the family&rsquo;s need to decide together, and the agents who keep the listings current.</p>
+    </div>
+    <div class="tree6 reveal">
+      <div class="th" style="background:#b7d8f5"><b>T1 &middot; Find a home</b>
+        <div class="ep"><i>Search from the home page</i><span>US-01 search by area, type and budget</span></div>
+        <div class="ep"><i>Narrow the results</i><span>US-02 filter and see the count</span><span>US-03 map with schools and commute</span></div>
+        <div class="ep"><i>Land on the right home</i><span>US-13 social post opens that property</span></div>
+      </div>
+      <div class="th" style="background:#f6b8d1"><b>T2 &middot; Trust a listing</b>
+        <div class="ep"><i>Prove it&rsquo;s real</i><span>US-04 permit QR and updated date</span></div>
+        <div class="ep"><i>See it properly</i><span>US-05 photos, plan and video on the page</span></div>
+        <div class="ep"><i>Know the full cost</i><span>US-06 price in my currency, with fees</span></div>
+      </div>
+      <div class="th" style="background:#bfe8c9"><b>T3 &middot; Reach the agent</b>
+        <div class="ep"><i>Contact in one step</i><span>US-07 WhatsApp the named agent</span><span>US-09 private call back</span></div>
+        <div class="ep"><i>See it in person</i><span>US-08 book a viewing today</span></div>
+      </div>
+      <div class="th" style="background:#c9b6f2"><b>T4 &middot; Decide together</b>
+        <div class="ep"><i>Share and shortlist</i><span>US-10 share with a rich preview</span><span>US-11 save a shortlist</span></div>
+      </div>
+      <div class="th" style="background:#f8de7e"><b>T5 &middot; Keep listings current</b>
+        <div class="ep"><i>Remove what&rsquo;s gone</i><span>US-12 agent marks let or sold</span></div>
+        <p class="small" style="margin:12px 0 0;color:#3b342b">Agents aren&rsquo;t a persona yet. This theme flags that gap from phase 5.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p6-epics">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">epics</span>
+      <h2>One persona-driven epic each</h2>
+      <p class="lede">Each epic rewrites a persona&rsquo;s end goals as one high-level story, the way Kelly&rsquo;s became an app. These are what the stories below break down.</p>
+    </div>
+    <div class="epics4">
+      <div class="note pink tape reveal" style="--r:-1.5deg"><span class="small" style="color:#6b2f47">David, remote investor &middot; PRIMARY</span><p style="margin:6px 0 0">As a remote investor, I want to check a Dubai property fully from abroad, so that I can shortlist and deal with one agent without flying in.</p></div>
+      <div class="note mint tape reveal" style="--r:1deg"><span class="small" style="color:#2f5a3a">Priya and Arun, relocating family</span><p style="margin:6px 0 0">As a relocating family, we want to compare communities by school and commute and decide together, so that we move in on time with no surprises.</p></div>
+      <div class="note yellow tape reveal" style="--r:1.5deg"><span class="small" style="color:#5b5347">Khalid, discreet buyer</span><p style="margin:6px 0 0">As a discreet buyer, I want a short, high-quality selection and a private line to one agent, so that I only spend time on homes worth it.</p></div>
+      <div class="note sky tape reveal" style="--r:-1deg"><span class="small" style="color:#22425f">Sara, urgent tenant</span><p style="margin:6px 0 0">As an urgent tenant, I want to see only available homes and book a viewing the same day, so that I can move before my job starts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="p6-stories">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">stories</span>
+      <h2>User stories, with acceptance criteria</h2>
+      <p class="lede">Four of the thirteen in full: who, what and why, the conditions of satisfaction, and the assumptions and dependencies. The rest follow the same pattern and are listed in the matrix below.</p>
+    </div>
+    <div class="scards">
+      <article class="scard reveal" style="--c:#f6b8d1">
+        <div class="top"><span>US-04 &middot; T2 Trust a listing</span><span>David</span></div>
+        <blockquote>As a remote investor, I want to see the DLD permit QR code and the date a listing was last updated, so that I know it&rsquo;s real before I spend time on it.</blockquote>
+        <h5>Acceptance criteria</h5>
+        <ul><li>Every property page shows the permit QR code and &ldquo;Updated on&rdquo; date next to the price, without scrolling on a 375 px phone.</li><li>Scanning the QR code opens the official DLD record for that listing.</li><li>A listing not updated for 30 days is hidden from results until an agent confirms it.</li><li>4 of 5 test users rate &ldquo;I trust this listing&rdquo; 4 out of 5 or higher.</li></ul>
+        <h5>Assumptions and dependencies</h5>
+        <ul><li><span class="tag a">A</span> Remote buyers know what the QR code proves. Test in the interviews.</li><li>Depends on agents entering the permit number in the CMS (US-12).</li></ul>
+        <div class="trace"><span>HTA 3.3</span><span>D-01</span><span>UX-04</span></div>
+      </article>
+      <article class="scard reveal" style="--c:#bfe8c9">
+        <div class="top"><span>US-07 &middot; T3 Reach the agent</span><span>David, Sara, Khalid, family</span></div>
+        <blockquote>As a remote investor, I want to message the named agent on WhatsApp from the property page in one tap, with the listing already referenced, so that I can deal with one person across time zones.</blockquote>
+        <h5>Acceptance criteria</h5>
+        <ul><li>WhatsApp, Call and Enquire sit on every property page, with the agent&rsquo;s name and photo.</li><li>WhatsApp opens with the listing reference and link pre-filled.</li><li>Enquire sends inside the page, never through an email app, and accepts any country code.</li><li>Each button fires its own named event into the listing-to-enquiry funnel.</li><li>4 of 5 test users contact the agent in under 3 minutes.</li></ul>
+        <h5>Assumptions and dependencies</h5>
+        <ul><li><span class="tag v">V</span> 0 form sends and 5 call or WhatsApp taps in 90 days.</li><li><span class="tag a">A</span> Agents reply within working hours in Dubai. The page states expected reply time.</li></ul>
+        <div class="trace"><span>HTA 4.1, 4.2</span><span>F-04</span><span>D-03</span><span>D-04</span><span>UX-01</span></div>
+      </article>
+      <article class="scard reveal" style="--c:#b7d8f5">
+        <div class="top"><span>US-08 &middot; T3 Reach the agent</span><span>Sara, family</span></div>
+        <blockquote>As an urgent tenant, I want to pick a viewing slot for today or tomorrow from the property page, so that I don&rsquo;t lose the flat while waiting for a reply.</blockquote>
+        <h5>Acceptance criteria</h5>
+        <ul><li>The page shows the agent&rsquo;s next free slots, or says plainly that none are free this week.</li><li>Booking takes a name, phone number and slot, and nothing else.</li><li>The visitor gets a WhatsApp confirmation with the address and the agent&rsquo;s name.</li><li>Only listings marked available can be booked.</li></ul>
+        <h5>Assumptions and dependencies</h5>
+        <ul><li><span class="tag a">A</span> Agents will keep a shared calendar up to date. Check in the staff interview.</li><li>Depends on US-07 (contact) and US-12 (availability).</li></ul>
+        <div class="trace"><span>HTA 4.3</span><span>F-04</span><span>new: viewing booking</span></div>
+      </article>
+      <article class="scard reveal" style="--c:#c9b6f2">
+        <div class="top"><span>US-10 &middot; T4 Decide together</span><span>Priya and Arun</span></div>
+        <blockquote>As a relocating family, we want to share a listing to each other on WhatsApp with its photo and price showing, so that we can agree without opening every link.</blockquote>
+        <h5>Acceptance criteria</h5>
+        <ul><li>A Share button on every property page opens the phone&rsquo;s share sheet.</li><li>The WhatsApp preview shows the main photo, price in AED, bedrooms and area.</li><li>The shared link opens that exact property, not the home page.</li></ul>
+        <h5>Assumptions and dependencies</h5>
+        <ul><li><span class="tag a">A</span> Families share listings rather than browse side by side. Confirm in 3 or more interviews before building.</li><li>Depends on US-05 (a full property page to share).</li></ul>
+        <div class="trace"><span>HTA 2.3</span><span>F-06</span><span>E-02</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="p6-invest">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">INVEST</span>
+      <h2>Checking the stories, and the order to build them</h2>
+      <p class="lede">Running all thirteen through INVEST changed four of them, and the dependencies set the build order.</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <div class="capture">
+          <div><b>S &middot; Small</b>&ldquo;Contact the agent and book a viewing&rdquo; was too big for one sprint. Split into US-07 and US-08.</div>
+          <div><b>E &middot; Estimable</b>US-06 can&rsquo;t be estimated until we know where exchange rates come from. It gets a short technical spike first.</div>
+          <div><b>V &middot; Valuable</b>US-09, a private call back, serves only Khalid and has no evidence yet. Kept, but at the bottom.</div>
+          <div><b>T &middot; Testable</b>&ldquo;Listings feel trustworthy&rdquo; became US-04, with a QR check, a 30-day rule and a rating target.</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <thead><tr><th>Build order</th><th>Stories</th><th>Why then</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>US-01, 05, 07, 12</td><td>Depend on nothing</td></tr>
+              <tr><td>2</td><td>US-02, 03, 04, 08, 09, 10, 11, 13</td><td>Need search, the property page, contact or the agents&rsquo; CMS fields</td></tr>
+              <tr><td>3</td><td>US-06</td><td>After the exchange-rate spike</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:8px">No story depends on more than two others, so none needed rewriting for independence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p6-uxi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">UXI matrix</span>
+      <h2>The backlog, with the UX left in</h2>
+      <p class="lede">Every story against the four personas. UX complexity and business impact are my first estimates <span class="tag a">A</span>. Developer estimates and test results stay empty until a developer and real participants fill them.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="uxi">
+        <thead>
+          <tr class="grp"><th></th><th colspan="4">Target personas</th><th colspan="3">Estimates and priority</th><th colspan="3">UX metrics</th><th></th></tr>
+          <tr><th>Story</th><th>David</th><th>Family</th><th>Khalid</th><th>Sara</th><th>UX complexity</th><th>Dev points</th><th>Business impact</th><th>Verified</th><th>Design complete</th><th>Task completion</th><th>Traces to</th></tr>
+        </thead>
+        <tbody>
+          <tr class="theme"><td colspan="12">T1 Find a home</td></tr>
+          <tr><td>US-01 Search from the home page</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td>2</td><td>tbd</td><td>H</td><td>Y</td><td>N</td><td>&ndash;</td><td>HTA 1 &middot; F-01</td></tr>
+          <tr><td>US-02 Filter and see the count</td><td class="y">Y</td><td class="y">Y</td><td></td><td class="y">Y</td><td>2</td><td>tbd</td><td>H</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 2.1 &middot; F-02</td></tr>
+          <tr><td>US-03 Map with schools and commute</td><td></td><td class="y">Y</td><td></td><td class="y">Y</td><td>4</td><td>tbd</td><td>M</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 2.2 &middot; new</td></tr>
+          <tr><td>US-13 Social post opens that property</td><td></td><td class="y">Y</td><td></td><td class="y">Y</td><td>1</td><td>tbd</td><td>H</td><td>Y</td><td>N</td><td>&ndash;</td><td>F-05</td></tr>
+          <tr class="theme"><td colspan="12">T2 Trust a listing</td></tr>
+          <tr><td>US-04 Permit QR and updated date</td><td class="y">Y</td><td class="y">Y</td><td></td><td class="y">Y</td><td>1</td><td>tbd</td><td>H</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 3.3 &middot; D-01, UX-04</td></tr>
+          <tr><td>US-05 Photos, plan and video on the page</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td>2</td><td>tbd</td><td>H</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 3.1 &middot; F-03</td></tr>
+          <tr><td>US-06 Price in my currency, with fees</td><td class="y">Y</td><td></td><td></td><td></td><td>3</td><td>spike</td><td>M</td><td>Y</td><td>N</td><td>&ndash;</td><td>HTA 3.2 &middot; D-02</td></tr>
+          <tr class="theme"><td colspan="12">T3 Reach the agent</td></tr>
+          <tr><td>US-07 WhatsApp the named agent</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td>2</td><td>tbd</td><td>H</td><td>Y</td><td>N</td><td>&ndash;</td><td>HTA 4.1, 4.2 &middot; F-04</td></tr>
+          <tr><td>US-08 Book a viewing today</td><td></td><td class="y">Y</td><td></td><td class="y">Y</td><td>4</td><td>tbd</td><td>M</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 4.3 &middot; new</td></tr>
+          <tr><td>US-09 Private call back</td><td></td><td></td><td class="y">Y</td><td></td><td>2</td><td>tbd</td><td>L</td><td>N</td><td>N</td><td>&ndash;</td><td>F-04</td></tr>
+          <tr class="theme"><td colspan="12">T4 Decide together</td></tr>
+          <tr><td>US-10 Share with a rich preview</td><td></td><td class="y">Y</td><td></td><td></td><td>2</td><td>tbd</td><td>M</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 2.3 &middot; F-06, E-02</td></tr>
+          <tr><td>US-11 Save a shortlist</td><td class="y">Y</td><td class="y">Y</td><td></td><td></td><td>3</td><td>tbd</td><td>M</td><td>N</td><td>N</td><td>&ndash;</td><td>HTA 2.3 &middot; F-06</td></tr>
+          <tr class="theme"><td colspan="12">T5 Keep listings current</td></tr>
+          <tr><td>US-12 Agent marks let or sold</td><td class="y">Y</td><td></td><td></td><td class="y">Y</td><td>2</td><td>tbd</td><td>H</td><td>N</td><td>N</td><td>&ndash;</td><td>U-03</td></tr>
+          <tr class="sum"><td>Stories serving this persona</td><td>8</td><td>10</td><td>4</td><td>9</td><td colspan="7"></td></tr>
+          <tr class="sum"><td>Persona verified?</td><td>N</td><td>N</td><td>N</td><td>N</td><td colspan="7"></td></tr>
+          <tr class="sum"><td>Took part in testing</td><td>0</td><td>0</td><td>0</td><td>0</td><td colspan="7"></td></tr>
+          <tr class="sum"><td>Task completion, SUS, NPS</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td colspan="7"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">&ldquo;Verified&rdquo; is Y only where the analytics already support the story: 91% land on the home page (US-01), social visits leave after one page (US-13), 47% of visitors are abroad (US-06) and no enquiry form was ever sent (US-07). On a phone, scroll the table sideways.</p>
+    <div class="grid g2" style="margin-top:22px;align-items:start">
+      <div class="callout reveal"><b>What the matrix shows.</b> The family is touched by the most stories (10), but David stays primary. Count isn&rsquo;t priority: his stories are the ones every other persona also needs. The matrix does show that the family&rsquo;s own stories (map, sharing, shortlist) are all unverified, so the interviews must test them before anyone builds them.</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>Sprint 1 proposal.</b> US-01, 04, 05, 07, 12 and 13: high impact, everything they depend on is in the same sprint, and four of the six serve every persona or are backed by data. Together they fix the two places the live site breaks the task flow (step 3 gallery, step 4 contact).</div>
+    </div>
+    <p class="small reveal" style="margin-top:18px"><b>Next:</b> take the four epics into the interviews and ask each participant to rank the stories that apply to them. Ask a developer to estimate story points. After the usability test, fill in task completion, SUS and NPS for each persona, and add an agent persona for T5.</p>
+  </div>
+</section>
+
 <!-- ================= NEXT ================= -->
 <section id="next">
   <div class="wrap">
@@ -1470,6 +1735,7 @@
           <li>Run the <a href="#p3-methods">phase 3 plan</a>: survey, 6 to 9 interviews, contextual inquiry, a staff session and a card sort</li>
           <li>Review 3 months of enquiries by channel</li>
           <li>Turn findings into validated personas, an empathy map and a journey map</li>
+          <li>Estimate the user stories with a developer and plan sprint 1</li>
           <li>Prototype the listing card and details page, then test with 5 users</li>
         </ol>
       </div>

@@ -271,6 +271,74 @@
   .checklist { list-style: none; padding: 0; margin: 0; }
   .checklist li { padding: 6px 0 6px 30px; position: relative; }
   .checklist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; border-radius: 6px; background: #bfe8c9; box-shadow: inset 0 0 0 2px #2f7a4a; }
+  /* Phase 6: themes, epics, user stories, INVEST, UXI matrix */
+  .hier { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .hier > div { flex: 1 1 150px; border-radius: 16px; padding: 14px; color: #1f1b16; position: relative; }
+  .hier > div b { display: block; font-family: var(--serif); font-size: 20px; }
+  .hier > div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .hier > div:not(:last-child)::after { content: "\2192"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); font-weight: 700; color: var(--ink); z-index: 1; }
+  @media (max-width: 640px) { .hier { flex-direction: column; } .hier > div:not(:last-child)::after { content: "\2193"; right: 50%; top: auto; bottom: -10px; transform: translate(50%, 50%); } }
+  .hier.tight > div { flex-basis: 90px; padding: 12px 10px; }
+  .hier.tight > div b { font-size: 17px; }
+  .tree6 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .tree6 .th { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .tree6 .th > b { font-family: var(--serif); font-size: 19px; display: block; margin-bottom: 8px; }
+  .tree6 .ep { background: rgba(255,255,255,.7); border-radius: 12px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+  .tree6 .ep > i { font-style: normal; font-weight: 700; display: block; }
+  .tree6 .ep span { display: inline-block; background: #fffdf8; border: 1.5px dashed #1f1b16; border-radius: 8px; padding: 2px 8px; margin: 4px 4px 0 0; font-size: 12.5px; }
+  .tree-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin: 10px 0 0; }
+  .tree-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+  .sflow { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); counter-reset: sf; }
+  .sflow li { counter-increment: sf; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .sflow li::before { content: counter(sf); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c, #f8de7e); color: #1f1b16; font-weight: 700; margin-bottom: 6px; }
+  .sflow b { display: block; }
+  .tpl { font-family: var(--serif); font-size: clamp(19px, 2.6vw, 26px); line-height: 1.5; margin: 0; }
+  .tpl .w { border-radius: 8px; padding: 1px 8px; color: #1f1b16; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .tpl .w1 { background: #f6b8d1; } .tpl .w2 { background: #b7d8f5; } .tpl .w3 { background: #bfe8c9; }
+  .tpl-key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 13px; }
+  .tpl-key span { border-radius: 999px; padding: 3px 12px; color: #1f1b16; font-weight: 600; }
+  .fmt { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fmt > div { border-radius: 16px; padding: 14px; color: #1f1b16; }
+  .fmt > div b { display: block; font-size: 16px; }
+  .fmt > div span { font-size: 13.5px; color: #3b342b; }
+  .fmt .opt { grid-column: 1 / -1; border: 2px dashed var(--ink); background: transparent; color: var(--ink); }
+  .fmt .opt span { color: inherit; opacity: .8; }
+  @media (max-width: 560px) { .fmt { grid-template-columns: 1fr; } }
+  .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .qs li { background: var(--card); border-radius: 12px; padding: 10px 14px 10px 40px; box-shadow: var(--shadow); font-size: 14px; position: relative; }
+  .qs li::before { content: "?"; position: absolute; left: 12px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: #fbc59c; color: #1f1b16; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .inv { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .inv div { border-radius: 16px; padding: 12px 14px; color: #1f1b16; }
+  .inv div b { font-family: var(--serif); font-size: 40px; line-height: 1; display: block; }
+  .inv div i { font-style: normal; font-weight: 700; display: block; margin-top: 4px; }
+  .inv div span { font-size: 13px; color: #3b342b; display: block; margin-top: 4px; }
+  .sprint { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .sprint > span { border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+  .sprint .arr { border: 0; font-family: var(--hand); font-size: 22px; color: var(--accent); }
+  table.uxi { min-width: 860px; font-size: 13px; }
+  table.uxi th, table.uxi td { text-align: center; padding: 6px 8px; }
+  table.uxi th:first-child, table.uxi td:first-child { text-align: left; }
+  table.uxi .grp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  table.uxi tr.theme td { background: rgba(106,76,214,.12); font-weight: 700; text-align: left; }
+  table.uxi td:last-child { white-space: nowrap; }
+  table.uxi tr.sum td:first-child { white-space: nowrap; }
+  table.uxi tr.sum td { background: rgba(31,27,22,.06); font-weight: 600; }
+  table.uxi td.y { font-weight: 700; color: #1f7a4a; }
+  :root[data-theme="dark"] table.uxi td.y { color: #7fd8a5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) table.uxi td.y { color: #7fd8a5; } }
+  .uxi-steps { display: flex; flex-wrap: wrap; gap: 8px; counter-reset: ux; margin: 12px 0 0; padding: 0; list-style: none; }
+  .uxi-steps li { counter-increment: ux; background: #f8de7e; color: #1f1b16; border-radius: 999px; padding: 5px 14px 5px 6px; font-weight: 600; font-size: 14px; }
+  .uxi-steps li::before { content: counter(ux); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1f1b16; color: #f8de7e; font-size: 12px; margin-right: 8px; }
+  .scards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .scard { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 8px solid var(--c, #f8de7e); }
+  .scard .top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .scard blockquote { margin: 10px 0; font-family: var(--serif); font-size: 18px; line-height: 1.4; }
+  .scard h5 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .scard ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .scard .trace { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .scard .trace span { font-size: 12px; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .epics4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .epics4 .note { width: auto; }
 </style>
 </head>
 <body>
@@ -314,6 +382,10 @@
     <a href="#req-spec">Specification</a>
     <a href="#personas">Personas</a>
     <a href="#behavioural-variables">Behavioural variables</a>
+    <a href="#themes-epics">Themes &amp; epics</a>
+    <a href="#user-stories">User stories</a>
+    <a href="#invest">INVEST</a>
+    <a href="#uxi-matrix">UXI matrix</a>
   </nav>
 </div>
 
@@ -342,6 +414,10 @@
       <a href="#req-spec" class="note mint tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 9 &middot; phase 4</span><h3 style="margin:4px 0 0">Requirement specification</h3></a>
       <a href="#personas" class="note pink tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b2f47">chapter 10 &middot; phase 5</span><h3 style="margin:4px 0 0">Personas</h3></a>
       <a href="#behavioural-variables" class="note sky tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#22425f">chapter 11 &middot; phase 5</span><h3 style="margin:4px 0 0">Behavioural variables</h3></a>
+      <a href="#themes-epics" class="note yellow tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#5b5347">chapter 12 &middot; phase 6</span><h3 style="margin:4px 0 0">Themes, epics &amp; stories</h3></a>
+      <a href="#user-stories" class="note mint tape" style="--r:-2deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 13 &middot; phase 6</span><h3 style="margin:4px 0 0">Writing user stories</h3></a>
+      <a href="#invest" class="note lilac tape" style="--r:1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#4b3f6b">chapter 14 &middot; phase 6</span><h3 style="margin:4px 0 0">INVEST</h3></a>
+      <a href="#uxi-matrix" class="note peach tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#6b3f22">chapter 15 &middot; phase 6</span><h3 style="margin:4px 0 0">UXI matrix</h3></a>
     </div>
   </div>
 </section>
@@ -2040,11 +2116,383 @@
   </div>
 </section>
 
+
+<!-- =================================================================== -->
+<!-- CHAPTER 12: THEMES, EPICS AND USER STORIES (PHASE 6) -->
+<!-- =================================================================== -->
+<div class="chapter" id="themes-epics">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--yellow)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 12 &middot; Phase 6: themes, epics and user stories</span>
+      <h2>Themes, epics and user stories</h2>
+      <p>How a big product breaks down into work a team can build, and how personas keep that work pointed at real people.</p>
+      <span class="big" aria-hidden="true">&#9776;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="tes-what" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Theme, epic, user story</h3><span class="k">from big to small</span></div>
+    <div class="hier reveal">
+      <div style="background:#c9b6f2"><b>Theme</b><span>Groups separate stories under the same category, so related work sits together.</span></div>
+      <div style="background:#f8de7e"><b>Epic</b><span>A large body of work, too big for one go, that is broken down into user stories.</span></div>
+      <div style="background:#b7d8f5"><b>User story</b><span>A short requirement or request, written from the end user&rsquo;s point of view.</span></div>
+      <div style="background:#bfe8c9"><b>Acceptance criteria + tasks</b><span>How we&rsquo;ll know the story is done, and the jobs the team does to build it.</span></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">Redrawn after a diagram by Aspirent (aspirent.com).</p>
+  </div>
+</section>
+
+<section class="topic" id="tes-example">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Example: online ticket booking</h3><span class="k">one product, broken down</span></div>
+    <div class="tree6 reveal">
+      <div class="th" style="background:#c9b6f2"><b>Theme: Book a flight</b>
+        <div class="ep"><i>Epic: Log in</i><span>Register or log in</span></div>
+        <div class="ep"><i>Epic: Search flight</i><span>Search one airline</span><span>Search other airlines</span><span>Search more airlines</span></div>
+        <div class="ep"><i>Epic: Choose flight</i><span>Select with a simple click</span><span>Show flight details</span></div>
+        <div class="ep"><i>Epic: Get discount</i><span>Calculate the discount</span><span>Show the discount</span></div>
+        <div class="ep"><i>Epic: Payment details</i><span>Pay with PayPal</span><span>Pay with Visa</span><span>Pay with other cards</span></div>
+        <div class="ep"><i>Epic: Confirm booking</i><span>Confirm button</span><span>Confirmation page</span></div>
+      </div>
+      <div class="th" style="background:#f6b8d1"><b>Theme: Manage profile</b>
+        <div class="ep"><i>Epic: Edit profile</i><span>stories&hellip;</span></div>
+        <div class="ep"><i>Epic: Remove profile</i><span>stories&hellip;</span></div>
+        <p class="small" style="margin:12px 0 0;color:#3b342b">Every theme gets the same treatment: epics first, then the stories inside each epic.</p>
+      </div>
+    </div>
+    <div class="tree-legend reveal"><span><i style="background:#c9b6f2"></i>theme</span><span><i style="background:rgba(255,255,255,.9);border:1px solid var(--line)"></i>epic</span><span><i style="border:1.5px dashed var(--ink)"></i>user story</span></div>
+  </div>
+</section>
+
+<section class="topic" id="tes-agile">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">User stories in Agile</h3><span class="k">sprint by sprint</span></div>
+      <p style="margin-top:0">In Agile development, user stories describe <b>all</b> of the functionality to be built.</p>
+      <ol class="sflow">
+        <li style="--c:#f8de7e"><b>Write the stories</b>Every feature is a story from a user&rsquo;s point of view.</li>
+        <li style="--c:#b7d8f5"><b>Prioritise per sprint</b>The scrum master chooses which stories go into each sprint.</li>
+        <li style="--c:#c9b6f2"><b>Talk to users</b>Developers may discuss a story with users while building it.</li>
+        <li style="--c:#bfe8c9"><b>Accept it (UAT)</b>Each story is tied to user acceptance testing.</li>
+      </ol>
+    </div>
+    <div class="callout reveal"><b>Why UAT matters.</b> A story can be built exactly as written and still not satisfy the user. The user acceptance test is then the basis for negotiating what changes, so it&rsquo;s agreed before the work starts, not argued about afterwards.</div>
+  </div>
+</section>
+
+<section class="topic" id="persona-epics">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Persona-driven epics</h3><span class="k">start from goals</span></div>
+      <p style="margin-top:0">Personas hold a user&rsquo;s needs, motives, values, expectations and goals. To turn them into work, <b>drill each persona&rsquo;s goals down into epics</b>. An epic is a high-level user story, later broken into smaller stories.</p>
+      <div class="hier tight" style="margin-top:12px">
+        <div style="background:#f6b8d1"><b>Persona</b><span>who, and what they want</span></div>
+        <div style="background:#c9b6f2"><b>Goals</b><span>3 to 5 end goals</span></div>
+        <div style="background:#f8de7e"><b>Epics</b><span>one or more per goal</span></div>
+        <div style="background:#b7d8f5"><b>Stories</b><span>small enough to build</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Good at, and careful with</h3>
+      <div class="grid g2" style="gap:12px">
+        <div class="note mint" style="width:auto;--r:-1deg"><h4 style="margin:0">Good at</h4><p class="small" style="margin:6px 0 0">Stating requirements as one-line stories. Fitting Agile sprints. Written as a problem statement from the person who has the problem.</p></div>
+        <div class="note peach" style="width:auto;--r:1deg"><h4 style="margin:0">Careful with</h4><p class="small" style="margin:6px 0 0">One line hides a lot. Make sure the requirements and performance measures are understood before development starts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="persona-epics-eg">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Deriving work from a persona</h3><span class="k">Sue buys jeans</span></div>
+      <div class="note white tape" style="width:auto;--r:-1deg"><p style="margin:0;color:#1f1b16;font-size:17px">&ldquo;Sue wants to buy a pair of black, skinny fit jeans, in size 12, and wants her purchase delivered to her work address because she is not home during the weekdays.&rdquo;</p></div>
+      <p>One sentence about one persona already needs a collection of features:</p>
+      <div class="encompass"><span style="background:#f8de7e">filter by colour</span><span style="background:#b7d8f5">filter by fit</span><span style="background:#f6b8d1">filter by size</span><span style="background:#bfe8c9">delivery address that isn&rsquo;t home</span><span style="background:#c9b6f2">checkout</span></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">A university example: Kelly</h3>
+      <p style="margin-top:0" class="small">A university-wide initiative wants to make information and subject experts easier to find. Kelly&rsquo;s persona points to a digital tool for social engagement and peer collaboration.</p>
+      <div class="index-card" style="transform:rotate(-.6deg)">
+        <h4>Kelly, 20</h4>
+        <div class="ic-grid">
+          <div class="ph" aria-hidden="true">&#9786;</div>
+          <div><u>About</u><br>1st-year Business Information Systems student</div>
+          <div><u>Motivations</u><br>technology; good peer relationships</div>
+          <div><u>Frustrations</u><br>finding course info; reaching the university; connecting with students</div>
+          <div><u>Goals</u><br>become a knowledge management expert; connect with peers; a 2:1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap reveal" style="margin-top:22px">
+    <div class="callout"><b>Kelly&rsquo;s epic:</b> &ldquo;As an active student, I would like a responsive and robust mobile app, so I can engage and collaborate with the other students learning about Knowledge Management in my class, in real time.&rdquo;
+      <p class="small" style="margin:8px 0 0">Her love of technology became &ldquo;mobile app&rdquo;. Her goal of connecting with peers became &ldquo;engage and collaborate&rdquo;. The epic is still high level, but it captures what she&rsquo;s trying to achieve and keeps the work centred on her.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 13: WRITING USER STORIES (PHASE 6) -->
+<!-- =================================================================== -->
+<div class="chapter" id="user-stories">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--mint)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 13 &middot; Phase 6: themes, epics and user stories</span>
+      <h2>Writing user stories</h2>
+      <p>Who wants what, and why. Then the acceptance criteria that say when it&rsquo;s done, and the assumptions and dependencies behind it.</p>
+      <span class="big" aria-hidden="true">&ldquo;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="us-www" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Who, what, why</h3><span class="k">all three, every time</span></div>
+      <p style="margin-top:0">User stories exist to state requirements, so a story isn&rsquo;t complete without three things: a particular person (<b>who</b>) saying <b>what</b> they want and <b>why</b>.</p>
+      <p class="tpl">As a <span class="w w1">&lt;the who&gt;</span> I want to <span class="w w2">&lt;the what&gt;</span> so that <span class="w w3">&lt;the why&gt;</span></p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Kelly&rsquo;s epic, broken into stories</h3>
+      <div class="grid g2" style="gap:12px">
+        <div class="note sky" style="width:auto;--r:-1.5deg"><p class="small" style="margin:0">As a student, I want a chat tool with my peers in real time, so I can collaborate and share knowledge.</p></div>
+        <div class="note yellow" style="width:auto;--r:1deg"><p class="small" style="margin:0">As a student, I want a space where course materials are stored, so I can get documents quickly.</p></div>
+        <div class="note pink" style="width:auto;--r:1.5deg"><p class="small" style="margin:0">As a student, I want to see my course grades, so I can check my progress.</p></div>
+        <div class="note mint" style="width:auto;--r:-1deg"><p class="small" style="margin:0">As a student, I want to send and receive emails with peers quickly, so I can engage with them about a class.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="us-format">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">The format</h3><span class="k">three parts</span></div>
+      <div class="fmt">
+        <div style="background:#b7d8f5"><b>User story</b><span>What the user wants, at a high level.</span></div>
+        <div style="background:#bfe8c9"><b>Acceptance criteria</b><span>Also called conditions of satisfaction. Lets the team and users check it was built correctly.</span></div>
+        <div class="opt"><b>Assumptions and dependencies</b> <span>(optional) What we believe is true, and what has to exist first.</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">A worked story</h3>
+      <p class="tpl" style="font-size:clamp(17px,2.2vw,22px)">As a <span class="w w1">collector of rare antique items</span>, I want <span class="w w2">eBay to notify me when the item gets listed</span> so that <span class="w w3">I can purchase it to add to my collection.</span></p>
+      <div class="tpl-key"><span style="background:#f6b8d1">who</span><span style="background:#b7d8f5">what</span><span style="background:#bfe8c9">why</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="us-ac">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Acceptance criteria</h3><span class="k">conditions of satisfaction</span></div>
+      <div class="note white tape" style="width:auto;--r:1deg"><p style="margin:0;color:#1f1b16;font-size:17px">Acceptance criteria define the <b>boundaries</b> of a user story, and are used to confirm when a story is <b>completed and working as intended</b>.</p></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Questions the eBay story leaves open</h3>
+      <p class="small" style="margin-top:0">Developers and testers need these answered before they can build or test it:</p>
+      <ul class="qs">
+        <li>Which page lets the user ask for a notification: the home page, a new page, or every page?</li>
+        <li>What information describes the item they&rsquo;re waiting for?</li>
+        <li>How is it entered: a free text field, or a predefined list?</li>
+        <li>How are they notified: email, SMS or a phone call?</li>
+      </ul>
+      <p class="small muted">Each answer becomes an acceptance criterion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="us-ad">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Assumptions and dependencies</h3><span class="k">for the eBay story</span></div>
+    <div class="grid g2 reveal" style="gap:16px">
+      <div class="card"><h4 style="margin:0 0 6px">Assumptions</h4>
+        <ul style="margin:0;padding-left:18px"><li>A large number of users will find this feature useful.</li><li>Items people want aren&rsquo;t readily available on other e-commerce sites.</li></ul>
+        <p class="small muted" style="margin:10px 0 0">Assumptions help the team decide whether a story is effective as it is, or needs refining.</p></div>
+      <div class="card"><h4 style="margin:0 0 6px">Dependencies</h4>
+        <p style="margin:0">Other stories or features that must be built first. Here, the eBay home page must already exist, because the new feature depends on it.</p>
+        <p class="small muted" style="margin:10px 0 0">Dependencies help plan the order in which stories are built.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 14: INVEST (PHASE 6) -->
+<!-- =================================================================== -->
+<div class="chapter" id="invest">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--lilac)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 14 &middot; Phase 6: themes, epics and user stories</span>
+      <h2>INVEST: is it a good story?</h2>
+      <p>Six checks used in Agile development to judge the quality of a user story before it goes into a sprint.</p>
+      <span class="big" aria-hidden="true">&#10003;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="invest-six" style="padding-top:24px">
+  <div class="wrap">
+    <div class="inv reveal">
+      <div style="background:#f8de7e"><b>I</b><i>Independent</i><span>Few or no stories must be built first.</span></div>
+      <div style="background:#f6b8d1"><b>N</b><i>Negotiable</i><span>Discussed with the team, and maybe users, then updated.</span></div>
+      <div style="background:#bfe8c9"><b>V</b><i>Valuable</i><span>Results in something useful to the user.</span></div>
+      <div style="background:#b7d8f5"><b>E</b><i>Estimable</i><span>Developers can estimate the effort. If not, it&rsquo;s too big or too vague.</span></div>
+      <div style="background:#fbc59c"><b>S</b><i>Small</i><span>Fits in one sprint of 2 to 3 weeks.</span></div>
+      <div style="background:#c9b6f2"><b>T</b><i>Testable</i><span>The team agrees how completion will be checked.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="invest-i">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Independent</h3><span class="k">untangle the order</span></div>
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <thead><tr><th>Story</th><th>Depends on</th></tr></thead>
+          <tbody>
+            <tr><td>Ann</td><td>Bob</td></tr>
+            <tr><td>Michael</td><td>Colin</td></tr>
+            <tr><td>Colin</td><td>nothing</td></tr>
+            <tr><td>Karen</td><td>Bob, Ann</td></tr>
+            <tr><td>Bob</td><td>Michael</td></tr>
+            <tr><td>Jo</td><td>Colin, Bob</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">Order of implementation</h3>
+      <ol class="sflow" style="grid-template-columns:1fr">
+        <li style="--c:#bfe8c9">Colin, which depends on nothing</li>
+        <li style="--c:#bfe8c9">Michael</li>
+        <li style="--c:#b7d8f5">Bob</li>
+        <li style="--c:#f6b8d1">Ann, Jo and Karen</li>
+      </ol>
+      <div class="callout" style="margin-top:14px">If a story has too many dependencies, rewrite it to reduce them.</div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="invest-nvest">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Negotiable, valuable, estimable</h3><span class="k">N, V, E</span></div>
+      <div class="card" style="margin-bottom:12px"><h4 style="margin:0">Negotiable</h4><p class="small" style="margin:6px 0 0">Once drafted, a story is presented to the rest of the team, and possibly users, for discussion, feedback and suggestions. It may then be updated.</p></div>
+      <div class="card" style="margin-bottom:12px"><h4 style="margin:0">Valuable</h4><p class="small" style="margin:6px 0 0">A story must result in functionality that is useful or valuable to the user.</p></div>
+      <div class="card"><h4 style="margin:0">Estimable</h4><p class="small" style="margin:6px 0 0">The team should be able to estimate the effort. If they can&rsquo;t, the story is either too big or too vague.</p></div>
+    </div>
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Small and testable</h3><span class="k">S, T</span></div>
+      <div class="sprint"><span>User stories</span><span class="arr">&rarr;</span><span>2 to 3 weeks: a sprint</span><span class="arr">&rarr;</span><span>working app</span></div>
+      <p style="margin-top:0">If a story is too big to build in 2 to 3 weeks, break it into smaller logical chunks.</p>
+      <div class="card"><h4 style="margin:0">Testable</h4><p class="small" style="margin:6px 0 0">The team agrees how a story&rsquo;s completion will be verified. To see whether a story is testable, check its acceptance criteria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="us-benefits">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Why use user stories in design</h3><span class="k">five benefits</span></div>
+    <div class="include6 reveal">
+      <div><b>User&rsquo;s view, fast</b>They capture the user&rsquo;s perspective quickly and simply.</div>
+      <div><b>Value, fast</b>Programmers can quickly deliver user value with Agile.</div>
+      <div><b>Milestones</b>A project can be chunked into smaller milestones.</div>
+      <div><b>Costs</b>Development costs are easier to estimate.</div>
+      <div><b>Collaboration</b>They make it easier to work with clients and users.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 15: UXI MATRIX (PHASE 6) -->
+<!-- =================================================================== -->
+<div class="chapter" id="uxi-matrix">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--peach)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 15 &middot; Phase 6: themes, epics and user stories</span>
+      <h2>The UXI matrix</h2>
+      <p>A product backlog with the UX left in: which personas each story serves, how hard it is to design, and whether it has been verified and tested.</p>
+      <span class="big" aria-hidden="true">&#9638;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="uxi-what" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What it is</h3><span class="k">UX Integration Matrix</span></div>
+      <p style="margin-top:0">The UXI matrix is a simple, flexible tool that extends the product backlog to include UX factors Agile teams don&rsquo;t normally track. To make one, add several UX data points to your user stories.</p>
+      <ol class="uxi-steps"><li>List users</li><li>List stories</li><li>Groom</li><li>Estimate</li><li>Assign</li><li>Track</li></ol>
+      <p class="small muted" style="margin-top:10px">Bonus: link each row to its design deliverables. The matrix comes from UX Innovation (Jon Innes).</p>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-top:0">What it solves</h3>
+      <ul class="checklist" style="margin:0">
+        <li>You have a long list of user stories.</li>
+        <li>You struggle to organise and prioritise them and see the big picture.</li>
+        <li>You want to see the dependencies between stories more clearly.</li>
+        <li>You want to see how the stories affect different persona types.</li>
+        <li>You and your team need to understand the UX priorities and the status of work in progress.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="uxi-layout">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">The layout</h3><span class="k">illustrative values</span></div>
+    <div class="table-wrap reveal">
+      <table class="uxi">
+        <thead>
+          <tr class="grp"><th></th><th colspan="4">Target personas</th><th colspan="3">Estimates and priority</th><th colspan="3">UX metrics</th><th colspan="3">UX staffing</th></tr>
+          <tr><th>Story</th><th>A</th><th>B</th><th>C</th><th>N</th><th>UX complexity</th><th>Dev estimate (points)</th><th>Business impact</th><th>Story verified</th><th>Design complete</th><th>Task completion</th><th>IxD</th><th>UR</th><th>VD</th></tr>
+        </thead>
+        <tbody>
+          <tr class="theme"><td colspan="14">Theme A</td></tr>
+          <tr><td>User story 1</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td>4</td><td>100</td><td>H</td><td>Y</td><td>Y</td><td>65%</td><td></td><td></td><td></td></tr>
+          <tr><td>User story 2</td><td></td><td class="y">Y</td><td class="y">Y</td><td></td><td>2</td><td>20</td><td>L</td><td>Y</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>User story 3</td><td></td><td></td><td></td><td class="y">Y</td><td>2</td><td>13</td><td>M</td><td>Y</td><td>Y</td><td></td><td>Bob</td><td>Sue</td><td>Joe</td></tr>
+          <tr class="theme"><td colspan="14">Theme B</td></tr>
+          <tr><td>User story 4</td><td></td><td class="y">Y</td><td></td><td></td><td>1</td><td>5</td><td>L</td><td></td><td></td><td>90%</td><td></td><td>Sue</td><td>Joe</td></tr>
+          <tr><td>User story 5</td><td></td><td class="y">Y</td><td class="y">Y</td><td class="y">Y</td><td>1</td><td>40</td><td>H</td><td></td><td></td><td></td><td>Jane</td><td></td><td></td></tr>
+          <tr class="sum"><td>Overall persona weight</td><td>3</td><td>8</td><td>6</td><td>5</td><td colspan="9"></td></tr>
+          <tr class="sum"><td>Persona verified?</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td colspan="9"></td></tr>
+          <tr class="sum"><td>Took part in testing</td><td>8</td><td>8</td><td>8</td><td>8</td><td colspan="9"></td></tr>
+          <tr class="sum"><td>Task completion rate</td><td>73%</td><td>81%</td><td>87%</td><td>78%</td><td colspan="9"></td></tr>
+          <tr class="sum"><td>SUS score</td><td>65%</td><td>80%</td><td>90%</td><td>85%</td><td colspan="9"></td></tr>
+          <tr class="sum"><td>Net Promoter Score</td><td>6.5</td><td>8.5</td><td>9</td><td>7.5</td><td colspan="9"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted reveal" style="margin-top:8px">Redrawn after the simplified UXI matrix from UX Innovation. IxD = interaction designer, UR = user researcher, VD = visual designer. On a phone, scroll the table sideways.</p>
+  </div>
+</section>
+
+<section class="topic" id="uxi-legend">
+  <div class="wrap">
+    <div class="topic-head reveal"><h3 style="margin:0">Reading the columns</h3><span class="k">legend</span></div>
+    <div class="capture reveal">
+      <div><b>Persona (Y)</b>Yes, this story applies to that persona.</div>
+      <div><b>UX complexity, 1 to 5</b>Design effort, kept separate from build effort. Could be a count of personas to consider, or of pages to design.</div>
+      <div><b>Business impact, H M L</b>The product owner&rsquo;s view of how important it is to support this story.</div>
+      <div><b>Story verified, Y or N</b>Is this story fact or fiction? Is it based on user research or customer input?</div>
+      <div><b>Design complete, Y or N</b>Do we know enough about the UI to code and test it? Link to the design artifacts.</div>
+      <div><b>Task completion, 0 to 100%</b>Share of users seen to complete the story without any help.</div>
+      <div><b>Staffing</b>Who owns the design, at whatever level of fidelity is agreed.</div>
+      <div><b>Persona rows</b>Weight, whether the persona is verified, how many took part in testing, and their task completion, SUS and NPS.</div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 5</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 6</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>

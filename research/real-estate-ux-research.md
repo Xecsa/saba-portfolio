@@ -171,3 +171,30 @@ These are proto-personas v0.2, built with Cooper's seven steps. Each persona's p
 - **Sara, 29, the urgent tenant (secondary).** Goals: find something available now within budget and number of cheques; book a viewing the same day; avoid listings that are already gone.
 
 **Gaps:** no seller or landlord persona yet. Interviews (P1 to P9) will place real people on the scales.
+
+## Phase 6: Themes, epics and user stories (backlog v0.1)
+
+Method: UX Library chapters 12 to 15 (themes, epics and user stories; writing user stories; INVEST; the UXI matrix). Built on the phase 5 proto-personas, so every story is a hypothesis [Assumption] until interviews confirm it.
+
+**Persona-driven epics**
+- David (primary): As a remote investor, I want to check a Dubai property fully from abroad, so that I can shortlist and deal with one agent without flying in.
+- Priya and Arun: As a relocating family, we want to compare communities by school and commute and decide together, so that we move in on time with no surprises.
+- Khalid: As a discreet buyer, I want a short, high-quality selection and a private line to one agent, so that I only spend time on homes worth it.
+- Sara: As an urgent tenant, I want to see only available homes and book a viewing the same day, so that I can move before my job starts.
+
+**Themes and stories** (traces in brackets)
+- T1 Find a home: US-01 search from the home page (HTA 1, F-01) [Verified]; US-02 filter and see the count (HTA 2.1, F-02); US-03 map with schools and commute (HTA 2.2, new); US-13 social post opens that property (F-05) [Verified]
+- T2 Trust a listing: US-04 permit QR and updated date (HTA 3.3, D-01, UX-04); US-05 photos, plan and video on the page (HTA 3.1, F-03); US-06 price in my currency, with fees (HTA 3.2, D-02) [Verified]
+- T3 Reach the agent: US-07 WhatsApp the named agent (HTA 4.1-4.2, F-04, D-03, D-04) [Verified]; US-08 book a viewing today (HTA 4.3, new); US-09 private call back (F-04)
+- T4 Decide together: US-10 share with a rich preview (F-06, E-02); US-11 save a shortlist (F-06)
+- T5 Keep listings current: US-12 agent marks let or sold (U-03). Agents are not a persona yet (gap).
+
+Full acceptance criteria, assumptions and dependencies are written for US-04, US-07, US-08 and US-10 on the case study page.
+
+**INVEST changes:** split "contact and book a viewing" into US-07 and US-08 (Small); US-06 needs an exchange-rate spike (Estimable); US-09 kept at the bottom (Valuable, one persona, no evidence); "listings feel trustworthy" rewritten as US-04 with testable criteria.
+
+**Build order:** 1) US-01, 05, 07, 12; 2) US-02, 03, 04, 08, 09, 10, 11, 13; 3) US-06 after the spike.
+
+**UXI matrix:** stories per persona: David 8, family 10, Khalid 4, Sara 9. David stays primary (count is not priority); the family's own stories are all unverified and must be tested first. No persona is verified and nobody has been tested yet.
+
+**Sprint 1 proposal:** US-01, 04, 05, 07, 12, 13.
