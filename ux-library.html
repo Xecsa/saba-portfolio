@@ -221,6 +221,56 @@
   .rq p { margin: 6px 0 0; font-size: 14px; }
   .rq .lbl { font-weight: 700; }
   .rq .tr { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); }
+  .specs { display: grid; gap: 12px; }
+  .spec { background: var(--card); border-radius: 16px; padding: 12px 16px 14px; box-shadow: var(--shadow); }
+  .spec .t { font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .spec .row { display: grid; grid-template-columns: minmax(70px, 18%) 1fr minmax(70px, 18%); gap: 10px; align-items: center; }
+  .spec .end { font-size: 12px; color: var(--ink-2); line-height: 1.2; }
+  .spec .end.r { text-align: right; }
+  .spec .track { position: relative; height: 34px; }
+  .spec .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: linear-gradient(90deg, var(--l, #b7d8f5), var(--rr, #bfe8c9)); border-radius: 3px; }
+  .spec .who { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #1f1b16; border: 2px solid #1f1b16; background: var(--c, #fffdf8); }
+  .spec .who.ring { box-shadow: 0 0 0 4px rgba(230, 74, 60, .55); }
+  .spec .who + .who { }
+  .spec-key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; margin: 0 0 12px; }
+  .spec-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .spec-key i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #1f1b16; display: inline-grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #1f1b16; }
+  .book { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+  .book .cover { aspect-ratio: 2/3; border-radius: 6px 12px 12px 6px; background: #1f1b16; color: #b7d8f5; padding: 12px 10px; font-family: var(--serif); font-size: 15px; line-height: 1.15; box-shadow: 6px 6px 0 rgba(0,0,0,.15); position: relative; overflow: hidden; }
+  .book .cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,.08) 14px 16px); }
+  .book .cover small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .14em; color: #f3eee6; margin-bottom: 8px; }
+  .encompass { display: flex; flex-wrap: wrap; gap: 8px; }
+  .encompass span { border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; color: #1f1b16; }
+  .seven { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; counter-reset: s7; }
+  .seven li { counter-increment: s7; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; background: var(--card); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 15px; }
+  .seven li::before { content: counter(s7); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-weight: 600; background: var(--c, #f8de7e); color: #1f1b16; }
+  .seven a { font-size: 12px; font-weight: 600; }
+  .venn5 { max-width: 420px; margin: 0 auto; display: block; width: 100%; height: auto; }
+  .var5 { display: grid; gap: 10px; }
+  .var5 div { border-left: 6px solid var(--c); background: var(--card); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .var5 b { display: block; font-size: 15px; }
+  .var5 .eg { font-family: var(--hand); font-size: 18px; color: var(--accent); line-height: 1.15; display: block; margin-top: 4px; }
+  .capture { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .capture div { background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+  .capture b { display: block; }
+  .capture q { display: block; margin-top: 6px; font-family: var(--hand); font-size: 18px; color: var(--accent); line-height: 1.15; quotes: "\201C" "\201D"; }
+  .checks4 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .checks4 div { border-radius: 16px; padding: 14px; color: #1f1b16; font-weight: 600; }
+  .checks4 span { display: block; font-weight: 400; font-size: 13px; color: #3b342b; margin-top: 4px; }
+  .ptypes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .index-card { background: #fffdf8; color: #1f1b16; border-radius: 6px; padding: 18px 20px; box-shadow: var(--shadow); background-image: repeating-linear-gradient(transparent 0 27px, #c6dbf0 27px 28px); background-position: 0 52px; border-top: 3px solid #f2876b; font-family: var(--hand); font-size: 20px; line-height: 28px; transform: rotate(-1deg); }
+  .index-card h4 { font-family: var(--hand); font-size: 30px; margin: 0 0 8px; color: #1f1b16; }
+  .index-card .ic-grid { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 6px 18px; }
+  .index-card .ph { grid-row: span 2; border: 2.5px solid #1f1b16; border-radius: 4px; height: 120px; display: grid; place-items: center; }
+  .index-card u { text-decoration-thickness: 2px; }
+  @media (max-width: 640px) { .index-card .ic-grid { grid-template-columns: 1fr; } .index-card .ph { grid-row: auto; height: 90px; width: 90px; } .book { grid-template-columns: 90px 1fr; } }
+  .include6 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); counter-reset: i6; }
+  .include6 div { counter-increment: i6; background: var(--card); border-radius: 14px; padding: 12px 14px 12px 46px; box-shadow: var(--shadow); font-size: 14px; position: relative; }
+  .include6 div::before { content: counter(i6); position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+  .include6 b { display: block; }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { padding: 6px 0 6px 30px; position: relative; }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 18px; border-radius: 6px; background: #bfe8c9; box-shadow: inset 0 0 0 2px #2f7a4a; }
 </style>
 </head>
 <body>
@@ -262,6 +312,8 @@
     <a href="#guidelines">Guidelines</a>
     <a href="#testing-kit">Testing kit</a>
     <a href="#req-spec">Specification</a>
+    <a href="#personas">Personas</a>
+    <a href="#behavioural-variables">Behavioural variables</a>
   </nav>
 </div>
 
@@ -288,6 +340,8 @@
       <a href="#task-analysis" class="note lilac tape" style="--r:-2deg;text-decoration:none"><span class="small" style="color:#4b3f6b">chapter 7 &middot; phase 4</span><h3 style="margin:4px 0 0">Task analysis</h3></a>
       <a href="#guidelines" class="note peach tape" style="--r:1.5deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b3f22">chapter 8 &middot; phase 4</span><h3 style="margin:4px 0 0">Guidelines revisited</h3></a>
       <a href="#req-spec" class="note mint tape" style="--r:-1deg;text-decoration:none"><span class="small" style="color:#2f5a3a">chapter 9 &middot; phase 4</span><h3 style="margin:4px 0 0">Requirement specification</h3></a>
+      <a href="#personas" class="note pink tape" style="--r:2deg;text-decoration:none;margin-top:30px"><span class="small" style="color:#6b2f47">chapter 10 &middot; phase 5</span><h3 style="margin:4px 0 0">Personas</h3></a>
+      <a href="#behavioural-variables" class="note sky tape" style="--r:-1.5deg;text-decoration:none"><span class="small" style="color:#22425f">chapter 11 &middot; phase 5</span><h3 style="margin:4px 0 0">Behavioural variables</h3></a>
     </div>
   </div>
 </section>
@@ -1743,11 +1797,254 @@
   </div>
 </section>
 
+
+<!-- =================================================================== -->
+<!-- CHAPTER 10: PERSONAS (PHASE 5) -->
+<!-- =================================================================== -->
+<div class="chapter" id="personas">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--pink)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 10 &middot; Phase 5: personas</span>
+      <h2>Personas</h2>
+      <p>Fictional characters built from research, so the whole team designs for real people with real goals instead of &ldquo;the user&rdquo;.</p>
+      <span class="big" aria-hidden="true">&#9786;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="personas-what" style="padding-top:24px">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Where personas come from</h3><span class="k">1998</span></div>
+      <div class="book">
+        <div class="cover" aria-hidden="true"><small>ALAN COOPER</small>The Inmates Are Running the Asylum</div>
+        <p style="margin:0">In 1998 Alan Cooper wrote <i>The Inmates Are Running the Asylum</i>. One of its chapters introduced personas as a design tool. Since then they have been widely used, including in Agile Scrum development.</p>
+      </div>
+    </div>
+    <div class="note white tape reveal" style="--r:1deg;width:auto">
+      <span class="small" style="color:#5b5347">definition</span>
+      <p style="margin:8px 0 0;color:#1f1b16;font-size:17px">Personas are fictional characters that you create <b>based on your research</b> to represent the different user types that might use your service, product or website.</p>
+      <p class="small" style="margin:10px 0 0;color:#3b342b">They help you understand your users&rsquo; needs, experiences, behaviours and goals. They also remind you that different people have different needs and expectations, and help you identify with the user you&rsquo;re designing for.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="personas-why">
+  <div class="wrap grid g2" style="align-items:center">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">What a persona holds</h3><span class="k">and why we keep one handy</span></div>
+      <p style="margin-top:0">Personas encompass a user&rsquo;s</p>
+      <div class="encompass"><span style="background:#f8de7e">needs</span><span style="background:#b7d8f5">motivations</span><span style="background:#f6b8d1">values</span><span style="background:#bfe8c9">expectations</span><span style="background:#c9b6f2">goals</span></div>
+      <p>and help us develop user-centred products and solutions.</p>
+    </div>
+    <div class="card reveal">
+      <svg viewBox="0 0 320 150" width="100%" aria-hidden="true">
+        <circle cx="160" cy="75" r="30" fill="#f6b8d1" stroke="#1f1b16" stroke-width="2.5"/><circle cx="160" cy="66" r="9" fill="#1f1b16"/><path d="M144 92c3-10 29-10 32 0" fill="#1f1b16"/>
+        <g stroke="#1f1b16" stroke-width="2" stroke-dasharray="4 4"><path d="M130 64 70 32M130 86 70 118M190 64l60-32M190 86l60 32"/></g>
+        <g font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1f1b16" text-anchor="middle">
+          <rect x="18" y="14" width="96" height="30" rx="15" fill="#f8de7e"/><text x="66" y="33">stakeholders</text>
+          <rect x="18" y="106" width="96" height="30" rx="15" fill="#b7d8f5"/><text x="66" y="125">designers</text>
+          <rect x="206" y="14" width="96" height="30" rx="15" fill="#bfe8c9"/><text x="254" y="33">developers</text>
+          <rect x="206" y="106" width="96" height="30" rx="15" fill="#c9b6f2"/><text x="254" y="125">everyone else</text>
+        </g>
+      </svg>
+      <p class="small" style="margin:8px 0 0">Pull a persona out when you need to explain what the experience should be like to stakeholders, designers, developers and anyone else on the project.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="persona-steps">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Steps to construct personas</h3><span class="k">Cooper&rsquo;s seven</span></div>
+      <p style="margin-top:0">For Cooper, personas are users&rsquo; <b>behaviour patterns</b>, built from interviews with and observations of users or potential users.</p>
+      <ol class="seven">
+        <li style="--c:#f8de7e">Identify behavioural variables <a href="#bv-step1">step 1</a></li>
+        <li style="--c:#b7d8f5">Map interview subjects to behavioural variables <a href="#bv-map">step 2</a></li>
+        <li style="--c:#b7d8f5">Identify significant behaviour patterns <a href="#bv-patterns">step 3</a></li>
+        <li style="--c:#c9b6f2">Synthesise characteristics and relevant goals <a href="#bv-goals">step 4</a></li>
+        <li style="--c:#c9b6f2">Check for completeness and redundancy <a href="#bv-goals">step 5</a></li>
+        <li style="--c:#bfe8c9">Expand the description of attributes and behaviours <a href="#bv-narrative">step 6</a></li>
+        <li style="--c:#bfe8c9">Designate persona types <a href="#bv-narrative">step 7</a></li>
+      </ol>
+      <p class="small muted" style="margin-top:10px">Cooper, Reimann and Cronin (2007), <i>About Face 3: The Essentials of Interaction Design</i>.</p>
+    </div>
+    <div class="reveal" id="bv-step1">
+      <h3 style="margin-top:0">Step 1: identify behavioural variables</h3>
+      <svg class="venn5" viewBox="0 0 320 300" role="img" aria-label="Five overlapping circles: activities, attitudes, aptitudes, motivations and skills">
+        <g fill-opacity=".55" stroke="#1f1b16" stroke-width="2">
+          <circle cx="160" cy="105" r="70" fill="#f8de7e"/><circle cx="222" cy="150" r="70" fill="#b7d8f5"/><circle cx="198" cy="220" r="70" fill="#bfe8c9"/><circle cx="122" cy="220" r="70" fill="#f6b8d1"/><circle cx="98" cy="150" r="70" fill="#c9b6f2"/>
+        </g>
+        <g font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1f1b16" text-anchor="middle">
+          <text x="160" y="64">Activities</text><text x="262" y="140">Attitudes</text><text x="226" y="262">Aptitudes</text><text x="94" y="262">Motivations</text><text x="58" y="140">Skills</text>
+        </g>
+        <text x="160" y="172" text-anchor="middle" font-family="Caveat, cursive" font-size="22" fill="#1f1b16">a person</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="var5" style="margin-top:18px">
+      <div class="reveal" style="--c:#f8de7e"><b>Activities</b>What the user does, and how often and how much. <span class="eg">Browses listings every evening, or once a year.</span></div>
+      <div class="reveal" style="--c:#b7d8f5"><b>Attitudes</b>What the user thinks about the product domain and technology. <span class="eg">&ldquo;Agents oversell. I check everything myself.&rdquo;</span></div>
+      <div class="reveal" style="--c:#bfe8c9"><b>Aptitudes</b>The general education and training the user has. <span class="eg">Knows what a service charge and an off-plan payment plan are.</span></div>
+      <div class="reveal" style="--c:#f6b8d1"><b>Motivations</b>Why the user is engaged in the activity. <span class="eg">A home for the family, or a rental yield.</span></div>
+      <div class="reveal" style="--c:#c9b6f2"><b>Skills</b>The user&rsquo;s capabilities with technology and the product domain. <span class="eg">Comfortable with maps and filters, or calls instead.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- CHAPTER 11: BEHAVIOURAL VARIABLES (PHASE 5) -->
+<!-- =================================================================== -->
+<div class="chapter" id="behavioural-variables">
+  <div class="wrap">
+    <div class="chapter-title reveal" style="background:var(--sky)">
+      <span class="small" style="font-weight:600;letter-spacing:.12em;text-transform:uppercase">Chapter 11 &middot; Phase 5: personas</span>
+      <h2>Behavioural variables</h2>
+      <p>The ranges along which people differ. Map real people onto them, look for clusters, and the clusters become personas.</p>
+      <span class="big" aria-hidden="true">&harr;</span>
+    </div>
+  </div>
+</div>
+
+<section class="topic" id="bv-capture" style="padding-top:24px">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">How to capture behavioural variables</h3><span class="k">during data gathering</span></div>
+    <p class="reveal" style="max-width:70ch;margin-top:0">Typically you capture some of the following. Each one can become an interview, focus group or survey question:</p>
+    <div class="capture">
+      <div class="reveal"><b>Goals</b>on your website, service or product<q>What were you hoping to find today?</q></div>
+      <div class="reveal"><b>Motivations</b>for using it<q>Why are you looking now?</q></div>
+      <div class="reveal"><b>Pain points</b>or current frustrations<q>What annoyed you last time you searched?</q></div>
+      <div class="reveal"><b>Demographics</b>such as age, location and sex<q>Where do you live at the moment?</q></div>
+      <div class="reveal"><b>Attitude</b>in general, or towards the product<q>How do you feel about property portals?</q></div>
+      <div class="reveal"><b>A short bio</b>about their background<q>Tell me a bit about yourself.</q></div>
+      <div class="reveal"><b>Technical ability</b>plus which devices they use, and how often<q>Which device do you search on most?</q></div>
+      <div class="reveal"><b>Other brands or sites</b>they like<q>Which apps do you enjoy using?</q></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="bv-map">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 2: map subjects to variables</h3></div>
+      <p style="margin-top:0">Once you have a set of behavioural variables from the interviews, place each interviewee on each variable.</p>
+      <p class="callout small">Precise positions don&rsquo;t matter. Approximate positioning is fine.</p>
+    </div>
+    <div class="reveal">
+      <p class="small muted" style="margin:0 0 8px">Example from the lecture: users mapped against behavioural variables for online shopping.</p>
+      <div class="specs">
+        <div class="spec" style="--l:#6a8fd6;--rr:#3a9a5b"><div class="t">Shopping focus</div><div class="row"><span class="end">Service-oriented</span><div class="track"><span class="who" style="left:3%">3</span><span class="who" style="left:52%">2</span><span class="who" style="left:85%">1</span><span class="who" style="left:92%">4</span><span class="who" style="left:99%">5</span></div><span class="end r">Price-oriented</span></div></div>
+        <div class="spec" style="--l:#7a7166;--rr:#f2876b"><div class="t">Reason to shop</div><div class="row"><span class="end">Necessity only</span><div class="track"><span class="who" style="left:2%">1</span><span class="who" style="left:9%">4</span><span class="who" style="left:38%">2</span><span class="who" style="left:62%">5</span><span class="who" style="left:97%">3</span></div><span class="end r">Entertainment</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="bv-patterns">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 3: find significant patterns</h3></div>
+      <p style="margin-top:0">Look for clusters of people that occur across several variables. People who cluster together on <b>6 to 8 variables</b> represent a significant behaviour pattern. That pattern becomes the basis of a persona.</p>
+      <p class="small">In the example, users 1 and 4 are price-oriented <i>and</i> shop out of necessity. User 3 is the opposite on both. That gives two patterns already.</p>
+    </div>
+    <div class="reveal">
+      <div class="specs">
+        <div class="spec" style="--l:#6a8fd6;--rr:#3a9a5b"><div class="t">Shopping focus</div><div class="row"><span class="end">Service-oriented</span><div class="track"><span class="who ring" style="left:3%;--c:#f2876b">3</span><span class="who" style="left:52%">2</span><span class="who ring" style="left:85%;--c:#b7d8f5">1</span><span class="who ring" style="left:92%;--c:#b7d8f5">4</span><span class="who" style="left:99%">5</span></div><span class="end r">Price-oriented</span></div></div>
+        <div class="spec" style="--l:#7a7166;--rr:#f2876b"><div class="t">Reason to shop</div><div class="row"><span class="end">Necessity only</span><div class="track"><span class="who ring" style="left:2%;--c:#b7d8f5">1</span><span class="who ring" style="left:9%;--c:#b7d8f5">4</span><span class="who" style="left:38%">2</span><span class="who" style="left:62%">5</span><span class="who ring" style="left:97%;--c:#f2876b">3</span></div><span class="end r">Entertainment</span></div></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">The lecture shows two more examples of the same method: a fitness app mapped on weight goal, activity level, goal horizon and health knowledge (<a href="http://myfitnesspal.leandroiwai.com/personas/">Leandro Iwai</a>), and phone buyers on a &ldquo;wants a new phone&rdquo; to &ldquo;needs a new phone&rdquo; scale (<a href="https://asinthecity.com/">As in the City</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="bv-goals">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 4: synthesise characteristics and goals</h3></div>
+      <ul class="checklist" style="margin:0">
+        <li>Goals are the most critical thing to synthesise from interviews and observations.</li>
+        <li>Derive them from the behaviour patterns that make up each persona.</li>
+        <li>Goals must relate directly to the product being designed.</li>
+        <li>Each persona should have <b>3 to 5 end goals</b>.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 5: check completeness and redundancy</h3></div>
+      <p style="margin-top:0">By now the personas start to come to life. Check:</p>
+      <div class="checks4">
+        <div style="background:#f8de7e">Did you miss anything?</div>
+        <div style="background:#b7d8f5">Are the personas complete?</div>
+        <div style="background:#bfe8c9">Do you need more research?</div>
+        <div style="background:#f6b8d1">Any similar personas?<span>Eliminate! Merge them into one.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="bv-narrative">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 6: expand attributes and behaviours</h3></div>
+      <p style="margin-top:0">Write a narrative of <b>no more than one or two pages</b> that:</p>
+      <ul style="padding-left:18px;margin:0">
+        <li>introduces the persona&rsquo;s job and lifestyle</li>
+        <li>gives a paragraph to each one or two key characteristics from step 4</li>
+        <li>tells a short story (a sketch of &ldquo;a day at work&rdquo;) or a bio</li>
+        <li>says what the persona is looking for in the product: their goals</li>
+        <li><b>no design thinking yet</b></li>
+      </ul>
+      <p>Attach a suitable photo to each persona to make them real.</p>
+    </div>
+    <div class="reveal">
+      <div class="topic-head"><h3 style="margin:0">Step 7: designate persona types</h3></div>
+      <div class="ptypes">
+        <div class="note yellow tape" style="--r:-1deg;width:auto"><h4 style="margin:0 0 6px;color:#1f1b16">Primary persona</h4><p class="small" style="margin:0;color:#3b342b">The main target for the interface design.</p></div>
+        <div class="note lilac tape" style="--r:1deg;width:auto"><h4 style="margin:0 0 6px;color:#1f1b16">Secondary persona</h4><p class="small" style="margin:0;color:#3b342b">Mostly satisfied by the design for the primary persona, but with specific needs that aren&rsquo;t a priority for the primary.</p></div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Cooper defines more categories in <i>The Inmates Are Running the Asylum</i> and <i>About Face 2.0</i> (p. 72).</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="bv-include">
+  <div class="wrap">
+    <div class="topic-head"><h3 style="margin:0">What to include in a persona</h3><span class="k">via the Interaction Design Foundation</span></div>
+    <div class="include6">
+      <div class="reveal"><b>Name, age, gender and an image</b></div>
+      <div class="reveal"><b>A tag line</b>what the persona does, or what matters in their life</div>
+      <div class="reveal"><b>Experience and skills</b>in the area of your product or service</div>
+      <div class="reveal"><b>Context of use</b>whether use is voluntary, how often, and on which device</div>
+      <div class="reveal"><b>Goals, attitudes and concerns</b>when using your product or service</div>
+      <div class="reveal"><b>Quotes or a short scenario</b>showing their attitude, including how they solve the need today</div>
+    </div>
+
+    <div class="grid g2" style="margin-top:30px;align-items:center">
+      <div class="index-card reveal" aria-label="Sketch of a persona index card">
+        <h4>Sara the urgent tenant</h4>
+        <div class="ic-grid">
+          <div class="ph"><svg width="70" height="80" viewBox="0 0 70 80" aria-hidden="true"><circle cx="35" cy="28" r="16" fill="none" stroke="#1f1b16" stroke-width="2.5"/><path d="M19 26c0-14 32-14 32 0M10 78c2-20 48-20 50 0" fill="none" stroke="#1f1b16" stroke-width="2.5"/></svg></div>
+          <div><u>Attributes</u><br>new job, phone only</div>
+          <div><u>Goals</u><br>keys within days</div>
+          <div><u>Concerns</u><br>listings already gone</div>
+          <div><u>Quote</u><br>&ldquo;Is it still available?&rdquo;</div>
+        </div>
+      </div>
+      <p class="reveal" style="margin:0">A quick index card, like the lecture&rsquo;s &ldquo;Belinda the Biker&rdquo; sketch, is enough to start with: attributes, goals, concerns and a quote. The full Wealth House personas, built with these steps, are on the <a href="real-estate-research.html#phase5">research page</a>.</p>
+    </div>
+
+    <div class="callout reveal" style="margin-top:30px">
+      <b>Summary.</b> Personas are research-based characters for the people you design for. Build them Cooper&rsquo;s way: find the behavioural variables, map real people onto them, turn clusters into personas, give each 3 to 5 goals, cut duplicates, write a short narrative, then pick the primary.
+    </div>
+    <p class="small muted" style="margin-top:14px">Course reference: CST3180 Week 5, User Experience Design. Cooper (1998), <i>The Inmates Are Running the Asylum</i>; Cooper, Reimann and Cronin (2007), <i>About Face 3</i>.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 4</span>
+    <span>Saba &middot; Product designer &middot; Content adapted from CST3180 User Experience Design, Weeks 1 to 5</span>
     <span><a href="real-estate-research.html">Research</a> &middot; <a href="index.html">Home</a></span>
   </div>
 </footer>

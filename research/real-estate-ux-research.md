@@ -149,3 +149,25 @@ Status: plan ready, fieldwork next. Requirements v0.1 are tagged with the eviden
 - Environmental: E-01 sunlight readability, WCAG 2.2 AA; E-02 WhatsApp share preview; E-03 Figma to Framer, LCP of 2.5 s or less; E-04 lead ownership and reply time.
 
 Conflict: full media on the property page vs speed on mobile data. Proposed fix: key facts and contact above the fold, media loaded lazily.
+
+## Phase 5: Personas from behavioural variables (Nov 2026)
+
+These are proto-personas v0.2, built with Cooper's seven steps. Each persona's position on the scales is an assumption until the interviews run.
+
+**Behavioural variables:**
+- motivation (somewhere to live ↔ investment)
+- search location (in Dubai ↔ abroad; 47% of visitors are abroad)
+- urgency (months ↔ days)
+- Dubai market knowledge (first time ↔ seasoned)
+- what decides it (price and yield ↔ lifestyle and area)
+- trust (one agent ↔ verifies everything)
+- device and channel (phone and WhatsApp ↔ laptop and email; 56% of visits are on mobile)
+- who decides (alone ↔ family)
+
+**Personas:**
+- **David, 44, the remote investor (primary).** Goals: be sure a listing is real; know the full cost and likely rent in dollars; work with one responsive agent across time zones; shortlist without travelling.
+- **Priya and Arun, 36 and 38, the relocating family (secondary).** Goals: pick the right community; agree as a family; move in on time.
+- **Khalid, 52, the discreet buyer (secondary).** Goals: see only homes worth his time; keep the process private; have one trusted agent.
+- **Sara, 29, the urgent tenant (secondary).** Goals: find something available now within budget and number of cheques; book a viewing the same day; avoid listings that are already gone.
+
+**Gaps:** no seller or landlord persona yet. Interviews (P1 to P9) will place real people on the scales.

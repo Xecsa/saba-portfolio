@@ -147,6 +147,23 @@
   .pri.must { background: #f2876b; color: #1f1b16; }
   .pri.should { background: var(--yellow); color: #1f1b16; }
   .pri.could { background: var(--mint); color: #1f1b16; }
+  .specs { display: grid; gap: 12px; }
+  .spec { background: var(--card); border-radius: 16px; padding: 12px 16px 14px; box-shadow: var(--shadow); }
+  .spec .t { font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .spec .row { display: grid; grid-template-columns: minmax(70px, 18%) 1fr minmax(70px, 18%); gap: 10px; align-items: center; }
+  .spec .end { font-size: 12px; color: var(--ink-2); line-height: 1.2; }
+  .spec .end.r { text-align: right; }
+  .spec .track { position: relative; height: 34px; }
+  .spec .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: linear-gradient(90deg, var(--l, #b7d8f5), var(--rr, #bfe8c9)); border-radius: 3px; }
+  .spec .who { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #1f1b16; border: 2px solid #1f1b16; background: var(--c, #fffdf8); }
+  .spec .who.ring { box-shadow: 0 0 0 4px rgba(230, 74, 60, .55); }
+  .spec .who + .who { }
+  .spec-key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; margin: 0 0 12px; }
+  .spec-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .spec-key i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #1f1b16; display: inline-grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: #1f1b16; }
+  .checks4 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .checks4 div { border-radius: 16px; padding: 14px; color: #1f1b16; font-weight: 600; }
+  .checks4 span { display: block; font-weight: 400; font-size: 13px; color: #3b342b; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -195,6 +212,7 @@
     <a href="#implications">Implications</a>
     <a href="#phase3">Phase 3</a>
     <a href="#p3-requirements">Requirements</a>
+    <a href="#phase5">Personas</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -691,7 +709,7 @@
     <div class="arrow-down" aria-hidden="true">&darr; both feed &darr;</div>
     <div class="picture reveal">
       <h3>A picture of users and their needs</h3>
-      <p style="margin:0;opacity:.85">Four early personas. They're built from desk research and still need checking in interviews <span class="tag a">Assumption</span></p>
+      <p style="margin:0;opacity:.85">Four early personas. They're built from desk research and still need checking in interviews <span class="tag a">Assumption</span>. Rebuilt with behavioural variables in <a href="#phase5" style="color:inherit">phase 5</a>.</p>
     </div>
 
     <div class="clothesline grid g4" style="margin-top:34px">
@@ -1312,6 +1330,127 @@
     <div class="grid g2" style="margin-top:20px">
       <p class="callout small reveal" style="margin:0"><b>Conflict to resolve:</b> D-01 and F-03 want everything on the property page, but E-03 needs the page fast on mobile data. Proposed: keep the key facts and contact above the fold, and load media lazily. <span class="tag r">R</span></p>
       <p class="callout small reveal" style="margin:0"><b>What changes after fieldwork:</b> every <span class="tag a">A</span> becomes <span class="tag v">V</span> or gets dropped, priorities are re-ranked, and the fit criteria become the tasks for the <a href="ux-library.html#usability">phase 2 usability test</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHASE 5 ================= -->
+<section id="phase5" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--pink)">
+      <span class="eyebrow">Phase 5 &middot; Personas</span>
+      <h2>Personas from behavioural variables</h2>
+      <p>The four early personas from step 4, rebuilt with Cooper&rsquo;s seven steps: variables first, then patterns, goals, a check for gaps, and a primary persona to design for.</p>
+      <div class="status-strip"><span>Status: proto-personas v0.2</span><span>To be replaced by interview data</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">5</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Method: <a href="ux-library.html#personas">Personas</a> and <a href="ux-library.html#behavioural-variables">Behavioural variables</a> in my UX Library. The interviews haven&rsquo;t run yet, so the dots below are the four proto-personas, not real participants <span class="tag a">A</span>. After fieldwork, each interviewee (P1 to P9) gets their own dot, and the clusters may change.</p>
+  </div>
+</section>
+
+<section id="p5-variables">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">steps 1 &amp; 2</span>
+      <h2>Variables, and where each persona sits</h2>
+      <p class="lede">Eight behavioural variables for property search, covering activities, attitudes, aptitudes, motivations and skills. Each one comes from the brief, desk research or the analytics.</p>
+    </div>
+    <div class="spec-key reveal">
+      <span><i style="background:#f6b8d1">1</i> Remote investor</span>
+      <span><i style="background:#bfe8c9">2</i> Relocating family</span>
+      <span><i style="background:#f8de7e">3</i> Discreet buyer</span>
+      <span><i style="background:#b7d8f5">4</i> Urgent tenant</span>
+    </div>
+    <div class="specs reveal">
+      <div class="spec"><div class="t">Motivation: why they&rsquo;re looking</div><div class="row"><span class="end">Somewhere to live</span><div class="track"><span class="who" style="left:4%;--c:#b7d8f5">4</span><span class="who" style="left:18%;--c:#bfe8c9">2</span><span class="who" style="left:40%;--c:#f8de7e">3</span><span class="who" style="left:92%;--c:#f6b8d1">1</span></div><span class="end r">An investment</span></div></div>
+      <div class="spec"><div class="t">Activity: where they search from <span class="tag v">V</span> 47% of visitors are outside the UAE</div><div class="row"><span class="end">In Dubai</span><div class="track"><span class="who" style="left:8%;--c:#b7d8f5">4</span><span class="who" style="left:22%;--c:#f8de7e">3</span><span class="who" style="left:68%;--c:#bfe8c9">2</span><span class="who" style="left:95%;--c:#f6b8d1">1</span></div><span class="end r">Abroad</span></div></div>
+      <div class="spec"><div class="t">Activity: urgency</div><div class="row"><span class="end">Browsing for months</span><div class="track"><span class="who" style="left:22%;--c:#f6b8d1">1</span><span class="who" style="left:32%;--c:#f8de7e">3</span><span class="who" style="left:56%;--c:#bfe8c9">2</span><span class="who" style="left:95%;--c:#b7d8f5">4</span></div><span class="end r">Needs keys in days</span></div></div>
+      <div class="spec"><div class="t">Aptitude: Dubai market knowledge</div><div class="row"><span class="end">First time</span><div class="track"><span class="who" style="left:14%;--c:#bfe8c9">2</span><span class="who" style="left:45%;--c:#b7d8f5">4</span><span class="who" style="left:70%;--c:#f6b8d1">1</span><span class="who" style="left:84%;--c:#f8de7e">3</span></div><span class="end r">Seasoned</span></div></div>
+      <div class="spec"><div class="t">Attitude: what decides it</div><div class="row"><span class="end">Price and yield</span><div class="track"><span class="who" style="left:8%;--c:#f6b8d1">1</span><span class="who" style="left:34%;--c:#b7d8f5">4</span><span class="who" style="left:72%;--c:#bfe8c9">2</span><span class="who" style="left:92%;--c:#f8de7e">3</span></div><span class="end r">Lifestyle and area</span></div></div>
+      <div class="spec"><div class="t">Attitude: trust</div><div class="row"><span class="end">Trusts one agent</span><div class="track"><span class="who" style="left:12%;--c:#f8de7e">3</span><span class="who" style="left:42%;--c:#b7d8f5">4</span><span class="who" style="left:64%;--c:#bfe8c9">2</span><span class="who" style="left:92%;--c:#f6b8d1">1</span></div><span class="end r">Verifies everything</span></div></div>
+      <div class="spec"><div class="t">Skills: device and channel <span class="tag v">V</span> 56% of visits on mobile</div><div class="row"><span class="end">Phone and WhatsApp</span><div class="track"><span class="who" style="left:5%;--c:#b7d8f5">4</span><span class="who" style="left:20%;--c:#f8de7e">3</span><span class="who" style="left:48%;--c:#bfe8c9">2</span><span class="who" style="left:62%;--c:#f6b8d1">1</span></div><span class="end r">Laptop and email</span></div></div>
+      <div class="spec"><div class="t">Activity: who decides</div><div class="row"><span class="end">Alone</span><div class="track"><span class="who" style="left:16%;--c:#f6b8d1">1</span><span class="who" style="left:28%;--c:#b7d8f5">4</span><span class="who" style="left:50%;--c:#f8de7e">3</span><span class="who" style="left:95%;--c:#bfe8c9">2</span></div><span class="end r">As a family</span></div></div>
+    </div>
+    <p class="small muted reveal" style="margin-top:10px">Survey questions Q1, Q2, Q4, Q6 and Q8 and the interview guide in <a href="#p3-instruments">phase 3</a> capture these variables, so real participants can be placed on the same scales.</p>
+  </div>
+</section>
+
+<section id="p5-patterns">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">steps 3 to 5</span>
+      <h2>Patterns, goals and gaps</h2>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="reveal">
+        <h3 style="margin-top:0">What clusters</h3>
+        <ul class="checklist" style="margin:0">
+          <li><b>Investor and discreet buyer</b> share market knowledge, but split on trust and on motivation. Keep both.</li>
+          <li><b>Family and tenant</b> both want somewhere to live, but split on urgency, knowledge and who decides. Keep both.</li>
+          <li><b>Everyone except the family</b> leans to phone and WhatsApp. That&rsquo;s a pattern across personas, not a persona, so it becomes a requirement (F-04).</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-top:0">Completeness check</h3>
+        <div class="checks4">
+          <div style="background:#f8de7e">Missed anything?<span>Yes: sellers and landlords. Wealth House offers Sell, but no persona covers it.</span></div>
+          <div style="background:#b7d8f5">Complete?<span>Goals yes. Quotes and bios are placeholders until the interviews.</span></div>
+          <div style="background:#bfe8c9">More research?<span>Yes: 6 to 9 interviews, plus 2 to 3 staff, to place real people on the scales.</span></div>
+          <div style="background:#f6b8d1">Similar personas?<span>None close enough on 6 to 8 variables to merge.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p5-personas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">steps 6 &amp; 7</span>
+      <h2>The personas</h2>
+      <p class="lede">Each one has a tag line, context of use, 3 to 5 end goals, concerns and a quote. There&rsquo;s no design thinking in them yet. That comes after.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+      <article class="card reveal" style="border-top:8px solid #f6b8d1">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Persona 1 &middot; Buy to invest</span><span class="tag" style="background:#1f1b16;color:#fff">PRIMARY</span></div>
+        <h3 style="margin:6px 0 2px">David, 44: the remote investor</h3>
+        <p class="hand" style="font-size:21px;margin:0 0 10px;color:var(--accent)">&ldquo;If I can&rsquo;t verify it from here, I&rsquo;m not flying in for it.&rdquo;</p>
+        <p class="small" style="margin:0 0 8px"><b>Context:</b> Lives in Texas and works in finance. Looks at listings late at night his time, on a laptop and a phone. Has a portfolio, but this is his first Dubai property.</p>
+        <p class="small" style="margin:0 0 4px"><b>End goals</b></p>
+        <ol class="small" style="margin:0 0 8px;padding-left:18px"><li>Be sure a listing is real before spending time on it</li><li>Know the full cost and likely rent, in dollars</li><li>Deal with one responsive agent across time zones</li><li>Shortlist without travelling</li></ol>
+        <p class="small" style="margin:0"><b>Concerns:</b> fake or stale listings, hidden fees, slow replies. <b>Today:</b> cross-checks Bayut and Property Finder, and messages several agents.</p>
+      </article>
+      <article class="card reveal" style="border-top:8px solid #bfe8c9">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Persona 2 &middot; Rent, then buy</span><span class="tag" style="background:#7a7166;color:#fff">SECONDARY</span></div>
+        <h3 style="margin:6px 0 2px">Priya and Arun, 36 and 38: the relocating family</h3>
+        <p class="hand" style="font-size:21px;margin:0 0 10px;color:var(--accent)">&ldquo;We&rsquo;re choosing a school run, not just a flat.&rdquo;</p>
+        <p class="small" style="margin:0 0 8px"><b>Context:</b> Moving from Bengaluru for Arun&rsquo;s new job, with two children. They research together in the evenings and send links to each other on WhatsApp.</p>
+        <p class="small" style="margin:0 0 4px"><b>End goals</b></p>
+        <ol class="small" style="margin:0 0 8px;padding-left:18px"><li>Pick the right community for schools and commute</li><li>Agree as a family</li><li>Move in on time, with no surprises</li></ol>
+        <p class="small" style="margin:0"><b>Concerns:</b> unfamiliar areas, cheque payments, being rushed. <b>Today:</b> expat forums and area YouTube videos.</p>
+      </article>
+      <article class="card reveal" style="border-top:8px solid #f8de7e">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Persona 3 &middot; Luxury buy</span><span class="tag" style="background:#7a7166;color:#fff">SECONDARY</span></div>
+        <h3 style="margin:6px 0 2px">Khalid, 52: the discreet buyer</h3>
+        <p class="hand" style="font-size:21px;margin:0 0 10px;color:var(--accent)">&ldquo;Show me three that are right, not thirty.&rdquo;</p>
+        <p class="small" style="margin:0 0 8px"><b>Context:</b> A senior executive in Dubai. He looks briefly on his phone, then hands the search to an agent he trusts.</p>
+        <p class="small" style="margin:0 0 4px"><b>End goals</b></p>
+        <ol class="small" style="margin:0 0 8px;padding-left:18px"><li>See only homes worth his time</li><li>Keep the process private</li><li>Have one trusted agent handle everything</li></ol>
+        <p class="small" style="margin:0"><b>Concerns:</b> clutter, pushy pop-ups, poor photos. <b>Today:</b> personal referrals.</p>
+      </article>
+      <article class="card reveal" style="border-top:8px solid #b7d8f5">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">Persona 4 &middot; Rent</span><span class="tag" style="background:#7a7166;color:#fff">SECONDARY</span></div>
+        <h3 style="margin:6px 0 2px">Sara, 29: the urgent tenant</h3>
+        <p class="hand" style="font-size:21px;margin:0 0 10px;color:var(--accent)">&ldquo;Is it still available? Can I see it today?&rdquo;</p>
+        <p class="small" style="margin:0 0 8px"><b>Context:</b> Starts a new job in Business Bay in two weeks. Searches only on her phone, in short gaps between other things.</p>
+        <p class="small" style="margin:0 0 4px"><b>End goals</b></p>
+        <ol class="small" style="margin:0 0 8px;padding-left:18px"><li>Find somewhere available now, within budget and number of cheques</li><li>Book a viewing the same day</li><li>Not waste time on listings that are already gone</li></ol>
+        <p class="small" style="margin:0"><b>Concerns:</b> stale listings, slow agents, deposits. <b>Today:</b> Dubizzle and WhatsApp groups.</p>
+      </article>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <p class="callout small reveal" style="margin:0"><b>Why David is primary <span class="tag a">A</span>:</b> he is the hardest to satisfy and the best evidenced (47% of visitors are abroad). Designing for him means proof that listings are real, full costs, and contact that works across time zones. That mostly serves Sara (fast, clear contact) and Khalid (quality over quantity) too. Priya and Arun add area guides and sharing.</p>
+      <p class="callout small reveal" style="margin:0"><b>Next:</b> run the interviews, place P1 to P9 on the eight scales, and redraw the clusters. Add a seller or landlord persona if staff interviews show those leads matter. Then confirm or change the primary persona before prototyping.</p>
     </div>
   </div>
 </section>
