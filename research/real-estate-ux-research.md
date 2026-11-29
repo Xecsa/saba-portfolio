@@ -232,3 +232,13 @@ Method: UX Library chapters 18 to 26. All based on desk research, analytics and 
 - **Phase 14, Inclusion:** exclusion audit (perceptual, cognitive, motor, access): contrast and text size, status not by colour alone, alt text and list alternatives, plain-language explanations, 44 px targets, light pages for mobile data, call and in-page form beside WhatsApp.
 - **Phase 15, Usability testing:** plan v1.0. Formative, remote moderated on participants' phones plus two in Dubai, 8 participants (2 per persona, at least 2 abroad, 1 assistive-technology user). Hypotheses from UX-01, UX-02, UX-04. Five tasks from the phase 7 scenarios; SEQ per task, SUS, trust rating; think aloud and cooperative probes. Results template left empty until run.
 - **Phase 16, Inspection:** first heuristic evaluation by one evaluator (needs 2 to 4 more): Enquire button and social landing page severe; gallery and AED-only price repeated; missing permit/date minor. Cognitive walkthrough of "ask the agent about the flat in the post" on today's site fails at landing, Enquire and sending. Both inspections point at sprint 1 stories US-07 and US-13.
+
+## Phase 17: pages to build
+
+Page spec v0.1, drawn only from phases 1 to 16. Twelve pages and states in three waves:
+
+- **Wave 1 (sprint 1, Must):** Home (search in 10 s, recently viewed chips, featured homes with permit badge), Results for buy and rent (cards with price first, live-count filters in wave 2, 30-day stale listings hidden), Property page (breadcrumbs, gallery in place, five key-fact chunks with permit QR and updated date, named agent with reply time, sticky WhatsApp/Call/Share bar, in-page enquiry with any country code, named events), Enquiry sent state, Listing no longer available state, Contact, and the agents' listing editor in the Framer CMS.
+- **Wave 2:** Book a viewing (3 steps, Should), Off-plan projects and project page (Should; payment plan and handover date are assumptions), About and agents (Must; RERA licence, languages, reply time).
+- **Wave 3 (Could, only if interviews confirm):** Area guides and community guides (US-03), Saved shortlist on the device with no account (US-11).
+- **Every page:** simple header menu (no bottom bar), footer with licence and privacy notice, English with portal terms, WCAG 2.2 AA, 44 px targets, only permit badge and WhatsApp in strong colour, Core Web Vitals good, no pop-ups or fake activity counts, rich link previews, named tracking events.
+- **Removed:** separate gallery pages, the email-app Enquire button, social links to the home page.

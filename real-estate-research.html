@@ -348,6 +348,16 @@
   .plan7 ul { margin: 6px 0 0; padding-left: 18px; }
   .wheel { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
   .wheel text { font-family: var(--sans); font-size: 10px; font-weight: 700; fill: #1f1b16; }
+  .pgt td { vertical-align: top; }
+  .pgt td ul { margin: 0; padding-left: 16px; }
+  .pgt td li { margin: 2px 0; }
+  .pgt td:first-child b { display: block; font-size: 15px; }
+  .pgt code { font-size: 12px; opacity: .75; white-space: nowrap; }
+  .pgt tr.grp td { background: rgba(0,0,0,.04); font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+  :root[data-theme="dark"] .pgt tr.grp td { background: rgba(255,255,255,.06); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pgt tr.grp td { background: rgba(255,255,255,.06); } }
+  .pri { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; margin-bottom: 4px; }
+  .pri.must { background: #1f7a4a; } .pri.should { background: #2f5fb3; } .pri.could { background: #6b6259; }
 </style>
 </head>
 <body>
@@ -408,6 +418,7 @@
     <a href="#phase14">Inclusion</a>
     <a href="#phase15">Testing</a>
     <a href="#phase16">Expert review</a>
+    <a href="#phase17">Pages</a>
     <a href="#next">Next</a>
   </nav>
 </div>
@@ -2671,6 +2682,305 @@
   </div>
 </section>
 
+<!-- ================= PHASE 17 ================= -->
+<section id="phase17" style="padding-top:60px">
+  <div class="wrap">
+    <div class="phase-banner reveal" style="background:var(--sky)">
+      <span class="eyebrow">Phase 17 &middot; Pages to build</span>
+      <h2>Every page, and what it must do</h2>
+      <p>The research so far, turned into a build list: each page of the new site, the content it must carry, the functionality it must have, and the requirement or story behind each line.</p>
+      <div class="status-strip"><span>Status: page spec v0.1</span><span>From phases 1 to 16</span><span>Nov 2026</span></div>
+      <span class="big" aria-hidden="true">17</span>
+    </div>
+    <p class="small muted reveal" style="margin-top:14px">Sources: the navigation model and storylines (<a href="#phase9">phase 9</a>), requirements v0.1 (<a href="#phase3">phase 3</a>), the user stories and sprint 1 proposal (<a href="#phase6">phase 6</a>), the patterns (<a href="#phase10">phase 10</a>) and the rules from phases 8, 11, 13 and 14. Nothing new is invented here: where a line has no evidence yet it carries an <span class="tag a">A</span>, and where it is my design call it carries an <span class="tag r">R</span>.</p>
+  </div>
+</section>
+
+<section id="p17-order">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">build order</span>
+      <h2>Twelve pages and states, in three waves</h2>
+      <p class="lede">Nine public pages (two of them a list plus a detail template), two in-page states that need their own design, and one screen for the agents. The waves follow the story build order, not page importance.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <span class="pri must">Wave 1 &middot; sprint 1</span>
+        <h3 style="margin:6px 0 8px">Fix the broken journey</h3>
+        <p class="small" style="margin:0">Home, Results, Property page, Enquiry sent, Listing no longer available, Contact, and the agents&rsquo; listing editor. Together they carry US-01, 04, 05, 07, 12 and 13, the stories that fix the gallery and contact steps.</p>
+      </div>
+      <div class="card reveal">
+        <span class="pri should">Wave 2</span>
+        <h3 style="margin:6px 0 8px">Complete the offer</h3>
+        <p class="small" style="margin:0">Book a viewing, Off-plan projects and About and agents. Filters with a live count (US-02), sharing (US-10) and the price in your currency (US-06, after the spike) are added to wave 1 pages here.</p>
+      </div>
+      <div class="card reveal">
+        <span class="pri could">Wave 3 &middot; if confirmed</span>
+        <h3 style="margin:6px 0 8px">Only if interviews back it</h3>
+        <p class="small" style="margin:0">Area guides and Saved. Both serve the relocating family, whose stories (US-03, US-11) are still unverified <span class="tag a">A</span>. If 3 or more interviews confirm them, they move up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p17-pages">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">page spec</span>
+      <h2>Page by page: content and functionality</h2>
+      <p class="lede">Content is what the visitor sees. Functionality is what the page has to do. &ldquo;Traces to&rdquo; links each page back to the requirement, story or rule that asked for it, so nothing is on the list without a reason.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="pgt" style="min-width:1040px;font-size:14px">
+        <thead><tr><th style="width:130px">Page</th><th style="width:160px">Main goal</th><th>Content it must have</th><th>Functionality it must have</th><th style="width:96px">Priority</th><th style="width:120px">Traces to</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="6">Find a home</td></tr>
+          <tr>
+            <td><b>Home</b><code>/</code></td>
+            <td>Get a visitor into a search within 10 seconds, and show this is a real, licensed agency.</td>
+            <td><ul>
+              <li>Hero photo with the search on top: buy or rent, area, type, budget</li>
+              <li>Recently viewed homes and the last search, as chips (only when there are some)</li>
+              <li>Featured homes, each with permit badge and &ldquo;updated&rdquo; date</li>
+              <li>Area guide teasers: Marina, Downtown, JVC, Ranches (wave 3)</li>
+              <li>Why Wealth House: licensed agents, usual reply time, WhatsApp</li>
+            </ul></td>
+            <td><ul>
+              <li>Search with autocomplete that suggests communities and buildings as you type</li>
+              <li>Recently viewed and last search kept on the device, no sign-in <span class="tag r">R</span></li>
+              <li>No pop-ups, newsletter overlays or chat bubbles</li>
+              <li>Largest contentful paint 2.5 s or less on mobile data</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1</span></td>
+            <td class="small">F-01, US-01, E-03, phase 8 recognition and no forced distraction</td>
+          </tr>
+          <tr>
+            <td><b>Results (Buy and Rent)</b><code>/buy</code> <code>/rent</code></td>
+            <td>Let a visitor narrow to a few good homes without losing track of how many are left.</td>
+            <td><ul>
+              <li>Result count and the active filters at the top</li>
+              <li>Listing cards: photo, price first, beds, baths, sq ft, community, status as a word and an icon, permit badge, updated date; save last</li>
+              <li>An empty state that suggests widening the budget or area <span class="tag r">R</span></li>
+              <li>Map view with pins (wave 3, with US-03)</li>
+            </ul></td>
+            <td><ul>
+              <li>Filters for bedrooms, price, ready or off-plan, furnishing, in a bottom sheet on mobile and a side panel on desktop</li>
+              <li>Filter button reads &ldquo;Show 23 homes&rdquo; and updates live; the count animates when results change</li>
+              <li>Budget as a range slider, so the minimum can&rsquo;t pass the maximum</li>
+              <li>Sort by best match first, not the newest ad</li>
+              <li>Hides listings not updated for 30 days, and anything let or sold</li>
+              <li>Map pins and list in the same order, highlighting together</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1; filters wave 2</span></td>
+            <td class="small">F-01, F-02, US-01, US-02, US-04, UX-02, phase 8 change blindness, phase 11 constraints and mappings</td>
+          </tr>
+          <tr class="grp"><td colspan="6">Judge a property and reach the agent</td></tr>
+          <tr>
+            <td><b>Property page</b><code>/buy/dubai-marina/wh-1042</code></td>
+            <td>Let a buyer judge the home and reach the named agent in one step. Proof first, photos big, contact always in reach.</td>
+            <td><ul>
+              <li>Breadcrumbs: Buy &rsaquo; Dubai Marina &rsaquo; 1-bed apartment</li>
+              <li>Gallery on the page with a counter (&ldquo;4 / 18&rdquo;), floor plan tab and video</li>
+              <li>Five key-fact chunks: price, layout, where, status with updated date, proof (permit QR and reference), above the fold on a 375 px phone</li>
+              <li>Price in the visitor&rsquo;s currency with the rate date, plus fees (wave 2, after the spike)</li>
+              <li>Description and service charge in plain words, with a one-line explanation of terms like DLD and Ejari on tap</li>
+              <li>Location, schools and commute, also as a text list (wave 3)</li>
+              <li>The named agent: photo, languages, RERA licence, &ldquo;usually replies within 2 hours, 9 am to 9 pm Dubai time&rdquo;</li>
+              <li>Alt text for every photo and a text list of rooms</li>
+            </ul></td>
+            <td><ul>
+              <li>Sticky contact bar on mobile with no more than three actions: WhatsApp, Call, Share; a side card on desktop</li>
+              <li>WhatsApp opens with the listing reference and link pre-filled</li>
+              <li>Enquire form sends in the page, never through an email app, and accepts any country code (defaults from the browser)</li>
+              <li>Scanning the permit QR opens the official DLD record</li>
+              <li>Swipe and buttons both work in the gallery; targets at least 44 px</li>
+              <li>Share opens the phone&rsquo;s share sheet; the link preview shows photo, price, beds and area</li>
+              <li>Key facts and contact load first; photos and video load lazily, video on tap only</li>
+              <li>Named events for WhatsApp, Call and Enquire, each with the listing ID</li>
+              <li>Private call back option (wave 2, could)</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1; currency, sharing wave 2</span></td>
+            <td class="small">F-03, F-04, D-01, D-02, D-03, D-04, E-01, E-02, E-03, UX-01, UX-04, US-03 to 07, US-09, US-10, US-13</td>
+          </tr>
+          <tr>
+            <td><b>Enquiry sent</b><br><span class="small muted">in-page state</span></td>
+            <td>Tell the visitor the message arrived, who has it and when they&rsquo;ll hear back, and don&rsquo;t end the journey.</td>
+            <td><ul>
+              <li>&ldquo;Sent to Layla&rdquo; with the agent&rsquo;s photo and the listing reference</li>
+              <li>Expected reply time; out of hours, a note that the agent replies from 9 am Dubai time</li>
+              <li>&ldquo;Save this home&rdquo; and similar homes nearby</li>
+            </ul></td>
+            <td><ul>
+              <li>Shown in place on the property page, not a new page</li>
+              <li>Out-of-hours auto-reply on WhatsApp</li>
+              <li>The lead is assigned to one named agent</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1</span></td>
+            <td class="small">US-07, E-04, phase 8 post-completion error, phase 11 feedback</td>
+          </tr>
+          <tr>
+            <td><b>Listing no longer available</b><br><span class="small muted">state of the property page</span></td>
+            <td>When an old social post links to a home that&rsquo;s gone, keep the visitor instead of sending them to the home page.</td>
+            <td><ul>
+              <li>&ldquo;This home is now let&rdquo; (or sold), with the main photo and area</li>
+              <li>Three similar homes in the same community</li>
+              <li>The agent, with WhatsApp: &ldquo;Ask Layla about similar homes&rdquo;</li>
+            </ul></td>
+            <td><ul>
+              <li>The listing&rsquo;s address keeps working after it is marked let or sold</li>
+              <li>Breadcrumbs still lead to the community&rsquo;s results</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1</span></td>
+            <td class="small">US-12, US-13, F-05 <span class="tag r">R</span></td>
+          </tr>
+          <tr>
+            <td><b>Book a viewing</b><br><span class="small muted">3-step flow</span></td>
+            <td>Let an urgent tenant pick a slot for today or tomorrow without waiting for a reply.</td>
+            <td><ul>
+              <li>&ldquo;Step 2 of 3&rdquo;: slot, details, confirm</li>
+              <li>The agent&rsquo;s next free slots, or a plain &ldquo;none free this week&rdquo;</li>
+              <li>In person or video viewing</li>
+            </ul></td>
+            <td><ul>
+              <li>Asks for name, phone and slot, nothing else</li>
+              <li>Only listings marked available can be booked</li>
+              <li>WhatsApp confirmation with address and agent name</li>
+              <li>Reads the agents&rsquo; shared calendar <span class="tag a">A</span></li>
+            </ul></td>
+            <td><span class="pri should">Should</span><br><span class="small">Wave 2</span></td>
+            <td class="small">US-08, phase 10 steps left, phase 13 video viewing</td>
+          </tr>
+          <tr class="grp"><td colspan="6">Explore</td></tr>
+          <tr>
+            <td><b>Off-plan projects</b><code>/off-plan</code><br><b style="margin-top:6px">Project page</b><code>/off-plan/project</code></td>
+            <td>Show new developments for investors buying before completion.</td>
+            <td><ul>
+              <li>Project cards with developer, community, starting price and handover date <span class="tag a">A</span></li>
+              <li>On the project page: gallery, units available, payment plan <span class="tag a">A</span>, permit details, the named agent</li>
+            </ul></td>
+            <td><ul>
+              <li>Same gallery, key-fact chunks and sticky contact bar as the property page</li>
+              <li>Units link to their own property pages</li>
+            </ul></td>
+            <td><span class="pri should">Should</span><br><span class="small">Wave 2</span></td>
+            <td class="small">Phase 9 navigation model, F-02 status; size depends on the client&rsquo;s off-plan share (open question)</td>
+          </tr>
+          <tr>
+            <td><b>Area guides</b><code>/areas</code><br><b style="margin-top:6px">Community guide</b><code>/areas/dubai-marina</code></td>
+            <td>Help a family new to Dubai compare communities by schools, commute and price.</td>
+            <td><ul>
+              <li>Overview of each community in plain words</li>
+              <li>Schools, commute times and typical prices, as a map and as a list</li>
+              <li>Live homes in that community</li>
+            </ul></td>
+            <td><ul>
+              <li>Breadcrumbs, so a deep link from search still leads somewhere</li>
+              <li>&ldquo;See homes here&rdquo; opens Results with the area already filtered</li>
+            </ul></td>
+            <td><span class="pri could">Could</span><br><span class="small">Wave 3</span></td>
+            <td class="small">US-03, family persona <span class="tag a">A</span></td>
+          </tr>
+          <tr>
+            <td><b>Saved</b><code>/saved</code></td>
+            <td>Let a buyer keep a shortlist and come back to it, alone or with a partner.</td>
+            <td><ul>
+              <li>Saved homes, with price and status kept current</li>
+              <li>Recently viewed</li>
+              <li>A clear note when a saved home is let or sold</li>
+            </ul></td>
+            <td><ul>
+              <li>Works without an account, kept on the device <span class="tag r">R</span></li>
+              <li>Share the whole shortlist as one link</li>
+              <li>Private by default: nothing public, no remarketing</li>
+            </ul></td>
+            <td><span class="pri could">Could</span><br><span class="small">Wave 3</span></td>
+            <td class="small">F-06, US-11, phase 13 privacy for Khalid</td>
+          </tr>
+          <tr class="grp"><td colspan="6">Trust and contact</td></tr>
+          <tr>
+            <td><b>About and agents</b><code>/about</code></td>
+            <td>Show the real, licensed people behind the listings.</td>
+            <td><ul>
+              <li>The agency&rsquo;s licence and office</li>
+              <li>Each agent: photo, languages, areas covered, RERA licence, usual reply time</li>
+              <li>Only true, checkable facts; no invented ratings or activity counts</li>
+            </ul></td>
+            <td><ul>
+              <li>Each agent links to their live listings</li>
+              <li>WhatsApp and Call per agent</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 2</span></td>
+            <td class="small">UX-04, phase 13 visibility, awareness, accountability</td>
+          </tr>
+          <tr>
+            <td><b>Contact</b><code>/contact</code></td>
+            <td>Give anyone without a listing in mind a quick way to reach the team.</td>
+            <td><ul>
+              <li>WhatsApp, Call and a short form, side by side</li>
+              <li>Office address, map and hours in Dubai time</li>
+            </ul></td>
+            <td><ul>
+              <li>Form sends in the page and accepts any country code</li>
+              <li>Each enquiry records which page it came from</li>
+              <li>The same named events as the property page</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1</span></td>
+            <td class="small">F-04, D-03, D-04, E-04</td>
+          </tr>
+          <tr class="grp"><td colspan="6">For the agents</td></tr>
+          <tr>
+            <td><b>Listing editor</b><br><span class="small muted">Framer CMS, not public</span></td>
+            <td>Let an agent publish or update a listing in under 15 minutes, without a designer.</td>
+            <td><ul>
+              <li>Fields for every D-01 fact: price, beds, baths, sq ft, community, status, reference, permit number and QR</li>
+              <li>Photos with alt text, floor plan, video, assigned agent</li>
+            </ul></td>
+            <td><ul>
+              <li>Mark let or sold in one step</li>
+              <li>&ldquo;Updated on&rdquo; set automatically when saved</li>
+              <li>A reminder when a listing reaches 30 days without an update</li>
+            </ul></td>
+            <td><span class="pri must">Must</span><br><span class="small">Wave 1</span></td>
+            <td class="small">U-03, US-12, D-01, US-04</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Addresses are examples. On a phone, scroll the table sideways.</p>
+  </div>
+</section>
+
+<section id="p17-every">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">every page</span>
+      <h2>What every page must do</h2>
+      <p class="lede">Rules that apply across the whole site, so they don&rsquo;t need repeating in each row above.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table style="min-width:760px;font-size:14px">
+        <thead><tr><th>Area</th><th>Rule</th><th>Traces to</th></tr></thead>
+        <tbody>
+          <tr><td><b>Header</b></td><td>Logo, Buy, Rent, Off-plan, Areas, About, and a WhatsApp button. A simple menu on mobile, no bottom navigation bar.</td><td class="small">Phase 9 navigation, phase 10</td></tr>
+          <tr><td><b>Footer</b></td><td>Agency licence, office address, hours in Dubai time, social links, and a privacy notice, because enquiries collect names and phone numbers.</td><td class="small">UX-04, D-03</td></tr>
+          <tr><td><b>Language</b></td><td>English at launch, with the same terms Bayut and Property Finder use. Arabic only if the client confirms it&rsquo;s needed.</td><td class="small">U-01, U-02</td></tr>
+          <tr><td><b>Readability</b></td><td>WCAG 2.2 AA contrast, no text on photos without a scrim, price at least 20 px, status never shown by colour alone.</td><td class="small">E-01, phase 14</td></tr>
+          <tr><td><b>Touch</b></td><td>Targets at least 44 px with space between; contact in the thumb zone.</td><td class="small">E-01, phase 14</td></tr>
+          <tr><td><b>Colour</b></td><td>Only the permit badge and the WhatsApp button use a strong colour, so they pop out.</td><td class="small">Phase 8 pop-out</td></tr>
+          <tr><td><b>Speed</b></td><td>Core Web Vitals &ldquo;good&rdquo; on mobile data from abroad: compressed images, lazy media.</td><td class="small">E-03</td></tr>
+          <tr><td><b>Interruptions</b></td><td>No pop-ups, newsletter overlays, chat bubbles or fake &ldquo;12 people viewing&rdquo; counts.</td><td class="small">Phase 8, phase 13</td></tr>
+          <tr><td><b>Link previews</b></td><td>Every page shares with a proper image and title; property pages add price and area.</td><td class="small">E-02, US-10</td></tr>
+          <tr><td><b>Tracking</b></td><td>Named events for every WhatsApp, Call and Enquire tap, feeding the listing-to-enquiry funnel in Framer Analytics.</td><td class="small">D-04</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="callout reveal"><b>What we&rsquo;re removing.</b> The separate gallery pages go: photos live on the property page (F-03). The email-app Enquire button goes: every form sends in place (F-04). Social posts stop pointing at the home page (F-05).</div>
+      <div class="callout reveal" style="border-left-color:#1f7a4a"><b>Next.</b> Use this list as the frame list for the Figma mock-up: one frame per page and state, mobile first at 375 px, then desktop. Re-rank waves 2 and 3 after the interviews, and ask a developer to estimate each page.</div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= NEXT ================= -->
 <section id="next">
   <div class="wrap">
@@ -2687,7 +2997,7 @@
           <li>Review 3 months of enquiries by channel</li>
           <li>Turn findings into validated personas, an empathy map, and journey maps with real quotes</li>
           <li>Estimate the user stories with a developer and plan sprint 1</li>
-          <li>Build the Figma mock-up from the phase 9 storylines, then run the phase 15 test with 8 users and the phase 16 expert review</li>
+          <li>Build the Figma mock-up from the <a href="#phase17">phase 17 page list</a> and the phase 9 storylines, then run the phase 15 test with 8 users and the phase 16 expert review</li>
         </ol>
       </div>
       <div class="note pink tape" style="--r:1deg">
